@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding AI Benchmarks — 10-Page Open-Source Book</title>
+  <meta name="description" content="Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design — a concise 10-page open-source monograph with embedded PDF and zero-dependency Python calculators.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --pill-bg: rgba(59, 130, 246, 0.14);
+      --pill-text: #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+      background: #1e293b;
+      border: 1px solid #334155;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #334155;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    aside {
+      width: 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px 10px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding: 2px 8px 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 7px 8px;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.3;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .toc-btn:hover {
+      background: rgba(148, 163, 184, 0.1);
+      color: #ffffff;
+    }
+
+    .toc-btn.active {
+      background: var(--pill-bg);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .page-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+      width: 18px;
+    }
+
+    .toc-btn.active .page-num {
+      color: var(--pill-text);
+    }
+
+    .toc-footer {
+      margin-top: 14px;
+      padding: 10px 8px 4px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .toc-footer code {
+      display: block;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      background: #0b1120;
+      color: #e2e8f0;
+      font-size: 10.5px;
+      overflow-x: auto;
+    }
+
+    .viewer {
+      flex: 1;
+      position: relative;
+      background: #1e293b;
+      min-width: 0;
+    }
+
+    .viewer iframe,
+    .viewer object {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .fallback {
+      padding: 36px 24px;
+      max-width: 520px;
+      margin: 40px auto;
+      text-align: center;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 820px) {
+      aside {
+        display: none;
+      }
+      .brand h1 {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Understanding AI Benchmarks</h1>
+        <span class="badge">10-Page PDF</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="AI-Benchmark-Book.pdf" download>Download PDF</a>
+        <a class="btn" href="AI-Benchmark-Book.pdf" target="_blank" rel="noopener">Open Fullscreen</a>
+        <a class="btn" href="https://github.com/ktwu01/ai-benchmark-book" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside aria-label="Chapters">
+        <div class="toc-title">Chapters (10 Pages)</div>
+        <ul class="toc-list" id="toc">
+          <li><button class="toc-btn active" data-page="1"><span class="page-num">01</span><span>Preface: Why Benchmarks Break</span></button></li>
+          <li><button class="toc-btn" data-page="2"><span class="page-num">02</span><span>1. The Measurement Stack</span></button></li>
+          <li><button class="toc-btn" data-page="3"><span class="page-num">03</span><span>2. Thirteen Levels (L0–L12)</span></button></li>
+          <li><button class="toc-btn" data-page="4"><span class="page-num">04</span><span>3. Sample Size &amp; Power</span></button></li>
+          <li><button class="toc-btn" data-page="5"><span class="page-num">05</span><span>4. Stochasticity &amp; Cost</span></button></li>
+          <li><button class="toc-btn" data-page="6"><span class="page-num">06</span><span>5. Headroom &amp; Half-Life</span></button></li>
+          <li><button class="toc-btn" data-page="7"><span class="page-num">07</span><span>6. Contamination &amp; Leakage</span></button></li>
+          <li><button class="toc-btn" data-page="8"><span class="page-num">08</span><span>7. Verifiers &amp; LLM Judges</span></button></li>
+          <li><button class="toc-btn" data-page="9"><span class="page-num">09</span><span>8. Agentic Harnesses</span></button></li>
+          <li><button class="toc-btn" data-page="10"><span class="page-num">10</span><span>9. Design Checklist</span></button></li>
+        </ul>
+        <div class="toc-footer">
+          Reproduce every table locally with zero dependencies:
+          <code>python3 calculations/calc.py book-examples</code>
+        </div>
+      </aside>
+
+      <main class="viewer">
+        <iframe
+          id="pdf-frame"
+          src="AI-Benchmark-Book.pdf#page=1&view=FitH"
+          title="Understanding AI Benchmarks — 10-Page PDF"
+        >
+          <div class="fallback">
+            <p>Your browser does not support inline PDFs.</p>
+            <p><a class="btn primary" href="AI-Benchmark-Book.pdf">Download AI-Benchmark-Book.pdf</a></p>
+          </div>
+        </iframe>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const frame = document.getElementById("pdf-frame");
+    const buttons = document.querySelectorAll(".toc-btn");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const page = btn.getAttribute("data-page");
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.src = `AI-Benchmark-Book.pdf#page=${page}&view=FitH`;
+      });
+    });
+  </script>
+</body>
+</html>

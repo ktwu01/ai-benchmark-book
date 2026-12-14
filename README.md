@@ -6,8 +6,9 @@
 
 > [!TIP]
 > **Download & Read (10 pages, zero fluff)**
+> - **Read Online (Embedded PDF)**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/)
 > - **Compiled PDF**: [AI-Benchmark-Book.pdf](AI-Benchmark-Book.pdf) · [Latest Release PDF](https://github.com/ktwu01/ai-benchmark-book/releases/latest/download/AI-Benchmark-Book.pdf)
-> - **Read on GitHub**: Start with the [Preface](chapters/00-preface.md) or jump to any chapter below.
+> - **Read Markdown on GitHub**: Start with the [Preface](chapters/00-preface.md) or jump to any chapter below.
 > - **Companion Tools**: Zero-dependency Python calculators in [`calculations/calc.py`](calculations/calc.py) reproduce every number in the book.
 
 A concise, **10-page** open-source monograph on how AI benchmarks work, why they break, and how to design evaluations that last.
