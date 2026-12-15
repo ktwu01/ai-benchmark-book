@@ -48,6 +48,20 @@ class TestBookCalculations(unittest.TestCase):
         self.assertAlmostEqual(r.p_corrected * 100, 23.1, places=1)
         self.assertAlmostEqual(r.bias_pp, 21.9, places=1)
 
+    def test_rare_failure_upper_bound(self) -> None:
+        r1000 = calc.compute_rare_failure(1000, failures=0, confidence=0.95)
+        self.assertAlmostEqual(r1000.upper_bound_pct, 0.299, places=2)
+        self.assertAlmostEqual(r1000.rule_of_three_pct, 0.30, places=2)
+
+        r100_1 = calc.compute_rare_failure(100, failures=1, confidence=0.95)
+        self.assertAlmostEqual(r100_1.upper_bound_pct, 4.656, places=2)
+        self.assertIsNone(r100_1.rule_of_three_pct)
+
+    def test_defect_ceiling(self) -> None:
+        r = calc.compute_defect_ceiling(0.15, 0.75)
+        self.assertAlmostEqual(r.effective_ceiling_pct, 85.0, places=2)
+        self.assertAlmostEqual(r.remaining_headroom_pct, 10.0, places=2)
+
     def test_cli_book_examples(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / "calculations" / "calc.py"), "book-examples"],
@@ -58,10 +72,11 @@ class TestBookCalculations(unittest.TestCase):
         self.assertIn("Understanding AI Benchmarks", proc.stdout)
         self.assertIn("23.1%", proc.stdout)
         self.assertIn("3,554", proc.stdout)
+        self.assertIn("0.30%", proc.stdout)
 
-    def test_ten_chapters_present(self) -> None:
+    def test_twelve_chapters_present(self) -> None:
         chapters = sorted((ROOT / "chapters").glob("*.md"))
-        self.assertEqual(len(chapters), 10)
+        self.assertEqual(len(chapters), 12)
 
 
 if __name__ == "__main__":

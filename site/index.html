@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Understanding AI Benchmarks — 10-Page Open-Source Book</title>
-  <meta name="description" content="Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design — a concise 10-page open-source monograph with embedded PDF and zero-dependency Python calculators.">
+  <title>Understanding AI Benchmarks — 12-Page Open-Source Book</title>
+  <meta name="description" content="Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design — a concise 12-page open-source monograph with embedded PDF and zero-dependency Python calculators.">
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --border: #1f2937;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --pill-bg: rgba(59, 130, 246, 0.14);
-      --pill-text: #93c5fd;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e5e5;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #111111;
+      --accent-hover: #333333;
+      --pill-bg: #f0f0f0;
+      --pill-text: #222222;
     }
 
     * { box-sizing: border-box; }
@@ -88,13 +88,13 @@
       font-weight: 600;
       text-decoration: none;
       color: var(--text);
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:hover {
-      background: #334155;
+      background: #f3f3f3;
     }
 
     .btn.primary {
@@ -148,7 +148,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       padding: 7px 8px;
-      color: #cbd5e1;
+      color: #333333;
       cursor: pointer;
       display: flex;
       align-items: baseline;
@@ -159,14 +159,14 @@
     }
 
     .toc-btn:hover {
-      background: rgba(148, 163, 184, 0.1);
-      color: #ffffff;
+      background: #f3f3f3;
+      color: #111111;
     }
 
     .toc-btn.active {
-      background: var(--pill-bg);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #ffffff;
+      background: #efefef;
+      border-color: #d4d4d4;
+      color: #111111;
       font-weight: 600;
     }
 
@@ -196,8 +196,8 @@
       margin-top: 6px;
       padding: 6px 8px;
       border-radius: 5px;
-      background: #0b1120;
-      color: #e2e8f0;
+      background: #f4f4f4;
+      color: #111111;
       font-size: 10.5px;
       overflow-x: auto;
     }
@@ -205,7 +205,7 @@
     .viewer {
       flex: 1;
       position: relative;
-      background: #1e293b;
+      background: #e5e5e5;
       min-width: 0;
     }
 
@@ -240,7 +240,7 @@
     <header>
       <div class="brand">
         <h1>Understanding AI Benchmarks</h1>
-        <span class="badge">10-Page PDF</span>
+        <span class="badge">12-Page PDF</span>
       </div>
       <div class="actions">
         <a class="btn primary" href="AI-Benchmark-Book.pdf" download>Download PDF</a>
@@ -251,18 +251,20 @@
 
     <div class="main">
       <aside aria-label="Chapters">
-        <div class="toc-title">Chapters (10 Pages)</div>
+        <div class="toc-title">Chapters (12 Pages)</div>
         <ul class="toc-list" id="toc">
           <li><button class="toc-btn active" data-page="1"><span class="page-num">01</span><span>Preface: Why Benchmarks Break</span></button></li>
           <li><button class="toc-btn" data-page="2"><span class="page-num">02</span><span>1. The Measurement Stack</span></button></li>
-          <li><button class="toc-btn" data-page="3"><span class="page-num">03</span><span>2. Thirteen Levels (L0–L12)</span></button></li>
-          <li><button class="toc-btn" data-page="4"><span class="page-num">04</span><span>3. Sample Size &amp; Power</span></button></li>
-          <li><button class="toc-btn" data-page="5"><span class="page-num">05</span><span>4. Stochasticity &amp; Cost</span></button></li>
-          <li><button class="toc-btn" data-page="6"><span class="page-num">06</span><span>5. Headroom &amp; Half-Life</span></button></li>
-          <li><button class="toc-btn" data-page="7"><span class="page-num">07</span><span>6. Contamination &amp; Leakage</span></button></li>
-          <li><button class="toc-btn" data-page="8"><span class="page-num">08</span><span>7. Verifiers &amp; LLM Judges</span></button></li>
-          <li><button class="toc-btn" data-page="9"><span class="page-num">09</span><span>8. Agentic Harnesses</span></button></li>
-          <li><button class="toc-btn" data-page="10"><span class="page-num">10</span><span>9. Design Checklist</span></button></li>
+          <li><button class="toc-btn" data-page="3"><span class="page-num">03</span><span>2. Validity &amp; Decisions</span></button></li>
+          <li><button class="toc-btn" data-page="4"><span class="page-num">04</span><span>3. Thirteen Levels (L0–L12)</span></button></li>
+          <li><button class="toc-btn" data-page="5"><span class="page-num">05</span><span>4. Sample Size &amp; Power</span></button></li>
+          <li><button class="toc-btn" data-page="6"><span class="page-num">06</span><span>5. Stochasticity &amp; Cost</span></button></li>
+          <li><button class="toc-btn" data-page="7"><span class="page-num">07</span><span>6. Headroom &amp; Half-Life</span></button></li>
+          <li><button class="toc-btn" data-page="8"><span class="page-num">08</span><span>7. Contamination &amp; Leakage</span></button></li>
+          <li><button class="toc-btn" data-page="9"><span class="page-num">09</span><span>8. Verifiers &amp; LLM Judges</span></button></li>
+          <li><button class="toc-btn" data-page="10"><span class="page-num">10</span><span>9. Agentic Harnesses</span></button></li>
+          <li><button class="toc-btn" data-page="11"><span class="page-num">11</span><span>10. Authoring &amp; Economics</span></button></li>
+          <li><button class="toc-btn" data-page="12"><span class="page-num">12</span><span>11. Design Checklist</span></button></li>
         </ul>
         <div class="toc-footer">
           Reproduce every table locally with zero dependencies:
@@ -274,7 +276,7 @@
         <iframe
           id="pdf-frame"
           src="AI-Benchmark-Book.pdf#page=1&view=FitH"
-          title="Understanding AI Benchmarks — 10-Page PDF"
+          title="Understanding AI Benchmarks — 12-Page PDF"
         >
           <div class="fallback">
             <p>Your browser does not support inline PDFs.</p>

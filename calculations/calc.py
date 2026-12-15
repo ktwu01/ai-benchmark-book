@@ -2,7 +2,7 @@
 """Companion quantitative calculator for Understanding AI Benchmarks.
 
 Zero external dependencies (Python 3.10+ standard library only).
-Reproduces every formula and worked example in the 10-page book.
+Reproduces every formula and worked example in the 12-page book.
 """
 
 from __future__ import annotations
@@ -274,11 +274,112 @@ def compute_judge(
     )
 
 
+@dataclass
+class RareFailureResult:
+    n: int
+    failures: int
+    confidence: float
+    observed_rate_pct: float
+    upper_bound_pct: float
+    rule_of_three_pct: float | None
+
+
+def _binom_cdf(k: int, n: int, p: float) -> float:
+    """Exact binomial CDF P(X <= k) using log-space terms for numerical stability."""
+    if p <= 0.0:
+        return 1.0
+    if p >= 1.0:
+        return 1.0 if k >= n else 0.0
+    log_p = math.log(p)
+    log_q = math.log(1.0 - p)
+    total = 0.0
+    for i in range(0, k + 1):
+        log_term = (
+            math.lgamma(n + 1)
+            - math.lgamma(i + 1)
+            - math.lgamma(n - i + 1)
+            + i * log_p
+            + (n - i) * log_q
+        )
+        total += math.exp(log_term)
+    return min(1.0, total)
+
+
+def compute_rare_failure(
+    n: int,
+    failures: int = 0,
+    confidence: float = 0.95,
+) -> RareFailureResult:
+    """Exact one-sided Clopper-Pearson upper confidence bound for rare failures.
+
+    For 0 observed failures in n independent trials, p_upper = 1 - (1 - confidence)^(1/n),
+    well approximated at 95% confidence by the Rule of Three (3 / n).
+    """
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if not (0 <= failures <= n):
+        raise ValueError("failures must be in [0, n]")
+    if not (0.0 < confidence < 1.0):
+        raise ValueError("confidence must be in (0, 1)")
+
+    alpha = 1.0 - confidence
+    if failures == n:
+        upper = 1.0
+    elif failures == 0:
+        upper = 1.0 - (alpha ** (1.0 / n))
+    else:
+        lo, hi = failures / n, 1.0
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if _binom_cdf(failures, n, mid) > alpha:
+                lo = mid
+            else:
+                hi = mid
+        upper = 0.5 * (lo + hi)
+
+    rule_of_three = (3.0 / n) * 100.0 if failures == 0 and abs(confidence - 0.95) < 1e-6 else None
+    return RareFailureResult(
+        n=n,
+        failures=failures,
+        confidence=confidence,
+        observed_rate_pct=round((failures / n) * 100.0, 3),
+        upper_bound_pct=round(upper * 100.0, 3),
+        rule_of_three_pct=None if rule_of_three is None else round(rule_of_three, 3),
+    )
+
+
+@dataclass
+class DefectCeilingResult:
+    defect_rate_pct: float
+    observed_pct: float
+    effective_ceiling_pct: float
+    remaining_headroom_pct: float
+    headroom_used_pct: float
+
+
+def compute_defect_ceiling(defect_rate: float, observed: float) -> DefectCeilingResult:
+    """Compute effective benchmark ceiling and remaining headroom given an item defect rate."""
+    if not (0.0 <= defect_rate < 1.0):
+        raise ValueError("defect_rate must be in [0, 1)")
+    if not (0.0 <= observed <= 1.0):
+        raise ValueError("observed must be in [0, 1]")
+    eff_ceiling = 1.0 - defect_rate
+    remaining = max(0.0, eff_ceiling - observed)
+    used = min(1.0, observed / eff_ceiling) if eff_ceiling > 0 else 1.0
+    return DefectCeilingResult(
+        defect_rate_pct=round(defect_rate * 100.0, 2),
+        observed_pct=round(observed * 100.0, 2),
+        effective_ceiling_pct=round(eff_ceiling * 100.0, 2),
+        remaining_headroom_pct=round(remaining * 100.0, 2),
+        headroom_used_pct=round(used * 100.0, 2),
+    )
+
+
 def print_book_examples() -> None:
-    """Print every worked numerical example referenced in the 10-page book."""
+    """Print every worked numerical example referenced in the 12-page book."""
     print("# Worked Examples in Understanding AI Benchmarks\n")
 
-    print("## Ch. 3 — Binomial SE & 95% Wilson CI (at p = 0.70)")
+    print("## Ch. 4 — Binomial SE & 95% Wilson CI (at p = 0.70)")
     print("| n | SE (pp) | 95% CI | Half-width (pp) |")
     print("|---:|---:|---:|---:|")
     for n in (100, 300, 1000, 3000):
@@ -287,7 +388,7 @@ def print_book_examples() -> None:
             f"| {n} | {r.se*100:.2f} | [{r.ci95_low*100:.1f}%, {r.ci95_high*100:.1f}%] | ±{r.half_width_pp:.2f} |"
         )
 
-    print("\n## Ch. 3 — Sample Size: Unpaired vs. Paired (McNemar, d=0.15, 80% power, alpha=0.05)")
+    print("\n## Ch. 4 — Sample Size: Unpaired vs. Paired (McNemar, d=0.15, 80% power, alpha=0.05)")
     print("| Comparison | Delta | Unpaired n | Paired n (d=0.15) | Paired Speedup |")
     print("|---|---:|---:|---:|---:|")
     for p1, p2 in ((0.70, 0.75), (0.70, 0.73), (0.70, 0.71)):
@@ -296,14 +397,23 @@ def print_book_examples() -> None:
             f"| {int(p1*100)}% vs {int(p2*100)}% | {r.delta_pp:.0f} pp | {r.n_unpaired:,} | {r.n_paired:,} | {r.speedup_ratio:.1f}x |"
         )
 
-    print("\n## Ch. 4 — Capability (pass@k) vs. Reliability (pass^k) at n=16, c=8 (p=50%)")
+    print("\n## Ch. 4 — Rare-Failure 95% Upper Confidence Bound (0 Observed Failures)")
+    print("| Trials (n) | Failures | Exact 95% UCB | Rule of Three (3/n) |")
+    print("|---:|---:|---:|---:|")
+    for n in (100, 300, 1000, 3000):
+        r = compute_rare_failure(n, failures=0, confidence=0.95)
+        print(
+            f"| {n:,} | 0 | {r.upper_bound_pct:.2f}% | {r.rule_of_three_pct:.2f}% |"
+        )
+
+    print("\n## Ch. 5 — Capability (pass@k) vs. Reliability (pass^k) at n=16, c=8 (p=50%)")
     print("| k | pass@k | pass^k |")
     print("|---:|---:|---:|")
     for k in (1, 2, 4, 8):
         r = compute_passk(16, 8, k)
         print(f"| {k} | {r.pass_at_k*100:.1f}% | {r.pass_pow_k*100:.2f}% |")
 
-    print("\n## Ch. 5 — Headroom & Half-Life Examples (Ceiling = 100%)")
+    print("\n## Ch. 6 — Headroom & Half-Life Examples (Ceiling = 100%)")
     print("| Scenario | s0 -> s1 | Months | Gap Closed | Half-Life (mo) |")
     print("|---|---|---:|---:|---:|")
     for name, s0, s1, mo in (
@@ -316,7 +426,16 @@ def print_book_examples() -> None:
             f"| {name} | {s0:.0f}% -> {s1:.0f}% | {mo:.0f} | {r.gap_closed_frac*100:.1f}% | {r.half_life_months:.1f} |"
         )
 
-    print("\n## Ch. 7 — LLM-as-a-Judge Bias Correction (Rogan-Gladen, n=500, m1=m0=100)")
+    print("\n## Ch. 6 — Effective Ceiling Under Item/Grader Defect Rate")
+    print("| Defect Rate | Observed Score | Effective Ceiling | Remaining Headroom |")
+    print("|---:|---:|---:|---:|")
+    for d, obs in ((0.15, 0.75), (0.30, 0.65), (0.46, 0.50)):
+        r = compute_defect_ceiling(d, obs)
+        print(
+            f"| {r.defect_rate_pct:.0f}% | {r.observed_pct:.0f}% | {r.effective_ceiling_pct:.0f}% | {r.remaining_headroom_pct:.0f} pp |"
+        )
+
+    print("\n## Ch. 8 — LLM-as-a-Judge Bias Correction (Rogan-Gladen, n=500, m1=m0=100)")
     print("| Observed p_hat | q1 (TPR) | q0 (TNR) | Corrected p | Raw Bias | 95% CI |")
     print("|---:|---:|---:|---:|---:|---:|")
     for p_obs, q1, q0 in ((0.45, 0.95, 0.70), (0.72, 0.92, 0.80), (0.85, 0.95, 0.70)):
@@ -368,6 +487,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_j.add_argument("--m1", type=int, default=100, help="Positive gold calibration items.")
     p_j.add_argument("--m0", type=int, default=100, help="Negative gold calibration items.")
 
+    p_rf = sub.add_parser(
+        "rare-failure",
+        help="Exact one-sided Clopper-Pearson upper bound for rare safety/deployment failures.",
+    )
+    p_rf.add_argument("--n", type=int, required=True, help="Number of independent trials.")
+    p_rf.add_argument("--failures", type=int, default=0, help="Observed severe failures.")
+    p_rf.add_argument("--conf", type=float, default=0.95, help="Confidence level in (0, 1).")
+
+    p_dc = sub.add_parser(
+        "defect-ceiling",
+        help="Effective benchmark ceiling and remaining headroom given an item defect rate.",
+    )
+    p_dc.add_argument("--defect-rate", type=float, required=True, help="Defect fraction in [0, 1).")
+    p_dc.add_argument("--observed", type=float, required=True, help="Observed model score in [0, 1].")
+
     sub.add_parser("book-examples", help="Reproduce every worked table in the book.")
     return parser
 
@@ -414,6 +548,26 @@ def main(argv: list[str] | None = None) -> int:
                         m0_neg=args.m0,
                     )
                 ),
+                indent=2,
+            )
+        )
+    elif args.cmd == "rare-failure":
+        print(
+            json.dumps(
+                asdict(
+                    compute_rare_failure(
+                        args.n,
+                        failures=args.failures,
+                        confidence=args.conf,
+                    )
+                ),
+                indent=2,
+            )
+        )
+    elif args.cmd == "defect-ceiling":
+        print(
+            json.dumps(
+                asdict(compute_defect_ceiling(args.defect_rate, args.observed)),
                 indent=2,
             )
         )

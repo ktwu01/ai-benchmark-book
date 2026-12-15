@@ -2,7 +2,7 @@
 """Build AI-Benchmark-Book.pdf directly from chapters/*.md using WeasyPrint.
 
 Zero third-party Python dependencies (uses stdlib + `weasyprint` CLI).
-Asserts that the compiled PDF is exactly 10 pages.
+Asserts that the compiled PDF is exactly 12 pages.
 """
 
 from __future__ import annotations
@@ -97,45 +97,126 @@ INLINE_MATH_MAP = {
     r"m \ge 100": "<i>m</i> &ge; 100",
     r"q_1, q_0": "<i>q</i><sub>1</sub>, <i>q</i><sub>0</sub>",
     r"H(t)": "<i>H</i>(<i>t</i>)",
+    r"n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}": "<i>n</i><sub>eff</sub> = <i>n</i> / [1 + (<i>m</i>&minus;1)&rho;]",
+    r"n_{\text{eff}} \approx 135": "<i>n</i><sub>eff</sub> &approx; 135",
+    r"p_{\text{upper}} = 1 - 0.05^{1/n} \approx 3/n": "<i>p</i><sub>upper</sub> = 1 &minus; 0.05<sup>1/<i>n</i></sup> &approx; 3/<i>n</i>",
+    r"C_{\text{eff}} = 1 - d": "<i>C</i><sub>eff</sub> = 1 &minus; <i>d</i>",
+    r"C_{\text{eff}}": "<i>C</i><sub>eff</sub>",
+    r"H(t) = C - s(t)": "<i>H</i>(<i>t</i>) = <i>C</i> &minus; <i>s</i>(<i>t</i>)",
+    r"\tau": "&tau;",
+    r"A": "<i>A</i>",
+    r"B, C, D": "<i>B, C, D</i>",
 }
 
 # Inline SVG diagram for Chapter 1 (The 5-Layer Measurement Stack)
 STACK_SVG = """
 <div class="diagram">
-  <svg viewBox="0 0 680 74" width="100%" height="66" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="0 0 680 70" width="100%" height="62" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
       </marker>
     </defs>
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
-      <rect x="4" y="10" width="118" height="52" rx="6" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.3"/>
-      <text x="63" y="32" font-size="10.5" font-weight="700" fill="#1e3a5f">1. Task Dist. (D)</text>
-      <text x="63" y="48" font-size="8.5" fill="#475569">Items &amp; split</text>
+    <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+      <rect x="4" y="9" width="118" height="50" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="63" y="30" font-size="10.2" font-weight="700" fill="#111111">1. Task Dist. (D)</text>
+      <text x="63" y="46" font-size="8.4" fill="#555555">Items &amp; split</text>
 
-      <line x1="122" y1="36" x2="140" y2="36" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="122" y1="34" x2="140" y2="34" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow)"/>
 
-      <rect x="142" y="10" width="118" height="52" rx="6" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.3"/>
-      <text x="201" y="32" font-size="10.5" font-weight="700" fill="#1e3a5f">2. Scaffold (S)</text>
-      <text x="201" y="48" font-size="8.5" fill="#475569">Prompt &amp; tools</text>
+      <rect x="142" y="9" width="118" height="50" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="201" y="30" font-size="10.2" font-weight="700" fill="#111111">2. Scaffold (S)</text>
+      <text x="201" y="46" font-size="8.4" fill="#555555">Prompt &amp; tools</text>
 
-      <line x1="260" y1="36" x2="278" y2="36" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="260" y1="34" x2="278" y2="34" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow)"/>
 
-      <rect x="280" y="10" width="118" height="52" rx="6" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.3"/>
-      <text x="339" y="32" font-size="10.5" font-weight="700" fill="#1e3a5f">3. Harness (H)</text>
-      <text x="339" y="48" font-size="8.5" fill="#475569">Sandbox &amp; parser</text>
+      <rect x="280" y="9" width="118" height="50" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="339" y="30" font-size="10.2" font-weight="700" fill="#111111">3. Harness (H)</text>
+      <text x="339" y="46" font-size="8.4" fill="#555555">Sandbox &amp; parser</text>
 
-      <line x1="398" y1="36" x2="416" y2="36" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="398" y1="34" x2="416" y2="34" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow)"/>
 
-      <rect x="418" y="10" width="118" height="52" rx="6" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.3"/>
-      <text x="477" y="32" font-size="10.5" font-weight="700" fill="#1e3a5f">4. Verifier (V)</text>
-      <text x="477" y="48" font-size="8.5" fill="#475569">Tests / Judge</text>
+      <rect x="418" y="9" width="118" height="50" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="477" y="30" font-size="10.2" font-weight="700" fill="#111111">4. Verifier (V)</text>
+      <text x="477" y="46" font-size="8.4" fill="#555555">Tests / Judge</text>
 
-      <line x1="536" y1="36" x2="554" y2="36" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+      <line x1="536" y1="34" x2="554" y2="34" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow)"/>
 
-      <rect x="556" y="10" width="120" height="52" rx="6" fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.3"/>
-      <text x="616" y="32" font-size="10.5" font-weight="700" fill="#ffffff">5. Metric (M)</text>
-      <text x="616" y="48" font-size="8.5" fill="#cbd5e1">Reported score</text>
+      <rect x="556" y="9" width="120" height="50" rx="3" fill="#f3f3f3" stroke="#111111" stroke-width="1.4"/>
+      <text x="616" y="30" font-size="10.2" font-weight="700" fill="#111111">5. Metric (M)</text>
+      <text x="616" y="46" font-size="8.4" fill="#444444">Reported score</text>
+    </g>
+  </svg>
+</div>
+"""
+
+# Inline SVG diagram for Chapter 2 (The Measurement-to-Decision Chain)
+VALIDITY_CHAIN_SVG = """
+<div class="diagram">
+  <svg viewBox="0 0 680 66" width="100%" height="58" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+      </marker>
+    </defs>
+    <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+      <rect x="4" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="79" y="28" font-size="10.2" font-weight="700" fill="#111111">1. Observation</text>
+      <text x="79" y="44" font-size="8.4" fill="#555555">Responses &amp; traces</text>
+
+      <line x1="154" y1="32" x2="176" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow2)"/>
+
+      <rect x="178" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="253" y="28" font-size="10.2" font-weight="700" fill="#111111">2. Construct</text>
+      <text x="253" y="44" font-size="8.4" fill="#555555">Inferred capability</text>
+
+      <line x1="328" y1="32" x2="350" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow2)"/>
+
+      <rect x="352" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="427" y="28" font-size="10.2" font-weight="700" fill="#111111">3. Validity Evidence</text>
+      <text x="427" y="44" font-size="8.4" fill="#555555">Coverage &amp; transfer</text>
+
+      <line x1="502" y1="32" x2="524" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow2)"/>
+
+      <rect x="526" y="8" width="150" height="48" rx="3" fill="#f3f3f3" stroke="#111111" stroke-width="1.4"/>
+      <text x="601" y="28" font-size="10.2" font-weight="700" fill="#111111">4. Decision</text>
+      <text x="601" y="44" font-size="8.4" fill="#444444">Shortlist vs. Deploy</text>
+    </g>
+  </svg>
+</div>
+"""
+
+# Inline SVG diagram for Chapter 10 (Find -> Cut -> Build -> Run)
+AUTHORING_LOOP_SVG = """
+<div class="diagram">
+  <svg viewBox="0 0 680 66" width="100%" height="58" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+      </marker>
+    </defs>
+    <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+      <rect x="4" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="79" y="28" font-size="10.2" font-weight="700" fill="#111111">1. Find</text>
+      <text x="79" y="44" font-size="8.4" fill="#555555">Mine real failure logs</text>
+
+      <line x1="154" y1="32" x2="176" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow3)"/>
+
+      <rect x="178" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="253" y="28" font-size="10.2" font-weight="700" fill="#111111">2. Cut</text>
+      <text x="253" y="44" font-size="8.4" fill="#555555">Slice core gap segment</text>
+
+      <line x1="328" y1="32" x2="350" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow3)"/>
+
+      <rect x="352" y="8" width="150" height="48" rx="3" fill="#ffffff" stroke="#222222" stroke-width="1.1"/>
+      <text x="427" y="28" font-size="10.2" font-weight="700" fill="#111111">3. Build</text>
+      <text x="427" y="44" font-size="8.4" fill="#555555">Pinned Docker + prompt</text>
+
+      <line x1="502" y1="32" x2="524" y2="32" stroke="#333333" stroke-width="1.1" marker-end="url(#arrow3)"/>
+
+      <rect x="526" y="8" width="150" height="48" rx="3" fill="#f3f3f3" stroke="#111111" stroke-width="1.4"/>
+      <text x="601" y="28" font-size="10.2" font-weight="700" fill="#111111">4. Run &amp; Read</text>
+      <text x="601" y="44" font-size="8.4" fill="#444444">Oracle + trajectory audit</text>
     </g>
   </svg>
 </div>
@@ -189,12 +270,18 @@ def render_inline(text: str) -> str:
     return text
 
 
-def md_to_html(md_text: str, is_preface: bool = False, is_ch1: bool = False) -> str:
+def md_to_html(
+    md_text: str,
+    is_preface: bool = False,
+    is_ch1: bool = False,
+    is_ch2: bool = False,
+    is_ch10: bool = False,
+) -> str:
     lines = md_text.strip().splitlines()
     out: list[str] = []
     i = 0
     n = len(lines)
-    inserted_stack = False
+    inserted_diagram = False
 
     while i < n:
         line = lines[i]
@@ -230,7 +317,7 @@ def md_to_html(md_text: str, is_preface: bool = False, is_ch1: bool = False) -> 
                 out.append(
                     """
                     <div class="cover-banner">
-                      <div class="cover-kicker">OPEN-SOURCE 10-PAGE MONOGRAPH · v0.1</div>
+                      <div class="cover-kicker">OPEN-SOURCE 12-PAGE MONOGRAPH · v0.2</div>
                       <div class="cover-title">Understanding AI Benchmarks</div>
                       <div class="cover-subtitle">Quantitative Analysis and Evaluation Design</div>
                       <div class="cover-meta">ktwu01 &nbsp;·&nbsp; Companion code: <code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book</div>
@@ -246,9 +333,15 @@ def md_to_html(md_text: str, is_preface: bool = False, is_ch1: bool = False) -> 
         if stripped.startswith("## "):
             heading = stripped[3:].strip()
             out.append(f"<h2>{render_inline(heading)}</h2>")
-            if is_ch1 and not inserted_stack and "Measurement Stack" in heading:
+            if is_ch1 and not inserted_diagram and "Measurement Stack" in heading:
                 out.append(STACK_SVG)
-                inserted_stack = True
+                inserted_diagram = True
+            elif is_ch2 and not inserted_diagram and "Compass vs. Certificate" in heading:
+                out.append(VALIDITY_CHAIN_SVG)
+                inserted_diagram = True
+            elif is_ch10 and not inserted_diagram and "Find" in heading:
+                out.append(AUTHORING_LOOP_SVG)
+                inserted_diagram = True
             i += 1
             continue
 
@@ -342,25 +435,25 @@ def md_to_html(md_text: str, is_preface: bool = False, is_ch1: bool = False) -> 
 CSS = """
 @page {
   size: letter;
-  margin: 0.56in 0.62in 0.58in 0.62in;
+  margin: 0.58in 0.65in 0.58in 0.65in;
   @top-right {
     content: "Understanding AI Benchmarks";
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 7.5pt;
-    color: #64748b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 7.6pt;
+    font-style: italic;
+    color: #555555;
   }
   @bottom-left {
     content: "github.com/ktwu01/ai-benchmark-book";
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 7.5pt;
-    color: #64748b;
+    color: #555555;
   }
   @bottom-right {
-    content: "Page " counter(page) " of " counter(pages);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 7.5pt;
-    font-weight: 600;
-    color: #334155;
+    content: counter(page) " / " counter(pages);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 7.8pt;
+    color: #222222;
   }
 }
 
@@ -371,10 +464,10 @@ CSS = """
 * { box-sizing: border-box; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-size: 9.2pt;
-  line-height: 1.42;
-  color: #0f172a;
+  font-family: Georgia, "Charter", "Times New Roman", serif;
+  font-size: 8.9pt;
+  line-height: 1.41;
+  color: #111111;
   margin: 0;
   padding: 0;
 }
@@ -388,84 +481,89 @@ section.chapter.first {
 }
 
 .cover-banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-  color: #ffffff;
-  padding: 15px 18px;
-  border-radius: 7px;
-  margin-bottom: 12px;
+  background: #ffffff;
+  color: #111111;
+  padding: 6px 0 10px 0;
+  border-top: 2px solid #111111;
+  border-bottom: 1px solid #111111;
+  margin-bottom: 11px;
 }
 
 .cover-kicker {
-  font-size: 7.2pt;
-  letter-spacing: 1.1px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.0pt;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: #93c5fd;
-  font-weight: 700;
+  color: #555555;
+  font-weight: 600;
   margin-bottom: 3px;
 }
 
 .cover-title {
-  font-size: 20pt;
-  font-weight: 800;
-  letter-spacing: -0.3px;
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: -0.2px;
   line-height: 1.15;
+  color: #111111;
 }
 
 .cover-subtitle {
-  font-size: 10.8pt;
-  color: #e2e8f0;
-  margin-top: 3px;
+  font-size: 10.4pt;
+  font-style: italic;
+  color: #333333;
+  margin-top: 2px;
   font-weight: 400;
 }
 
 .cover-meta {
-  font-size: 7.8pt;
-  color: #cbd5e1;
-  margin-top: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 7.6pt;
+  color: #555555;
+  margin-top: 6px;
 }
 
 .cover-meta code {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: #f3f3f3;
+  color: #111111;
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 h1 {
-  font-size: 14.5pt;
-  font-weight: 800;
-  color: #0f172a;
-  border-bottom: 2px solid #1e3a5f;
+  font-size: 14.0pt;
+  font-weight: 700;
+  color: #111111;
+  border-bottom: 1.2px solid #111111;
   padding-bottom: 4px;
   margin: 0 0 8px 0;
   line-height: 1.2;
 }
 
 h1.preface-h1 {
-  font-size: 12.2pt;
-  border-bottom: 1.5px solid #cbd5e1;
+  font-size: 11.6pt;
+  border-bottom: 0.75px solid #999999;
   margin-bottom: 6px;
 }
 
 h2 {
-  font-size: 10.6pt;
+  font-size: 10.2pt;
   font-weight: 700;
-  color: #1e3a5f;
-  margin: 10px 0 4px 0;
+  color: #111111;
+  margin: 9px 0 4px 0;
   line-height: 1.25;
 }
 
 p {
-  margin: 0 0 6px 0;
+  margin: 0 0 5.5px 0;
 }
 
 ul, ol {
-  margin: 3px 0 7px 0;
+  margin: 3px 0 6.5px 0;
   padding-left: 17px;
 }
 
 li {
-  margin-bottom: 3.5px;
+  margin-bottom: 3px;
 }
 
 .list-cont {
@@ -473,61 +571,63 @@ li {
 }
 
 a {
-  color: #1d4ed8;
-  text-decoration: none;
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #999999;
+  text-underline-offset: 2px;
 }
 
 code {
   font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-  font-size: 8.1pt;
-  background: #f1f5f9;
-  color: #0f172a;
+  font-size: 7.8pt;
+  background: #f4f4f4;
+  color: #111111;
   padding: 1px 3.5px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 pre {
-  background: #0f172a;
-  color: #f8fafc;
-  padding: 6px 10px;
-  border-radius: 5px;
+  background: #f7f7f7;
+  color: #111111;
+  border: 0.75px solid #cccccc;
+  padding: 6px 9px;
+  border-radius: 2px;
   margin: 5px 0 7px 0;
   overflow: hidden;
 }
 
 pre code {
   background: transparent;
-  color: #f8fafc;
+  color: #111111;
   padding: 0;
-  font-size: 8.2pt;
+  font-size: 8.0pt;
 }
 
 blockquote {
-  margin: 7px 0;
-  padding: 6px 10px;
-  background: #eff6ff;
-  border-left: 3.5px solid #1e3a5f;
-  border-radius: 0 4px 4px 0;
-  color: #1e293b;
-  font-size: 8.8pt;
+  margin: 6px 0;
+  padding: 5px 10px;
+  background: #fafafa;
+  border-left: 2.2px solid #333333;
+  color: #222222;
+  font-size: 8.5pt;
 }
 
 .math-block {
   text-align: center;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 5px;
-  padding: 6px 10px;
-  margin: 6px 0 7px 0;
+  background: #ffffff;
+  border-top: 0.5px solid #dddddd;
+  border-bottom: 0.5px solid #dddddd;
+  padding: 5px 8px;
+  margin: 5px 0 6px 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 10pt;
-  color: #0f172a;
+  font-size: 9.8pt;
+  color: #111111;
 }
 
 .math-block.compact {
-  padding: 4px 8px;
-  margin: 4px 0;
-  font-size: 9.5pt;
+  padding: 3.5px 6px;
+  margin: 3.5px 0;
+  font-size: 9.2pt;
 }
 
 .math {
@@ -537,47 +637,51 @@ blockquote {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 6px 0 8px 0;
-  font-size: 8.1pt;
+  margin: 5.5px 0 7.5px 0;
+  font-size: 7.8pt;
   line-height: 1.3;
+  border-top: 1.3px solid #111111;
+  border-bottom: 1.3px solid #111111;
 }
 
 thead tr {
-  background: #1e3a5f;
-  color: #ffffff;
+  background: #f7f7f7;
+  color: #111111;
+  border-bottom: 0.8px solid #444444;
 }
 
 th {
-  padding: 4px 6px;
-  font-weight: 600;
-  border: 1px solid #1e3a5f;
+  padding: 4px 5.5px;
+  font-weight: 700;
+  border: none;
 }
 
 th code {
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: #eaeaea;
+  color: #111111;
 }
 
 td {
-  padding: 3.5px 6px;
-  border: 1px solid #cbd5e1;
+  padding: 3.2px 5.5px;
+  border: none;
+  border-bottom: 0.4px solid #e2e2e2;
   vertical-align: top;
 }
 
-tbody tr:nth-child(even) {
-  background: #f8fafc;
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .diagram {
-  margin: 5px 0 6px 0;
+  margin: 4px 0 6px 0;
 }
 """
 
 
 def build() -> None:
     chapter_files = sorted(CHAPTERS_DIR.glob("*.md"))
-    if len(chapter_files) != 10:
-        raise RuntimeError(f"Expected 10 chapter files, found {len(chapter_files)}")
+    if len(chapter_files) != 12:
+        raise RuntimeError(f"Expected 12 chapter files, found {len(chapter_files)}")
 
     sections: list[str] = []
     for idx, path in enumerate(chapter_files):
@@ -586,6 +690,8 @@ def build() -> None:
             text,
             is_preface=(idx == 0),
             is_ch1=(idx == 1),
+            is_ch2=(idx == 2),
+            is_ch10=(idx == 10),
         )
         cls = "chapter first" if idx == 0 else "chapter"
         sections.append(f'<section class="{cls}">\n{body}\n</section>')
@@ -613,7 +719,7 @@ def build() -> None:
 
     subprocess.run([weasyprint, str(html_path), str(OUTPUT_PDF)], check=True)
 
-    # Verify exact 10-page count if pdfinfo is available
+    # Verify exact 12-page count if pdfinfo is available
     pdfinfo = shutil.which("pdfinfo")
     if pdfinfo:
         info = subprocess.check_output([pdfinfo, str(OUTPUT_PDF)], text=True)
@@ -621,8 +727,8 @@ def build() -> None:
         if m:
             pages = int(m.group(1))
             print(f"Built {OUTPUT_PDF.name}: {pages} pages")
-            if pages != 10:
-                raise RuntimeError(f"Expected exactly 10 pages, got {pages}")
+            if pages != 12:
+                raise RuntimeError(f"Expected exactly 12 pages, got {pages}")
             return
     print(f"Built {OUTPUT_PDF.name}")
 
