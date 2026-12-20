@@ -1,0 +1,213 @@
+/* Academic Monochrome / Slate Monograph Styling for MkDocs Material */
+
+:root {
+  --md-text-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --md-code-font: "SFMono-Regular", Menlo, Monaco, Consolas, "Noto Sans Mono CJK SC", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #111827;
+  --md-primary-fg-color--light: #374151;
+  --md-primary-fg-color--dark: #030712;
+  --md-accent-fg-color: #2563eb;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0f172a;
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #020617;
+  --md-accent-fg-color: #60a5fa;
+}
+
+.md-typeset {
+  font-size: 0.82rem;
+  line-height: 1.68;
+}
+
+.md-typeset h1 {
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+  border-bottom: 1.5px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.35em;
+  margin-bottom: 0.9em;
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 1.45em;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.76rem;
+  border-top: 1.5px solid var(--md-default-fg-color--light);
+  border-bottom: 1.5px solid var(--md-default-fg-color--light);
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 700;
+  background-color: var(--md-code-bg-color);
+}
+
+/* Inline Localized Vector SVG Diagrams */
+.diagram {
+  margin: 1rem 0 1.25rem 0;
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  overflow-x: auto;
+}
+
+.diagram svg {
+  display: block;
+  min-width: 560px;
+  max-width: 100%;
+  height: auto;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-box {
+  fill: #1e293b;
+  stroke: #94a3b8;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-box-accent {
+  fill: #0f172a;
+  stroke: #e2e8f0;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-title {
+  fill: #f8fafc;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-sub {
+  fill: #cbd5e1;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-line,
+[data-md-color-scheme="slate"] .diagram .svg-feedback {
+  stroke: #94a3b8;
+}
+
+[data-md-color-scheme="slate"] .diagram .svg-arrow-head {
+  fill: #94a3b8;
+}
+
+/* PDF & arXiv Editions Download Cards & Embedded Viewer */
+.edition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem 0;
+}
+
+.edition-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  background: var(--md-code-bg-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.edition-card h3 {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.edition-card p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.5;
+}
+
+.edition-meta {
+  font-family: var(--md-code-font);
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.edition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edition-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  color: var(--md-default-fg-color) !important;
+  background: var(--md-default-bg-color);
+  cursor: pointer;
+}
+
+.edition-btn.primary {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #ffffff !important;
+}
+
+[data-md-color-scheme="slate"] .edition-btn.primary {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff !important;
+}
+
+.pdf-switcher-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.pdf-tab-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 5px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pdf-tab-btn.active {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .pdf-tab-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.pdf-viewer-shell {
+  width: 100%;
+  height: 78vh;
+  min-height: 540px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.pdf-viewer-shell iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}

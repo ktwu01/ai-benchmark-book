@@ -1,4 +1,6 @@
 build/
+_web/
+_site/
 __pycache__/
 *.pyc
 .DS_Store
