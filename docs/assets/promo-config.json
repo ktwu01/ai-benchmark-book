@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "width_px": 900,
+    "height_px": 1200,
+    "scale": 2,
+    "repo_short": "ai-benchmark-book.com",
+    "qr_url": "https://github.com/ktwu01/ai-benchmark-book",
+    "readers_logos": [
+      {"file": "openai.svg", "alt": "OpenAI", "height_px": 20},
+      {"file": "anthropic.svg", "alt": "Anthropic", "height_px": 15},
+      {"file": "google.svg", "alt": "Google", "height_px": 20},
+      {"file": "nvidia.svg", "alt": "NVIDIA", "height_px": 19},
+      {"file": "meta.svg", "alt": "Meta", "height_px": 18},
+      {"file": "harvard.svg", "alt": "Harvard", "height_px": 21},
+      {"file": "mit.svg", "alt": "MIT", "height_px": 18},
+      {"file": "tsinghua.svg", "alt": "Tsinghua", "height_px": 22}
+    ]
+  },
+  "locales": {
+    "zh": {
+      "html_lang": "zh-CN",
+      "title_prefix": "《",
+      "title_highlight": "从零到一",
+      "title_main": "理解 AI Benchmark》",
+      "subtitle_primary": "为什么 AI 跑分总拿第一、一干真活就翻车？怎么看懂并造出一套真评测",
+      "subtitle_secondary": "Understanding AI Benchmarks: How AI Tests Really Work, Why They Break, and How to Build Good Ones",
+      "projects_heading": "我亲手写过这 8 个 AI 评测与训练项目的代码",
+      "projects_sub": "踩过的真坑，全写进书里了",
+      "projects": [
+        {
+          "name": "Benchmark Radar",
+          "role": "负责人 · HF #1",
+          "accent": "sky",
+          "desc": "每天自动追踪全球新出的 AI 评测（覆盖 41 个来源、74,000+ 条记录，461 Stars，400+ 用户）"
+        },
+        {
+          "name": "Benchmarks' First Exam",
+          "role": "负责人 · BFE 1.1",
+          "accent": "sky",
+          "desc": "把全球 33,735 条评测记录和 121 份大模型成绩单按真实难度分成 13 级（L0–L12）"
+        },
+        {
+          "name": "ESM-Bench",
+          "role": "负责人 · 107 题",
+          "accent": "teal",
+          "desc": "107 道地球与气候模拟真题：平时写代码拿高分的 AI，一遇到真实物理定律正确率不到 20%"
+        },
+        {
+          "name": "Noah-MP-Bench",
+          "role": "负责人 · AAAI-27",
+          "accent": "teal",
+          "desc": "检查 AI 改的气候代码符不符合能量与水分守恒，揪出“表面能跑通、结果全算错”的假高分"
+        },
+        {
+          "name": "Terminal-Bench Science",
+          "role": "代码贡献者",
+          "accent": "indigo",
+          "desc": "把大气、水文、海洋科研放进真实命令行测试，堵住 AI 偷看答案、联网搜题等作弊漏洞"
+        },
+        {
+          "name": "ASI-Bench",
+          "role": "核心贡献者",
+          "accent": "indigo",
+          "desc": "参与编写地球科学评测题：一旦撤掉人类给的分步提示，顶尖 AI 得分直接从 50.9 掉到 26.6"
+        },
+        {
+          "name": "ScienceIDE",
+          "role": "核心作者 · HF #1",
+          "accent": "amber",
+          "desc": "把 64 个真实科学软件变成 AI 训练场：必须重新编译且物理计算结果对上才给分，防 AI 骗分"
+        },
+        {
+          "name": "MatrAIx",
+          "role": "核心贡献 · Nature 审稿",
+          "accent": "amber",
+          "desc": "83 亿虚拟人物世界模拟：搭建数据校验与去重流水线，筛出 38,000 个真实不重复的人物画像"
+        }
+      ],
+      "quote_lead": "为什么要写这本书？",
+      "quote_body": "很多 AI 发榜时分数高得吓人，一拿到真实工作里就到处出错——往往不是 AI 突然变笨了，而是测它的“考卷”本身就有漏洞。我把做这 8 个评测项目踩过的真坑，写成这本谁都能看懂的开源书。",
+      "readers_label": "Viewed or used by researchers from（Benchmark Radar 读者与使用学者来自）",
+      "stats": [
+        {
+          "num": "74,000+",
+          "accent": "sky",
+          "cap": "Benchmark Radar 收录评测记录（41 个来源 · 461 Stars · 400+ 用户）"
+        },
+        {
+          "num": "15→3.8月",
+          "accent": "teal",
+          "cap": "一套新题库的平均“保质期”暴跌 75%，几个月就被刷满失效"
+        },
+        {
+          "num": "+21.9 分",
+          "accent": "amber",
+          "cap": "没校准的 AI 裁判给差生乱加的虚高分；让 AI 自己定考纲会漏掉 1/4 要求"
+        },
+        {
+          "num": "1 / 4,631",
+          "accent": "rose",
+          "cap": "四千多个评测里，真正考“连出题人自己都还不知道答案”的只有 1 个"
+        }
+      ],
+      "ladder_heading": "全球 AI 评测到底在考什么？（BFE 1.1 十三级真实难度体检）",
+      "ladder_sub": "33,735 条记录 · 121 份模型卡",
+      "bands": [
+        {
+          "badge": "第 1 档 L0–L2",
+          "band_class": "b1",
+          "title": "像学校做卷子：有唯一标准答案",
+          "levels": "L0 查现成资料 · L1 几分钟刷题 · L2 博士级考题",
+          "share": "占新评测 74.0% / 老题库 90.4%"
+        },
+        {
+          "badge": "第 2 档 L3–L5",
+          "band_class": "b2",
+          "title": "像真实去上班：放进电脑环境里干活",
+          "levels": "L3 改真实代码库 · L4 连续几小时用工具干活 · L5 独立交付整份工作",
+          "share": "占新评测 18.5% / 模型卡 36.1%"
+        },
+        {
+          "badge": "第 3 档 L6–L8",
+          "band_class": "b3",
+          "title": "像做科研实验：复现论文或优化系统",
+          "levels": "L6 给评测本身挑错 · L7 复现已知论文结果 · L8 优化改进 AI 自己",
+          "share": "占新评测 7.5% / 模型卡 3.0%"
+        },
+        {
+          "badge": "第 4 档 L9–L12",
+          "band_class": "b4",
+          "title": "真正探索未知：开跑前全世界没人知道答案",
+          "levels": "L9 解未解难题 · L10 预测未来真事 · L11 品味与判断 · L12 自己提出好问题",
+          "share": "4,631 个里仅 1 个 (0.2%)"
+        }
+      ],
+      "pillars": [
+        "一个跑分背后的 5 层猫腻",
+        "同样测准怎么省下 60% 题目成本",
+        "“蒙对一次” vs “每次都稳”",
+        "怎么抓出 AI 背答案和钻空子作弊",
+        "怎么纠偏胡乱打分的 AI 裁判",
+        "造一套靠谱评测的 14 条检查清单"
+      ],
+      "author_name": "Koutian Wu",
+      "author_affil": "benchmark-radar.org",
+      "cta_hint": "右侧扫码直达 GitHub 开源仓库 · 免费在线阅读与下载 PDF"
+    },
+    "en": {
+      "html_lang": "en",
+      "title_prefix": "",
+      "title_highlight": "Understanding",
+      "title_main": " AI Benchmarks",
+      "subtitle_primary": "Why AI Models Top the Charts on Launch Day and Break on Real Work the Next Morning",
+      "subtitle_secondary": "《从零到一理解 AI Benchmark》 · How AI Tests Really Work, Why They Break, and How to Build Good Ones",
+      "projects_heading": "BUILT FROM WRITING CODE ACROSS 8 REAL AI BENCHMARKS & ENVIRONMENTS",
+      "projects_sub": "Every mistake I saw is in this book",
+      "projects": [
+        {
+          "name": "Benchmark Radar",
+          "role": "Creator · HF #1 Paper",
+          "accent": "sky",
+          "desc": "Tracks every new AI benchmark daily across 41 sources (74,000+ records, 461 GitHub stars, 400+ users)"
+        },
+        {
+          "name": "Benchmarks' First Exam",
+          "role": "Lead · BFE 1.1",
+          "accent": "sky",
+          "desc": "Grades 33,735 benchmark records & 121 model cards on 13 levels (L0–L12) by what passing actually takes"
+        },
+        {
+          "name": "ESM-Bench",
+          "role": "Creator · 107 Tasks",
+          "accent": "teal",
+          "desc": "107 climate & Earth-model tasks: top coding agents drop below 20% once real physics laws apply"
+        },
+        {
+          "name": "Noah-MP-Bench",
+          "role": "Lead & AAAI-27",
+          "accent": "teal",
+          "desc": "Checks if AI edits to land-climate code conserve energy & water—catching runs that compile yet break physics"
+        },
+        {
+          "name": "Terminal-Bench Science",
+          "role": "Code Contributor",
+          "accent": "indigo",
+          "desc": "Runs real atmospheric, hydrology & ocean workflows in terminals while blocking answer leaks & shortcuts"
+        },
+        {
+          "name": "ASI-Bench",
+          "role": "Core Contributor",
+          "accent": "indigo",
+          "desc": "Co-authored Earth Science tasks: take away human step-by-step hints and AI scores drop from 50.9 to 26.6"
+        },
+        {
+          "name": "ScienceIDE",
+          "role": "Core Author · HF #1",
+          "accent": "amber",
+          "desc": "Turns 64 real scientific codebases into AI training grounds—scored by recompiling & matching physics numbers"
+        },
+        {
+          "name": "MatrAIx",
+          "role": "Core · Nature Rev.",
+          "accent": "amber",
+          "desc": "8.3B-agent world simulation: built validation & deduplication pipelines yielding 38,000 unique personas"
+        }
+      ],
+      "quote_lead": "Why I wrote this book:",
+      "quote_body": "When a top-ranked AI fails on real work, the model didn't suddenly get dumb—the test itself had holes in it. Here is everything I learned building 8 real AI benchmarks, explained simply from zero to one.",
+      "readers_label": "Viewed or used by researchers from",
+      "stats": [
+        {
+          "num": "74,000+",
+          "accent": "sky",
+          "cap": "Benchmark records in Benchmark Radar (41 sources · 461 stars · 400+ users)"
+        },
+        {
+          "num": "15→3.8 mo",
+          "accent": "teal",
+          "cap": "How fast a typical static benchmark gets maxed out today (-75% lifespan)"
+        },
+        {
+          "num": "+21.9 pts",
+          "accent": "amber",
+          "cap": "Fake score boost an uncalibrated AI judge gives weak models"
+        },
+        {
+          "num": "1 / 4,631",
+          "accent": "rose",
+          "cap": "Benchmarks asking a question nobody knew the answer to at run start"
+        }
+      ],
+      "ladder_heading": "WHAT DO AI BENCHMARKS ACTUALLY TEST? (BFE 1.1 · 13 LEVELS)",
+      "ladder_sub": "33,735 Records · 121 Model Cards",
+      "bands": [
+        {
+          "badge": "Band 1 · L0–L2",
+          "band_class": "b1",
+          "title": "Like a school exam: one known right answer",
+          "levels": "L0 Look up a fact · L1 Quick quiz · L2 PhD-level exam question",
+          "share": "74.0% New / 90.4% Catalog"
+        },
+        {
+          "badge": "Band 2 · L3–L5",
+          "band_class": "b2",
+          "title": "Like real work: use tools inside a real computer",
+          "levels": "L3 Edit real codebases · L4 Multi-hour agent work · L5 Deliver a whole job",
+          "share": "18.5% New / 36.1% Cards"
+        },
+        {
+          "badge": "Band 3 · L6–L8",
+          "band_class": "b3",
+          "title": "Like lab research: reproduce papers or tune systems",
+          "levels": "L6 Audit a broken test · L7 Reproduce a paper · L8 Improve an AI baseline",
+          "share": "7.5% New / 3.0% Cards"
+        },
+        {
+          "badge": "Band 4 · L9–L12",
+          "band_class": "b4",
+          "title": "True discovery: nobody knows the answer at run start",
+          "levels": "L9 Solve open problems · L10 Forecast future · L11 Taste & judgment · L12 Ask new questions",
+          "share": "Only 1 of 4,631 (0.2%)"
+        }
+      ],
+      "pillars": [
+        "5 hidden layers behind every score",
+        "Cut eval sample cost by 60%",
+        "Lucky 1-of-k pass vs reliable every time",
+        "Catching memorized answers & cheating",
+        "Fixing biased AI judges",
+        "14-step checklist to build a good eval"
+      ],
+      "author_name": "Koutian Wu",
+      "author_affil": "benchmark-radar.org",
+      "cta_hint": "Scan QR code for GitHub repository · Read free online or download PDF"
+    }
+  }
+}
