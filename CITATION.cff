@@ -73,6 +73,10 @@ references:
         given-names: Koutian
       - family-names: Shang
         given-names: Ergan
+      - family-names: Xu
+        given-names: Jiajun
+      - family-names: Yang
+        given-names: Xinmei
     year: 2026
     doi: "10.48550/arXiv.2612.02337"
     url: "https://arxiv.org/abs/2612.02337"

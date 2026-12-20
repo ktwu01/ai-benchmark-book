@@ -23,7 +23,7 @@ Inspired by first-principles systems monographs such as [*ai-infra-book*](https:
 - **[Benchmark Radar](https://benchmark-radar.org)** ([arXiv:2609.11115](https://arxiv.org/abs/2609.11115); [GitHub](https://github.com/ktwu01/benchmark-radar); [Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar)) — Maintaining two strictly separated populations (`2026-12-20` live corpus):
   - **Daily Discovery Corpus:** **38,904** distinct discovery artifact entities (**74,094** cumulative observations across **144** daily snapshots from **42** public discovery sources).
   - **Shared Benchmark Catalog:** **4,530** canonical benchmark records across **8** catalog sources (**15,961** active protocol-tagged numeric score observations across **1,201** distinct models from **113** organizations).
-- **[Benchmarks' First Exam (BFE 1.0)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [GitHub](https://github.com/ktwu01/benchmark-first-exam); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)) — The 13-level capability rubric (**L0–L12**) audited across `Benchmark Radar v0.16.0` (**33,735** frozen records: **29,891** discovery records across **41** discovery sources and **3,844** catalog benchmarks across **6** leaderboards and registries, yielding **4,631** levelled benchmark records / **4,525** deduplicated) plus **121** frontier model cards across **18** organizations (`v0.18.0`).
+- **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [GitHub](https://github.com/ktwu01/benchmark-first-exam); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)) — The 13-level capability rubric (**L0–L12**, from retrieval to problem formulation) audited across `Benchmark Radar v0.16.0` (**33,735** frozen records: **29,891** discovery records across **41** discovery sources and **3,844** catalog benchmarks across **6** leaderboards and registries, yielding **4,631** levelled benchmark records / **4,525** deduplicated) plus **121** frontier model cards across **18** organizations (`v0.18.0`).
 
 ## Table of Contents (14 Chapters)
 
@@ -113,7 +113,7 @@ If this monograph, its formulas, or its companion calculators support your resea
 
 @misc{wu2026bfe,
   title         = {Benchmarks' First Exam: 13 Levels of AI Benchmarks},
-  author        = {Wu, Koutian and Shang, Ergan},
+  author        = {Wu, Koutian and Shang, Ergan and Xu, Jiajun and Yang, Xinmei},
   year          = {2026},
   eprint        = {2612.02337},
   archivePrefix = {arXiv},

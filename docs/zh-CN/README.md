@@ -23,7 +23,7 @@
 - **[Benchmark Radar](https://benchmark-radar.org)**（[arXiv:2609.11115](https://arxiv.org/abs/2609.11115)；[GitHub](https://github.com/ktwu01/benchmark-radar)；[Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar)）——严格隔离统计口径截然不同的两大总体（`2026-12-20` 实时语料库）：
   - **每日发现语料库（Daily Discovery Corpus）：** 收录 **38,904** 个去重发现实体（跨 **42** 个公开数据源、**144** 个每日快照累计采集 **74,094** 条观测证据）。
   - **共享 Benchmark 目录（Shared Benchmark Catalog）：** 跨 **8** 个目录源维护 **4,530** 条规范化 benchmark 记录（追踪来自 **113** 家机构的 **1,201** 个不同模型上的 **15,961** 条带评测协议标签的有效数值分数观测）。
-- **[Benchmarks' First Exam (BFE 1.0)](https://benchmarkfirstexam.com)**（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)；[GitHub](https://github.com/ktwu01/benchmark-first-exam)；[Radar `/bfe/`](https://benchmark-radar.org/bfe/)）——包含 13 个能力等级（**L0–L12**）的评测标尺，已在冻结版 `Benchmark Radar v0.16.0`（共 **33,735** 条记录：跨 **41** 个发现源的 **29,891** 条发现记录与跨 **6** 个榜单和注册表的 **3,844** 条目录 benchmark，合计产出 **4,631** 条已定级记录 / 去重后 **4,525** 条）以及跨 **18** 家机构的 **121** 份前沿模型发布卡（`v0.18.0`）上完成系统审计。
+- **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)**（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)；[GitHub](https://github.com/ktwu01/benchmark-first-exam)；[Radar `/bfe/`](https://benchmark-radar.org/bfe/)）——包含 13 个能力等级（**L0–L12**，从检索一直到提出新问题）的评测标尺，已在冻结版 `Benchmark Radar v0.16.0`（共 **33,735** 条记录：跨 **41** 个发现源的 **29,891** 条发现记录与跨 **6** 个榜单和注册表的 **3,844** 条目录 benchmark，合计产出 **4,631** 条已定级记录 / 去重后 **4,525** 条）以及跨 **18** 家机构的 **121** 份前沿模型发布卡（`v0.18.0`）上完成系统审计。
 
 ## 全书目录（共 14 章）
 
@@ -116,7 +116,7 @@ python3 scripts/build_pdf.py --all-languages
 
 @misc{wu2026bfe,
   title         = {Benchmarks' First Exam: 13 Levels of AI Benchmarks},
-  author        = {Wu, Koutian and Shang, Ergan},
+  author        = {Wu, Koutian and Shang, Ergan and Xu, Jiajun and Yang, Xinmei},
   year          = {2026},
   eprint        = {2612.02337},
   archivePrefix = {arXiv},
