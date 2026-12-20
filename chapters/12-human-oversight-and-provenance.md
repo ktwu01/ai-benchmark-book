@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](11-production-flywheels.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/12-human-oversight-and-provenance.md) · [Next →](13-design-checklist.md)
+<!-- book-nav-end -->
+
 # Chapter 12: Scalable Oversight, Provenance, and Human Understanding
 
 As autonomous agents author multi-thousand-line patches, formal proofs, and scientific

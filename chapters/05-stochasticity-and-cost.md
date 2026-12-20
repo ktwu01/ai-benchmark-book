@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](04-sample-size-and-power.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/05-stochasticity-and-cost.md) · [Next →](06-saturation-and-half-life.md)
+<!-- book-nav-end -->
+
 # Chapter 5: Stochasticity, pass@k vs. pass^k, and Cost-Latency Frontiers
 
 Modern language models are stochastic samplers, and test-time reasoning agents convert

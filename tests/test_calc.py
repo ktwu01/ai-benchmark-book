@@ -191,8 +191,13 @@ class TestBookCalculations(unittest.TestCase):
         chapters = sorted((ROOT / "chapters").glob("*.md"))
         self.assertEqual([p.name for p in chapters], [name for name, _ in expected])
         for path, title in zip(chapters, [t for _, t in expected]):
-            first_line = path.read_text(encoding="utf-8").splitlines()[0].strip()
-            self.assertEqual(first_line, title)
+            lines = [
+                ln.strip()
+                for ln in path.read_text(encoding="utf-8").splitlines()
+                if ln.strip().startswith("# ")
+            ]
+            self.assertTrue(lines, f"Missing H1 in {path.name}")
+            self.assertEqual(lines[0], title)
 
     def test_public_facts_and_citation_guardrails(self) -> None:
         banned = (
@@ -205,11 +210,21 @@ class TestBookCalculations(unittest.TestCase):
             "benchmark-radar.org/blog/2026-",
             "benchmark-radar.org/blog/zh/2026-",
         )
-        targets = list((ROOT / "chapters").glob("*.md")) + [
-            ROOT / "README.md",
-            ROOT / "CITATION.cff",
-            ROOT / "CITATIONS.bib",
-        ]
+        targets = (
+            list((ROOT / "chapters").glob("*.md"))
+            + list((ROOT / "book-zh").glob("*.md"))
+            + [
+                p
+                for p in (
+                    ROOT / "README.md",
+                    ROOT / "README.zh-CN.md",
+                    ROOT / "docs" / "zh-CN" / "README.md",
+                    ROOT / "CITATION.cff",
+                    ROOT / "CITATIONS.bib",
+                )
+                if p.exists()
+            ]
+        )
         for path in targets:
             content = path.read_text(encoding="utf-8")
             for term in banned:

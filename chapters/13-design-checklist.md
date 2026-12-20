@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](12-human-oversight-and-provenance.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/13-design-checklist.md)
+<!-- book-nav-end -->
+
 # Chapter 13: Design Checklist, Living Governance, and References
 
 Designing an enduring AI benchmark is half statistical measurement science and half

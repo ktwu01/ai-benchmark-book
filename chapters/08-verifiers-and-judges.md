@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](07-contamination-and-leakage.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/08-verifiers-and-judges.md) · [Next →](09-agentic-harnesses.md)
+<!-- book-nav-end -->
+
 # Chapter 8: Verifiers, Specification Authorship, and Judge Calibration
 
 Once benchmarks advance beyond L1 short-answer quizzes to L3 repository patches, L5

@@ -4,11 +4,14 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/ktwu01/ai-benchmark-book?style=social)](https://github.com/ktwu01/ai-benchmark-book)
 
+**English** ← current · [简体中文](docs/zh-CN/README.md) · [Add a Translation](docs/i18n-guide.md)
+
 > [!TIP]
 > **Read & Reproduce (v1.0 — 14-Chapter Quantitative Monograph)**
-> - **Read Online**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/)
-> - **Compiled PDF**: [`AI-Benchmark-Book.pdf`](AI-Benchmark-Book.pdf) · [Latest Release PDF](https://github.com/ktwu01/ai-benchmark-book/releases/latest/download/AI-Benchmark-Book.pdf)
-> - **Read Markdown on GitHub**: Start with the [Preface](chapters/00-preface.md) or jump to any of the 14 chapters below.
+> - **Online Multi-Language Web Book**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/) ([简体中文在线阅读](https://ktwu01.github.io/ai-benchmark-book/zh-CN/))
+> - **Compiled Book PDFs**: [English PDF (`AI-Benchmark-Book.pdf`)](AI-Benchmark-Book.pdf) · [简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](AI-Benchmark-Book-zh-CN.pdf)
+> - **arXiv LaTeX Monograph**: `arxiv/` (see [`CITATIONS.bib`](CITATIONS.bib) for Benchmark Radar `arXiv:2609.11115` and Benchmarks' First Exam `arXiv:2612.02337`)
+> - **Read Markdown on GitHub**: [English Chapters (`chapters/`)](chapters/00-preface.md) · [简体中文版 (`book-zh/`)](book-zh/00-preface.md)
 > - **Zero-Dependency Calculators**: Pure Python 3.10+ stdlib tools in [`calculations/calc.py`](calculations/calc.py) reproduce every numerical table in the book.
 
 An authoritative, zero-fluff open-source monograph on how AI benchmarks work, why they break, and how to engineer evaluations, harnesses, and production trace flywheels that endure.

@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](06-saturation-and-half-life.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/07-contamination-and-leakage.md) · [Next →](08-verifiers-and-judges.md)
+<!-- book-nav-end -->
+
 # Chapter 7: Contamination, Memorization, and Benchmaxxing
 
 Goodhart's Law operates at industrial speed in foundation-model training: *"When a

@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](01-measurement-stack.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/02-validity-and-decisions.md) · [Next →](03-levels-of-benchmarks.md)
+<!-- book-nav-end -->
+
 # Chapter 2: Validity, Baselines, and Heavy-Tailed Decisions
 
 An engineering organization can deploy the #1 model from a clean, reproducible public

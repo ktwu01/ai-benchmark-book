@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](10-authoring-and-economics.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/11-production-flywheels.md) · [Next →](12-human-oversight-and-provenance.md)
+<!-- book-nav-end -->
+
 # Chapter 11: Production Eval Flywheels, Trace Lakes, and Local Post-Training
 
 Offline public benchmarks tell you which foundation model won last quarter's press
