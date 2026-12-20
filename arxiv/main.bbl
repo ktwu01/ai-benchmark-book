@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{51}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -276,10 +276,15 @@ Junwei Zhou, Zhen Sun, Binyu Li, Jiangyu Zhou, Yuexi Pan, Hengyu Wang, Honghe Re
 \newblock {ASI-Bench}: At the dawn of artificial superintelligence, 2026.
 \newblock URL \url{https://arxiv.org/abs/2608.17271}.
 
-\bibitem[Zhu(2026)]{zhu2026lastexam}
+\bibitem[Zhu(2026)]{zhu2026survivalguide}
 James Zhu.
-\newblock {Benchmarks' Last Exam} and a survival guide for the big bench era.
-\newblock 86-benchmark empirical lifespan census (\texttt{benchmarks-last-exam.com}) and practitioner authoring guide, 2026.
+\newblock A survival guide for the big bench era.
+\newblock Practitioner evaluation and authoring guide, Benchmark Radar, 2026.
 \newblock URL \url{https://benchmark-radar.org/blog/big-bench-survival-guide/}.
+
+\bibitem[Zhu and Cat(2026)]{zhu2026lastexam}
+James Zhu and Zekki Cat.
+\newblock {Benchmarks' Last Exam}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.27622}.
 
 \end{thebibliography}

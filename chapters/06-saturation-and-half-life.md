@@ -5,7 +5,7 @@
 # Chapter 6: Saturation, Headroom, and Benchmark Half-Life
 
 Static AI benchmarks are perishable instruments. In **Benchmarks' Last Exam**
-(`benchmarks-last-exam.com`), James Zhu's longitudinal study of **86 mainstream
+(`arXiv:2611.27622`, Zhu & Cat, 2026; `benchmarks-last-exam.com`), longitudinal tracking of **86 mainstream
 100-point benchmarks** from September 2020 through November 2026—reported in Aaron
 Shen's investigative analysis
 ([Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/))—documented a
