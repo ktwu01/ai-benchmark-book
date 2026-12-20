@@ -5,77 +5,120 @@
 [![Stars](https://img.shields.io/github/stars/ktwu01/ai-benchmark-book?style=social)](https://github.com/ktwu01/ai-benchmark-book)
 
 > [!TIP]
-> **Download & Read (12 pages, zero fluff)**
-> - **Read Online (Embedded PDF)**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/)
-> - **Compiled PDF**: [AI-Benchmark-Book.pdf](AI-Benchmark-Book.pdf) · [Latest Release PDF](https://github.com/ktwu01/ai-benchmark-book/releases/latest/download/AI-Benchmark-Book.pdf)
-> - **Read Markdown on GitHub**: Start with the [Preface](chapters/00-preface.md) or jump to any chapter below.
-> - **Companion Tools**: Zero-dependency Python calculators in [`calculations/calc.py`](calculations/calc.py) reproduce every number in the book.
+> **Read & Reproduce (v1.0 — 14-Chapter Quantitative Monograph)**
+> - **Read Online**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/)
+> - **Compiled PDF**: [`AI-Benchmark-Book.pdf`](AI-Benchmark-Book.pdf) · [Latest Release PDF](https://github.com/ktwu01/ai-benchmark-book/releases/latest/download/AI-Benchmark-Book.pdf)
+> - **Read Markdown on GitHub**: Start with the [Preface](chapters/00-preface.md) or jump to any of the 14 chapters below.
+> - **Zero-Dependency Calculators**: Pure Python 3.10+ stdlib tools in [`calculations/calc.py`](calculations/calc.py) reproduce every numerical table in the book.
 
-A concise, **12-page** open-source monograph on how AI benchmarks work, why they break, and how to design evaluations that last.
+An authoritative, zero-fluff open-source monograph on how AI benchmarks work, why they break, and how to engineer evaluations, harnesses, and production trace flywheels that endure.
 
-Every major AI release arrives with a bar chart—yet a 2-point gain on a 300-item benchmark is mathematically indistinguishable from noise, median benchmark half-life has collapsed from **15.0 to 3.8 months**, an uncalibrated LLM judge can inflate a weak model by **+21.9 percentage points**, and **74.0%** of new levelled benchmarks still test closed-answer exams (L0–L2).
+Every major AI release arrives with a bar chart—yet a 2-point lead on a 300-item benchmark is statistically indistinguishable from coin-flip noise, median static benchmark half-life has collapsed **75% from 15.0 to 3.8 months**, agents writing their own Lean 4 specifications omit required clauses on **19.6%–25.5%** of tasks while proving 100% of their own theorems, uncalibrated LLM judges inflate weak models by **+21.9 percentage points**, and **74.0%** of newly released levelled benchmarks (**90.4%** of catalog benchmarks) still test single-answer exams (L0–L2).
 
-Inspired by first-principles systems books like [*ai-infra-book*](https://github.com/bojieli/ai-infra-book) and [*ai-agent-book*](https://github.com/bojieli/ai-agent-book), this book derives evaluation design quantitatively from probability, experimental design, and empirical evidence from [Benchmark Radar](https://github.com/ktwu01/benchmark-radar) (**3,844** catalog benchmark records across 7 sources; **29,891** discovery artifacts across 41 sources). Every chapter fits on **one page** and revolves around five questions:
+Inspired by first-principles systems monographs such as [*ai-infra-book*](https://github.com/bojieli/ai-infra-book) and [*ai-agent-book*](https://github.com/bojieli/ai-agent-book), this book derives evaluation architecture from probability, psychometrics, adversarial systems engineering, and empirical data from two open companions:
 
-**What does it measure? How noisy is it? How fast does it saturate? Can a model cheat it? Does it transfer to real work?**
+- **[Benchmark Radar](https://benchmark-radar.org)** ([arXiv:2609.11115](https://arxiv.org/abs/2609.11115); [GitHub](https://github.com/ktwu01/benchmark-radar); [Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar)) — Maintaining two strictly separated populations (`2026-12-20` live corpus):
+  - **Daily Discovery Corpus:** **38,904** distinct discovery artifact entities (**74,094** cumulative observations across **144** daily snapshots from **42** public discovery sources).
+  - **Shared Benchmark Catalog:** **4,530** canonical benchmark records across **8** catalog sources (**15,961** active protocol-tagged numeric score observations across **1,201** distinct models from **113** organizations).
+- **[Benchmarks' First Exam (BFE 1.0)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [GitHub](https://github.com/ktwu01/benchmark-first-exam); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)) — The 13-level capability rubric (**L0–L12**) audited across `Benchmark Radar v0.16.0` (**33,735** frozen records: **29,891** discovery records across **41** discovery sources and **3,844** catalog benchmarks across **6** leaderboards and registries, yielding **4,631** levelled benchmark records / **4,525** deduplicated) plus **121** frontier model cards across **18** organizations (`v0.18.0`).
 
-## Table of Contents
+## Table of Contents (14 Chapters)
 
-| Page | Chapter | Core Question |
+| # | Chapter | Core Question & Primary Instruments |
 |---:|---|---|
-| 1 | [Preface: Why Benchmarks Break](chapters/00-preface.md) | Why do AI benchmarks break, and what five questions catch broken rulers? |
-| 2 | [1. Anatomy of an AI Benchmark](chapters/01-measurement-stack.md) | Why is a score never a property of a model alone? |
-| 3 | [2. Validity, Reliability, and Decisions](chapters/02-validity-and-decisions.md) | Why can a reliable leaderboard still fail to certify a deployment? |
-| 4 | [3. The 13 Levels of AI Benchmarks (L0–L12)](chapters/03-levels-of-benchmarks.md) | What hardest ability does a passing score actually require? |
-| 5 | [4. Sample Size, Noise, and Power](chapters/04-sample-size-and-power.md) | How many items distinguish two models—or bound rare failures? |
-| 6 | [5. Stochasticity, `pass@k`, and Cost](chapters/05-stochasticity-and-cost.md) | How do `pass@k`, `pass^k`, and compute budgets reshape rankings? |
-| 7 | [6. Saturation, Headroom, and Half-Life](chapters/06-saturation-and-half-life.md) | How fast do benchmarks saturate, and what extends their lifespan? |
-| 8 | [7. Contamination and Leakage Auditing](chapters/07-contamination-and-leakage.md) | How do models memorize tests, and how do you audit for it? |
-| 9 | [8. Verifiers, Rubrics, and LLM Judges](chapters/08-verifiers-and-judges.md) | How much do imperfect judges and defective items distort scores? |
-| 10 | [9. Agentic Harnesses & Muddy Simulations](chapters/09-agentic-harnesses.md) | Why do static Q&A rules fail on stateful, muddy simulations? |
-| 11 | [10. Authoring Tasks & Evaluation Economics](chapters/10-authoring-and-economics.md) | How do you author frontier tasks, and how do incentives warp boards? |
-| 12 | [11. Design Checklist & Living Governance](chapters/11-design-checklist.md) | How do you ship and govern a benchmark that lasts? |
+| 00 | [Preface: All Benchmarks Are Wrong, Some Are Useful](chapters/00-preface.md) | Why do capability ceilings (L0–L12) and under-ceiling construct validity separate useful rulers from broken ones? |
+| 01 | [Chapter 1: Anatomy of an AI Benchmark (The Measurement Stack)](chapters/01-measurement-stack.md) | Why is every score $f(\text{Model}, D, S, H, V, M, t)$, and how does Radar's *silence rule* prevent aggregator corruption? |
+| 02 | [Chapter 2: Validity, Baselines, and Heavy-Tailed Decisions](chapters/02-validity-and-decisions.md) | Why can a reliable R&D *compass* fail as a deployment *certificate* under heavy-tailed loss skewness? |
+| 03 | [Chapter 3: Benchmarks' First Exam — The 13 Levels (L0–L12)](chapters/03-levels-of-benchmarks.md) | What hardest ability does a passing score require, and why does only **1 of 4,631** levelled records reach L9+? |
+| 04 | [Chapter 4: Sample Size, Psychometrics, and Statistical Power](chapters/04-sample-size-and-power.md) | How do paired McNemar tests (2.7× speedup), IRT, and Clopper-Pearson bounds (`0/1000 → ≤0.30%`) govern sample size? |
+| 05 | [Chapter 5: Stochasticity, pass@k vs. pass^k, and Cost-Latency Frontiers](chapters/05-stochasticity-and-cost.md) | How do `pass@k` vs. `pass^k`, `$105–$234/task` budgets, and Warp's cost–accuracy–latency trilemma reshape rankings? |
+| 06 | [Chapter 6: Saturation, Headroom, and Benchmark Half-Life](chapters/06-saturation-and-half-life.md) | Why did median half-life drop `15.0 → 3.8 mo`, and why do **0 of 8** near-ceiling headline scores repeat under fixed protocols? |
+| 07 | [Chapter 7: Contamination, Memorization, and Benchmaxxing](chapters/07-contamination-and-leakage.md) | How do `Putnam-AXIOM` variants, CoT test recognition, and rolling/private splits expose memorization and *benchmaxxing*? |
+| 08 | [Chapter 8: Verifiers, Specification Authorship, and Judge Calibration](chapters/08-verifiers-and-judges.md) | How do `VeriBench` self-authored specs, `ESM-Bench` regex false passes, Rogan-Gladen bias, and `CertJudge` break graders? |
+| 09 | [Chapter 9: Agentic Harnesses, Scaffolds, and Muddy Simulations](chapters/09-agentic-harnesses.md) | How do zero-trust containers stop Lean kernel exploits, ablate `ASI-Bench` guidance, and run muddy multi-actor simulations? |
+| 10 | [Chapter 10: Authoring Frontier Tasks & The Big Bench Economy](chapters/10-authoring-and-economics.md) | How do you author frontier tasks via `Find → Cut → Build → Run` while navigating `$1,000–$2,000/item` Big Bench economics? |
+| 11 | [Chapter 11: Production Eval Flywheels, Trace Lakes, and Local Post-Training](chapters/11-production-flywheels.md) | Why do 96.7%-tool traces blow up $O(T^2)$, how does tree packing achieve `~113×–217×` compression, and why do `500M–4B` log-trained models win? |
+| 12 | [Chapter 12: Scalable Oversight, Provenance, and Human Understanding](chapters/12-human-oversight-and-provenance.md) | Why do Git `Co-Authored-By` trailers miss **97.4%** of agent-note commits, and how do we bound silent false certificates? |
+| 13 | [Chapter 13: Design Checklist, Living Governance, and References](chapters/13-design-checklist.md) | What 14 release gates, IRT bug-triage loops (`84%` precision), and primary citations anchor a durable v1.0 benchmark? |
 
-## Who Should Read This
+## Companion Quantitative Calculators (`calculations/calc.py`)
 
-- **New to AI benchmarks:** Read pages 1–4 and page 12 in 15 minutes to build sharp intuition for reading any leaderboard or model card without getting fooled by noise, saturation, or hype.
-- **ML engineers & researchers:** Read pages 4–11 and run `calculations/calc.py` on your own evaluation sets to size test splits, bound rare failures, calibrate LLM judges, compute `pass@k` vs. `pass^k`, and author frontier tasks from real trajectories.
-
-## Companion Calculation Tools
-
-[`calculations/calc.py`](calculations/README.md) requires only **Python 3.10+ standard library** (no GPU, no third-party packages):
+[`calculations/calc.py`](calculations/README.md) requires only **Python 3.10+ standard library** (zero third-party dependencies):
 
 ```bash
 git clone https://github.com/ktwu01/ai-benchmark-book.git
 cd ai-benchmark-book
 
-# Reproduce every worked table in the 12-page book
+# Reproduce every worked numerical table across all 14 chapters
 python3 calculations/calc.py book-examples
 
-# Required sample size to distinguish 70% vs 73% (unpaired vs paired McNemar)
+# Ch. 4: Paired McNemar vs. unpaired sample size (70% vs 73%, d=0.15 -> 2.7x reduction)
 python3 calculations/calc.py power --p1 0.70 --p2 0.73 --discordance 0.15
 
-# Rare-failure 95% upper confidence bound (0 failures in 1,000 trials -> 0.30%)
+# Ch. 4: Exact Clopper-Pearson 95% upper bound (0 severe failures in 1,000 trials -> 0.30%)
 python3 calculations/calc.py rare-failure --n 1000 --failures 0
 
-# Rogan-Gladen bias correction for a lenient LLM-as-a-Judge
+# Ch. 5: Verifier-assisted capability (pass@k) vs. autonomous reliability (pass^k)
+python3 calculations/calc.py passk --n 16 --c 8 --k 4
+
+# Ch. 6: Defect-adjusted ceiling C_eff = 1 - d and remaining headroom
+python3 calculations/calc.py defect-ceiling --defect-rate 0.15 --observed 0.75
+
+# Ch. 8: Rogan-Gladen sensitivity/specificity bias correction for LLM-as-a-Judge
 python3 calculations/calc.py judge --p-obs 0.45 --q1 0.95 --q0 0.70
+
+# Ch. 8 & 12: Specification authorship inflation & post-oversight silent false-certificate rate
+python3 calculations/calc.py spec-gap --self-pass 1.00 --omit-rate 0.255 --oversight-recall 0.50
+
+# Ch. 11: Quadratic O(T^2) trace resending vs. O(T) tree-aware prefix packing
+python3 calculations/calc.py trace-bloat --turns 281 --avg-turn-kb 10 --reuse-ratio 0.882 --pack-overhead 0.10
 ```
 
-## Local Build & Tests
+## Local Build & Verification
 
 ```bash
-# Run unit tests for all formulas and worked examples
+# Run unit tests across all 10 calculator subcommands and chapter structure
 python3 -m unittest discover -s tests -v
 
-# Rebuild the exact 12-page PDF from chapters/*.md (requires WeasyPrint)
+# Rebuild AI-Benchmark-Book.pdf from chapters/*.md (requires WeasyPrint)
 python3 scripts/build_pdf.py
 ```
 
-## Ecosystem
+## Citation
 
-- **[Benchmark Radar](https://github.com/ktwu01/benchmark-radar)** — Living database and search engine for 3,000+ catalog benchmarks and 29,000+ discovery artifacts.
-- **[Benchmarks' First Exam](https://github.com/ktwu01/benchmark-first-exam)** — The 13-level capability rubric (BFE 1.0, L0–L12).
+If this monograph, its formulas, or its companion calculators support your research or evaluation engineering, please cite this book alongside **Benchmark Radar** (`arXiv:2609.11115`) and—when using the L0–L12 capability levels—**Benchmarks' First Exam** (`arXiv:2612.02337`). Full BibTeX entries are provided in [`CITATIONS.bib`](CITATIONS.bib) and machine-readable metadata in [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@book{wu2026aibenchmarkbook,
+  title     = {Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design},
+  author    = {Wu, Koutian},
+  year      = {2026},
+  edition   = {1.0},
+  url       = {https://github.com/ktwu01/ai-benchmark-book}
+}
+
+@misc{wu2026benchmarkradarlivingdatabase,
+  title         = {Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation},
+  author        = {Wu, Koutian and Zhang, Wenjun and Zhou, Junjie and Han, Pengqian and Bao, Qiming and Shang, Ergan and Wang, Jiayu and Wang, Junkai and Xu, Wanghan and Lu, Songyuanyi and Li, Yixuan and {Mizrahi Celekli}, Rudy and Ravshanov, Lazizbek and Bian, Yaoliang and Han, Xudong and Khan, Faizan and Shi, Lin},
+  year          = {2026},
+  eprint        = {2609.11115},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2609.11115},
+  url           = {https://arxiv.org/abs/2609.11115}
+}
+
+@misc{wu2026bfe,
+  title         = {Benchmarks' First Exam: 13 Levels of AI Benchmarks},
+  author        = {Wu, Koutian and Shang, Ergan},
+  year          = {2026},
+  eprint        = {2612.02337},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2612.02337},
+  url           = {https://arxiv.org/abs/2612.02337}
+}
+```
 
 ## License
 

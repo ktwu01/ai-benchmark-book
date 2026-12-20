@@ -2,7 +2,7 @@
 """Companion quantitative calculator for Understanding AI Benchmarks.
 
 Zero external dependencies (Python 3.10+ standard library only).
-Reproduces every formula and worked example in the 12-page book.
+Reproduces every formula and worked example across the 14-chapter monograph.
 """
 
 from __future__ import annotations
@@ -375,9 +375,123 @@ def compute_defect_ceiling(defect_rate: float, observed: float) -> DefectCeiling
     )
 
 
+@dataclass
+class TraceBloatResult:
+    turns: int
+    avg_turn_kb: float
+    reuse_ratio: float
+    pack_overhead: float
+    naive_bytes: int
+    unique_payload_bytes: int
+    packed_bytes: int
+    naive_mb: float
+    unique_payload_mb: float
+    packed_mb: float
+    amplification_factor: float
+    packed_compression_ratio: float
+
+
+def compute_trace_bloat(
+    turns: int,
+    avg_turn_kb: float = 10.0,
+    reuse_ratio: float = 0.882,
+    pack_overhead: float = 0.10,
+) -> TraceBloatResult:
+    """Model O(T^2) cumulative context resending vs. O(T) prefix/tree-packed trace storage.
+
+    At each span t in 1..T, an agent emits avg_turn_kb of new delta and resends
+    fraction reuse_ratio of accumulated prior context (t - 1) * avg_turn_kb:
+        B_naive(T) = sum_{t=1}^T [Delta + r * (t - 1) * Delta]
+                   = T * Delta * (1 + r * (T - 1) / 2)
+    Tree-aware prefix packing stores unique deltas plus structural index overhead:
+        B_packed(T) = (1 + p) * T * Delta
+    """
+    if turns <= 0:
+        raise ValueError("turns must be positive")
+    if avg_turn_kb <= 0.0:
+        raise ValueError("avg_turn_kb must be positive")
+    if not (0.0 <= reuse_ratio <= 1.0):
+        raise ValueError("reuse_ratio must be in [0, 1]")
+    if pack_overhead < 0.0:
+        raise ValueError("pack_overhead must be non-negative")
+
+    unique_kb = turns * avg_turn_kb
+    amplification = 1.0 + 0.5 * reuse_ratio * (turns - 1)
+    naive_kb = unique_kb * amplification
+    packed_kb = unique_kb * (1.0 + pack_overhead)
+    compression = naive_kb / packed_kb
+
+    return TraceBloatResult(
+        turns=turns,
+        avg_turn_kb=avg_turn_kb,
+        reuse_ratio=reuse_ratio,
+        pack_overhead=pack_overhead,
+        naive_bytes=round(naive_kb * 1024.0),
+        unique_payload_bytes=round(unique_kb * 1024.0),
+        packed_bytes=round(packed_kb * 1024.0),
+        naive_mb=round(naive_kb / 1024.0, 2),
+        unique_payload_mb=round(unique_kb / 1024.0, 2),
+        packed_mb=round(packed_kb / 1024.0, 2),
+        amplification_factor=round(amplification, 2),
+        packed_compression_ratio=round(compression, 2),
+    )
+
+
+@dataclass
+class SpecGapResult:
+    self_pass_pct: float
+    omit_rate_pct: float
+    omit_pass_pct: float
+    oversight_recall_pct: float
+    true_ref_pass_pct: float
+    spec_inflation_pp: float
+    unaudited_false_cert_pct: float
+    residual_false_cert_pct: float
+
+
+def compute_spec_gap(
+    self_pass: float,
+    omit_rate: float,
+    oversight_recall: float = 0.0,
+    omit_pass: float = 0.0,
+) -> SpecGapResult:
+    """Model the Specification Authorship & Oversight Gap (Ch. 8 VeriBench & Ch. 12).
+
+    When an agent passes p_self of its own specifications/tests while omitting required
+    clauses on fraction delta_omit of tasks (with conditional reference pass rate p_omit):
+        p_ref = p_self * (1 - delta_omit) + p_omit * delta_omit
+        Delta_spec = p_self - p_ref
+        residual_false_cert = p_self * delta_omit * (1 - p_omit) * (1 - r_audit)
+    """
+    if not (0.0 <= self_pass <= 1.0):
+        raise ValueError("self_pass must be in [0, 1]")
+    if not (0.0 <= omit_rate <= 1.0):
+        raise ValueError("omit_rate must be in [0, 1]")
+    if not (0.0 <= oversight_recall <= 1.0):
+        raise ValueError("oversight_recall must be in [0, 1]")
+    if not (0.0 <= omit_pass <= 1.0):
+        raise ValueError("omit_pass must be in [0, 1]")
+
+    p_ref = self_pass * (1.0 - omit_rate) + omit_pass * omit_rate
+    inflation = self_pass - p_ref
+    unaudited_fc = self_pass * omit_rate * (1.0 - omit_pass)
+    residual_fc = unaudited_fc * (1.0 - oversight_recall)
+
+    return SpecGapResult(
+        self_pass_pct=round(self_pass * 100.0, 2),
+        omit_rate_pct=round(omit_rate * 100.0, 2),
+        omit_pass_pct=round(omit_pass * 100.0, 2),
+        oversight_recall_pct=round(oversight_recall * 100.0, 2),
+        true_ref_pass_pct=round(p_ref * 100.0, 2),
+        spec_inflation_pp=round(inflation * 100.0, 2),
+        unaudited_false_cert_pct=round(unaudited_fc * 100.0, 2),
+        residual_false_cert_pct=round(residual_fc * 100.0, 2),
+    )
+
+
 def print_book_examples() -> None:
-    """Print every worked numerical example referenced in the 12-page book."""
-    print("# Worked Examples in Understanding AI Benchmarks\n")
+    """Print every worked numerical example referenced in the 14-chapter book."""
+    print("# Worked Examples in Understanding AI Benchmarks (v1.0)\n")
 
     print("## Ch. 4 — Binomial SE & 95% Wilson CI (at p = 0.70)")
     print("| n | SE (pp) | 95% CI | Half-width (pp) |")
@@ -444,6 +558,30 @@ def print_book_examples() -> None:
             f"| {p_obs*100:.1f}% | {q1:.2f} | {q0:.2f} | {r.p_corrected*100:.1f}% | {r.bias_pp:+.1f} pp | [{r.ci95_low*100:.1f}%, {r.ci95_high*100:.1f}%] |"
         )
 
+    print("\n## Ch. 8 & Ch. 12 — Specification Authorship & Oversight Gap (VeriBench & Provenance Audit)")
+    print("| Scenario | Self-Spec Pass | Omit Rate | Audit Recall | True Ref Pass | Inflation | Residual Silent False-Cert |")
+    print("|---|---:|---:|---:|---:|---:|---:|")
+    for label, p_self, omit, recall in (
+        ("Claude Fable 5.1 (no spec audit)", 1.00, 0.196, 0.00),
+        ("GPT-6 Astra (no spec audit)", 1.00, 0.255, 0.00),
+        ("GPT-6 Astra + Git trailer check (2.6%)", 1.00, 0.255, 0.026),
+        ("GPT-6 Astra + Cursory review (50%)", 1.00, 0.255, 0.50),
+        ("GPT-6 Astra + Mutation spec audit (90%)", 1.00, 0.255, 0.90),
+    ):
+        r = compute_spec_gap(p_self, omit, oversight_recall=recall)
+        print(
+            f"| {label} | {r.self_pass_pct:.1f}% | {r.omit_rate_pct:.1f}% | {r.oversight_recall_pct:.1f}% | {r.true_ref_pass_pct:.1f}% | +{r.spec_inflation_pp:.1f} pp | {r.residual_false_cert_pct:.2f}% |"
+        )
+
+    print("\n## Ch. 11 — O(T^2) Trace Resending vs. O(T) Prefix Packing (avg_turn_kb=10, reuse=0.882, overhead=0.10)")
+    print("| Spans (T) | Unique Payload | Naive Flat Log | Write Amp | Tree-Packed | Structural Compression |")
+    print("|---:|---:|---:|---:|---:|---:|")
+    for turns in (20, 100, 281, 500):
+        r = compute_trace_bloat(turns, avg_turn_kb=10.0, reuse_ratio=0.882, pack_overhead=0.10)
+        print(
+            f"| {turns} | {r.unique_payload_mb:.2f} MB | {r.naive_mb:.2f} MB | {r.amplification_factor:.2f}x | {r.packed_mb:.2f} MB | {r.packed_compression_ratio:.2f}x |"
+        )
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -501,6 +639,59 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_dc.add_argument("--defect-rate", type=float, required=True, help="Defect fraction in [0, 1).")
     p_dc.add_argument("--observed", type=float, required=True, help="Observed model score in [0, 1].")
+
+    p_tb = sub.add_parser(
+        "trace-bloat",
+        help="Quadratic O(T^2) context resending vs. O(T) tree-packed agent trace storage.",
+    )
+    p_tb.add_argument("--turns", type=int, required=True, help="Number of spans/turns T (> 0).")
+    p_tb.add_argument(
+        "--avg-turn-kb",
+        type=float,
+        default=10.0,
+        help="Average new payload delta per turn/span in KiB (default: 10.0).",
+    )
+    p_tb.add_argument(
+        "--reuse-ratio",
+        type=float,
+        default=0.882,
+        help="Fraction of prior prefix resent per turn in [0, 1] (default: 0.882).",
+    )
+    p_tb.add_argument(
+        "--pack-overhead",
+        type=float,
+        default=0.10,
+        help="Fractional tree/index metadata overhead >= 0 (default: 0.10).",
+    )
+
+    p_sg = sub.add_parser(
+        "spec-gap",
+        help="Specification authorship inflation & residual silent false-certificate rate.",
+    )
+    p_sg.add_argument(
+        "--self-pass",
+        type=float,
+        required=True,
+        help="Pass rate on agent-authored specification/tests in [0, 1].",
+    )
+    p_sg.add_argument(
+        "--omit-rate",
+        type=float,
+        required=True,
+        help="Fraction of tasks omitting required specification clauses in [0, 1].",
+    )
+    p_sg.add_argument(
+        "--oversight-recall",
+        type=float,
+        default=0.0,
+        help="Recall of human/automated specification audit in [0, 1] (default: 0.0).",
+    )
+    p_sg.add_argument(
+        "--omit-pass",
+        type=float,
+        default=0.0,
+        help="Conditional reference pass rate on omitted-clause tasks in [0, 1] (default: 0.0).",
+    )
 
     sub.add_parser("book-examples", help="Reproduce every worked table in the book.")
     return parser
@@ -568,6 +759,34 @@ def main(argv: list[str] | None = None) -> int:
         print(
             json.dumps(
                 asdict(compute_defect_ceiling(args.defect_rate, args.observed)),
+                indent=2,
+            )
+        )
+    elif args.cmd == "trace-bloat":
+        print(
+            json.dumps(
+                asdict(
+                    compute_trace_bloat(
+                        args.turns,
+                        avg_turn_kb=args.avg_turn_kb,
+                        reuse_ratio=args.reuse_ratio,
+                        pack_overhead=args.pack_overhead,
+                    )
+                ),
+                indent=2,
+            )
+        )
+    elif args.cmd == "spec-gap":
+        print(
+            json.dumps(
+                asdict(
+                    compute_spec_gap(
+                        args.self_pass,
+                        args.omit_rate,
+                        oversight_recall=args.oversight_recall,
+                        omit_pass=args.omit_pass,
+                    )
+                ),
                 indent=2,
             )
         )

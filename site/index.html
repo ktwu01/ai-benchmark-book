@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Understanding AI Benchmarks — 12-Page Open-Source Book</title>
-  <meta name="description" content="Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design — a concise 12-page open-source monograph with embedded PDF and zero-dependency Python calculators.">
+  <title>Understanding AI Benchmarks — 14-Chapter Quantitative Monograph (v1.0)</title>
+  <meta name="description" content="Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design — an open-source 14-chapter monograph with embedded PDF and zero-dependency Python calculators.">
   <style>
     :root {
       --bg: #fafafa;
@@ -115,7 +115,7 @@
     }
 
     aside {
-      width: 248px;
+      width: 268px;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 12px 10px;
@@ -175,7 +175,7 @@
       font-size: 11px;
       color: var(--muted);
       flex-shrink: 0;
-      width: 18px;
+      width: 22px;
     }
 
     .toc-btn.active .page-num {
@@ -240,31 +240,34 @@
     <header>
       <div class="brand">
         <h1>Understanding AI Benchmarks</h1>
-        <span class="badge">12-Page PDF</span>
+        <span class="badge">v1.0 · 14 Chapters (28-Page PDF)</span>
       </div>
       <div class="actions">
         <a class="btn primary" href="AI-Benchmark-Book.pdf" download>Download PDF</a>
         <a class="btn" href="AI-Benchmark-Book.pdf" target="_blank" rel="noopener">Open Fullscreen</a>
+        <a class="btn" href="https://benchmark-radar.org" target="_blank" rel="noopener">Benchmark Radar</a>
         <a class="btn" href="https://github.com/ktwu01/ai-benchmark-book" target="_blank" rel="noopener">GitHub</a>
       </div>
     </header>
 
     <div class="main">
       <aside aria-label="Chapters">
-        <div class="toc-title">Chapters (12 Pages)</div>
+        <div class="toc-title">14 Chapters (28 Pages)</div>
         <ul class="toc-list" id="toc">
-          <li><button class="toc-btn active" data-page="1"><span class="page-num">01</span><span>Preface: Why Benchmarks Break</span></button></li>
-          <li><button class="toc-btn" data-page="2"><span class="page-num">02</span><span>1. The Measurement Stack</span></button></li>
-          <li><button class="toc-btn" data-page="3"><span class="page-num">03</span><span>2. Validity &amp; Decisions</span></button></li>
-          <li><button class="toc-btn" data-page="4"><span class="page-num">04</span><span>3. Thirteen Levels (L0–L12)</span></button></li>
-          <li><button class="toc-btn" data-page="5"><span class="page-num">05</span><span>4. Sample Size &amp; Power</span></button></li>
-          <li><button class="toc-btn" data-page="6"><span class="page-num">06</span><span>5. Stochasticity &amp; Cost</span></button></li>
-          <li><button class="toc-btn" data-page="7"><span class="page-num">07</span><span>6. Headroom &amp; Half-Life</span></button></li>
-          <li><button class="toc-btn" data-page="8"><span class="page-num">08</span><span>7. Contamination &amp; Leakage</span></button></li>
-          <li><button class="toc-btn" data-page="9"><span class="page-num">09</span><span>8. Verifiers &amp; LLM Judges</span></button></li>
-          <li><button class="toc-btn" data-page="10"><span class="page-num">10</span><span>9. Agentic Harnesses</span></button></li>
-          <li><button class="toc-btn" data-page="11"><span class="page-num">11</span><span>10. Authoring &amp; Economics</span></button></li>
-          <li><button class="toc-btn" data-page="12"><span class="page-num">12</span><span>11. Design Checklist</span></button></li>
+          <li><button class="toc-btn active" data-page="1"><span class="page-num">p01</span><span>Preface: All Benchmarks Are Wrong</span></button></li>
+          <li><button class="toc-btn" data-page="3"><span class="page-num">p03</span><span>1. The Measurement Stack</span></button></li>
+          <li><button class="toc-btn" data-page="5"><span class="page-num">p05</span><span>2. Validity, Baselines &amp; Tails</span></button></li>
+          <li><button class="toc-btn" data-page="7"><span class="page-num">p07</span><span>3. Benchmarks' First Exam (L0–L12)</span></button></li>
+          <li><button class="toc-btn" data-page="9"><span class="page-num">p09</span><span>4. Sample Size, IRT &amp; Power</span></button></li>
+          <li><button class="toc-btn" data-page="11"><span class="page-num">p11</span><span>5. pass@k, pass^k &amp; Cost-Latency</span></button></li>
+          <li><button class="toc-btn" data-page="13"><span class="page-num">p13</span><span>6. Saturation &amp; Half-Life</span></button></li>
+          <li><button class="toc-btn" data-page="15"><span class="page-num">p15</span><span>7. Contamination &amp; Benchmaxxing</span></button></li>
+          <li><button class="toc-btn" data-page="17"><span class="page-num">p17</span><span>8. Verifiers, Specs &amp; Judges</span></button></li>
+          <li><button class="toc-btn" data-page="19"><span class="page-num">p19</span><span>9. Harnesses &amp; Muddy Simulations</span></button></li>
+          <li><button class="toc-btn" data-page="21"><span class="page-num">p21</span><span>10. Authoring &amp; Big Bench Economy</span></button></li>
+          <li><button class="toc-btn" data-page="23"><span class="page-num">p23</span><span>11. Production Flywheels &amp; Traces</span></button></li>
+          <li><button class="toc-btn" data-page="25"><span class="page-num">p25</span><span>12. Oversight &amp; Git Provenance</span></button></li>
+          <li><button class="toc-btn" data-page="27"><span class="page-num">p27</span><span>13. Design Checklist &amp; References</span></button></li>
         </ul>
         <div class="toc-footer">
           Reproduce every table locally with zero dependencies:
@@ -276,7 +279,7 @@
         <iframe
           id="pdf-frame"
           src="AI-Benchmark-Book.pdf#page=1&view=FitH"
-          title="Understanding AI Benchmarks — 12-Page PDF"
+          title="Understanding AI Benchmarks — 28-Page PDF"
         >
           <div class="fallback">
             <p>Your browser does not support inline PDFs.</p>

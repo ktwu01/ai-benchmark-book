@@ -1,0 +1,78 @@
+cff-version: 1.2.0
+message: "If Understanding AI Benchmarks or its companion calculators support your research or evaluation work, please cite this monograph alongside Benchmark Radar (arXiv:2609.11115) and Benchmarks' First Exam (arXiv:2612.02337)."
+title: "Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Koutian
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/ktwu01/ai-benchmark-book"
+url: "https://ktwu01.github.io/ai-benchmark-book/"
+keywords:
+  - AI benchmarks
+  - evaluation design
+  - psychometrics
+  - agent evaluation
+  - Benchmark Radar
+  - Benchmarks' First Exam
+abstract: >-
+  An open-source quantitative monograph and zero-dependency calculator suite
+  covering the five-layer AI measurement stack, validity and heavy-tailed
+  deployment decisions, the 13 capability levels of Benchmarks' First Exam
+  (L0-L12), statistical power, pass@k vs. pass^k cost-latency frontiers,
+  benchmark half-life and protocol-aware saturation audits, contamination,
+  specification authorship and Rogan-Gladen judge calibration, zero-trust
+  agentic harnesses, production trace lakes, and scalable human oversight.
+references:
+  - type: article
+    title: "Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation"
+    authors:
+      - family-names: Wu
+        given-names: Koutian
+      - family-names: Zhang
+        given-names: Wenjun
+      - family-names: Zhou
+        given-names: Junjie
+      - family-names: Han
+        given-names: Pengqian
+      - family-names: Bao
+        given-names: Qiming
+      - family-names: Shang
+        given-names: Ergan
+      - family-names: Wang
+        given-names: Jiayu
+      - family-names: Wang
+        given-names: Junkai
+      - family-names: Xu
+        given-names: Wanghan
+      - family-names: Lu
+        given-names: Songyuanyi
+      - family-names: Li
+        given-names: Yixuan
+      - family-names: Mizrahi Celekli
+        given-names: Rudy
+      - family-names: Ravshanov
+        given-names: Lazizbek
+      - family-names: Bian
+        given-names: Yaoliang
+      - family-names: Han
+        given-names: Xudong
+      - family-names: Khan
+        given-names: Faizan
+      - family-names: Shi
+        given-names: Lin
+    year: 2026
+    doi: "10.48550/arXiv.2609.11115"
+    url: "https://arxiv.org/abs/2609.11115"
+  - type: article
+    title: "Benchmarks' First Exam: 13 Levels of AI Benchmarks"
+    authors:
+      - family-names: Wu
+        given-names: Koutian
+      - family-names: Shang
+        given-names: Ergan
+    year: 2026
+    doi: "10.48550/arXiv.2612.02337"
+    url: "https://arxiv.org/abs/2612.02337"
