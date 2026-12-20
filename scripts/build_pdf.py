@@ -2,7 +2,7 @@
 """Build AI-Benchmark-Book.pdf directly from chapters/*.md using WeasyPrint.
 
 Zero third-party Python dependencies (uses stdlib + `weasyprint` CLI).
-Asserts that the compiled PDF is exactly 12 pages.
+Verifies that all 14 chapter files compile cleanly into AI-Benchmark-Book.pdf (pages >= 14).
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ CHAPTERS_DIR = ROOT / "chapters"
 BUILD_DIR = ROOT / "build"
 OUTPUT_PDF = ROOT / "AI-Benchmark-Book.pdf"
 
-# Clean typographic rendering for the inline/display LaTeX expressions used in the chapters.
+# Clean typographic rendering for the display LaTeX expressions used in the chapters.
 DISPLAY_MATH_MAP = {
     r"\text{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}": (
         "SE(<i>p&#770;</i>) &nbsp;=&nbsp; &radic;[ <i>p&#770;</i>(1 &minus; <i>p&#770;</i>) / <i>n</i> ]"
@@ -37,6 +37,18 @@ DISPLAY_MATH_MAP = {
         "(<i>p&#770;</i><sub>obs</sub> + <i>q</i><sub>0</sub> &minus; 1) / "
         "(<i>q</i><sub>1</sub> + <i>q</i><sub>0</sub> &minus; 1)"
     ),
+    r"B_{\text{naive}}(T) = \sum_{t=1}^{T}\bigl[\Delta + r(t-1)\Delta\bigr] = T\Delta\left(1 + \frac{r(T-1)}{2}\right), \qquad B_{\text{packed}}(T) = (1 + p)\,T\Delta": (
+        "<i>B</i><sub>naive</sub>(<i>T</i>) &nbsp;=&nbsp; &Sigma;<sub><i>t</i>=1..<i>T</i></sub> "
+        "[ &Delta; + <i>r</i>(<i>t</i> &minus; 1)&Delta; ] &nbsp;=&nbsp; "
+        "<i>T</i>&Delta;(1 + <i>r</i>(<i>T</i> &minus; 1) / 2), "
+        "&nbsp;&nbsp;&nbsp;&nbsp; "
+        "<i>B</i><sub>packed</sub>(<i>T</i>) &nbsp;=&nbsp; (1 + <i>p</i>)<i>T</i>&Delta;"
+    ),
+    r"R_{\text{silent}} = p_{\text{self}}\,\delta_{\text{omit}}(1 - p_{\text{omit}})(1 - r_{\text{audit}})": (
+        "<i>R</i><sub>silent</sub> &nbsp;=&nbsp; "
+        "<i>p</i><sub>self</sub> &middot; &delta;<sub>omit</sub>"
+        "(1 &minus; <i>p</i><sub>omit</sub>)(1 &minus; <i>r</i><sub>audit</sub>)"
+    ),
 }
 
 INLINE_MATH_MAP = {
@@ -47,17 +59,30 @@ INLINE_MATH_MAP = {
     r"M": "<i>M</i>",
     r"p": "<i>p</i>",
     r"t": "<i>t</i>",
+    r"T": "<i>T</i>",
     r"n": "<i>n</i>",
     r"c": "<i>c</i>",
     r"k": "<i>k</i>",
     r"m": "<i>m</i>",
     r"C": "<i>C</i>",
+    r"d": "<i>d</i>",
+    r"A": "<i>A</i>",
+    r"B": "<i>B</i>",
+    r"B, C, D": "<i>B, C, D</i>",
+    r"A = B \to C \to D": "<i>A</i> = <i>B</i> &rarr; <i>C</i> &rarr; <i>D</i>",
     r"\rho": "&rho;",
     r"\Delta": "&Delta;",
+    r"T\Delta": "<i>T</i>&Delta;",
+    r"\to": "&rarr;",
+    r"\times": "&times;",
+    r"\ge 2": "&ge; 2",
+    r"\le 5": "&le; 5",
+    r"O(T^2)": "<i>O</i>(<i>T</i><sup>2</sup>)",
     r"f(\text{Model})": "<i>f</i>(Model)",
     r"f(\text{Model}, D, S, H, V, M, t)": "<i>f</i>(Model, <i>D</i>, <i>S</i>, <i>H</i>, <i>V</i>, <i>M</i>, <i>t</i>)",
     r"\hat{p}": "<i>p&#770;</i>",
     r"\hat{p} = 0.70": "<i>p&#770;</i> = 0.70",
+    r"\hat{p} \pm 1.96\,\text{SE}": "<i>p&#770;</i> &plusmn; 1.96 SE",
     r"\sqrt{n}": "&radic;<i>n</i>",
     r"\hat{p}_1": "<i>p&#770;</i><sub>1</sub>",
     r"\hat{p}_2": "<i>p&#770;</i><sub>2</sub>",
@@ -67,28 +92,38 @@ INLINE_MATH_MAP = {
     r"\alpha = 0.05": "&alpha; = 0.05",
     r"d = 0.15": "<i>d</i> = 0.15",
     r"d=0.15": "<i>d</i>=0.15",
+    r"m = 10": "<i>m</i> = 10",
     r"\rho = 0.30": "&rho; = 0.30",
+    r"n_{\text{eff}}": "<i>n</i><sub>eff</sub>",
     r"n_{\text{eff}} = 500 / 3.7 \approx 135": "<i>n</i><sub>eff</sub> = 500 / 3.7 &approx; 135",
+    r"n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}": "<i>n</i><sub>eff</sub> = <i>n</i> / [1 + (<i>m</i>&minus;1)&rho;]",
+    r"n_{\text{eff}} \approx 135": "<i>n</i><sub>eff</sub> &approx; 135",
+    r"p_{\text{upper}} = 1 - 0.05^{1/n} \approx 3/n": "<i>p</i><sub>upper</sub> = 1 &minus; 0.05<sup>1/<i>n</i></sup> &approx; 3/<i>n</i>",
     r"p = c/n": "<i>p</i> = <i>c</i>/<i>n</i>",
     r"n=16, c=8": "<i>n</i>=16, <i>c</i>=8",
+    r"k - 1": "<i>k</i> &minus; 1",
     r"p50": "<i>p</i>50",
     r"p95": "<i>p</i>95",
     r"p50/p95": "<i>p</i>50/<i>p</i>95",
     r"t_{1/2}": "<i>t</i><sub>1/2</sub>",
     r"H(t_0)": "<i>H</i>(<i>t</i><sub>0</sub>)",
+    r"H(t)": "<i>H</i>(<i>t</i>)",
+    r"H(t) = C - s(t)": "<i>H</i>(<i>t</i>) = <i>C</i> &minus; <i>s</i>(<i>t</i>)",
     r"H(t) = H(t_0)e^{-\lambda t}": "<i>H</i>(<i>t</i>) = <i>H</i>(<i>t</i><sub>0</sub>)<i>e</i><sup>&minus;&lambda;<i>t</i></sup>",
     r"t_{1/2} = \frac{\ln 2}{\lambda}": "<i>t</i><sub>1/2</sub> = ln(2) / &lambda;",
     r"C=100\%": "<i>C</i>=100%",
-    r"s(t_0) + 0.5\,(C - s(t_0))": "<i>s</i>(<i>t</i><sub>0</sub>) + 0.5(<i>C</i> &minus; <i>s</i>(<i>t</i><sub>0</sub>))",
-    r"\tau^2": "&tau;<sup>2</sup>",
+    r"C_{\text{eff}} = 1 - d": "<i>C</i><sub>eff</sub> = 1 &minus; <i>d</i>",
+    r"C_{\text{eff}}": "<i>C</i><sub>eff</sub>",
     r"q_1 = P(\text{Judge}=1 \mid \text{True}=1)": "<i>q</i><sub>1</sub> = <i>P</i>(Judge=1 | True=1)",
     r"q_0 = P(\text{Judge}=0 \mid \text{True}=0)": "<i>q</i><sub>0</sub> = <i>P</i>(Judge=0 | True=0)",
     r"m_1": "<i>m</i><sub>1</sub>",
     r"m_0": "<i>m</i><sub>0</sub>",
+    r"m_1, m_0": "<i>m</i><sub>1</sub>, <i>m</i><sub>0</sub>",
     r"\hat{p}_{\text{obs}} = p\,q_1 + (1-p)(1-q_0)": "<i>p&#770;</i><sub>obs</sub> = <i>p</i><i>q</i><sub>1</sub> + (1&minus;<i>p</i>)(1&minus;<i>q</i><sub>0</sub>)",
     r"q_1 = 0.95, q_0 = 0.70": "<i>q</i><sub>1</sub> = 0.95, <i>q</i><sub>0</sub> = 0.70",
     r"n=500": "<i>n</i>=500",
     r"m_1=m_0=100": "<i>m</i><sub>1</sub>=<i>m</i><sub>0</sub>=100",
+    r"n=500, m_1=m_0=100": "<i>n</i>=500, <i>m</i><sub>1</sub>=<i>m</i><sub>0</sub>=100",
     r"\hat{p}_{\text{obs}}": "<i>p&#770;</i><sub>obs</sub>",
     r"q_1": "<i>q</i><sub>1</sub>",
     r"q_0": "<i>q</i><sub>0</sub>",
@@ -96,17 +131,55 @@ INLINE_MATH_MAP = {
     r"q_0 = 0.70": "<i>q</i><sub>0</sub> = 0.70",
     r"m \ge 100": "<i>m</i> &ge; 100",
     r"q_1, q_0": "<i>q</i><sub>1</sub>, <i>q</i><sub>0</sub>",
-    r"H(t)": "<i>H</i>(<i>t</i>)",
-    r"n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}": "<i>n</i><sub>eff</sub> = <i>n</i> / [1 + (<i>m</i>&minus;1)&rho;]",
-    r"n_{\text{eff}} \approx 135": "<i>n</i><sub>eff</sub> &approx; 135",
-    r"p_{\text{upper}} = 1 - 0.05^{1/n} \approx 3/n": "<i>p</i><sub>upper</sub> = 1 &minus; 0.05<sup>1/<i>n</i></sup> &approx; 3/<i>n</i>",
-    r"C_{\text{eff}} = 1 - d": "<i>C</i><sub>eff</sub> = 1 &minus; <i>d</i>",
-    r"C_{\text{eff}}": "<i>C</i><sub>eff</sub>",
-    r"H(t) = C - s(t)": "<i>H</i>(<i>t</i>) = <i>C</i> &minus; <i>s</i>(<i>t</i>)",
-    r"\tau": "&tau;",
-    r"A": "<i>A</i>",
-    r"B, C, D": "<i>B, C, D</i>",
+    r"R \in \{0, 1, \text{NA}\}^{S \times I}": "<i>R</i> &isin; {0, 1, NA}<sup><i>S</i> &times; <i>I</i></sup>",
+    r"\sigma^2_{\text{system}} + \sigma^2_{\text{task}} + \sigma^2_{\text{judge}} + \sigma^2_{\text{residual}}": (
+        "&sigma;<sup>2</sup><sub>system</sub> + &sigma;<sup>2</sup><sub>task</sub> + "
+        "&sigma;<sup>2</sup><sub>judge</sub> + &sigma;<sup>2</sup><sub>residual</sub>"
+    ),
 }
+
+GREEK_AND_SYMBOLS = {
+    r"\alpha": "&alpha;",
+    r"\beta": "&beta;",
+    r"\delta": "&delta;",
+    r"\Delta": "&Delta;",
+    r"\theta": "&theta;",
+    r"\kappa": "&kappa;",
+    r"\lambda": "&lambda;",
+    r"\rho": "&rho;",
+    r"\sigma": "&sigma;",
+    r"\tau": "&tau;",
+    r"\ge": "&ge;",
+    r"\le": "&le;",
+    r"\neq": "&ne;",
+    r"\approx": "&approx;",
+    r"\pm": "&plusmn;",
+    r"\times": "&times;",
+    r"\to": "&rarr;",
+    r"\in": "&isin;",
+    r"\mid": "|",
+    r"\dots": "&hellip;",
+    r"\%": "%",
+    r"\{": "{",
+    r"\}": "}",
+    r"\,": " ",
+}
+
+
+def format_latex_fallback(expr: str) -> str:
+    """Convert common inline LaTeX math macros cleanly to HTML."""
+    s = html.escape(expr)
+    s = re.sub(r"\\text\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\\mathbf\{([^{}]*)\}", r"<strong>\1</strong>", s)
+    s = re.sub(r"\\hat\{([A-Za-z])\}", r"<i>\1&#770;</i>", s)
+    for k, v in GREEK_AND_SYMBOLS.items():
+        s = s.replace(k, v)
+    s = re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^([A-Za-z0-9])", r"<sup>\1</sup>", s)
+    s = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", s)
+    s = re.sub(r"_([A-Za-z0-9])", r"<sub>\1</sub>", s)
+    return s
+
 
 # Inline SVG diagram for Chapter 1 (The 5-Layer Measurement Stack)
 STACK_SVG = """
@@ -243,9 +316,7 @@ def render_inline(text: str) -> str:
         expr = m.group(1).strip()
         if expr in INLINE_MATH_MAP:
             return stash(f'<span class="math">{INLINE_MATH_MAP[expr]}</span>')
-        # Fallback clean formatting
-        cleaned = html.escape(expr)
-        return stash(f'<span class="math"><i>{cleaned}</i></span>')
+        return stash(f'<span class="math">{format_latex_fallback(expr)}</span>')
 
     text = re.sub(r"(?<!\\)\$(?!\d)([^$\n]+?)(?<!\s)\$", repl_math, text)
 
@@ -257,16 +328,20 @@ def render_inline(text: str) -> str:
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
 
+    # Handle escaped literal asterisks \* before bold/italic parsing
+    text = text.replace(r"\*", "&#42;")
+
     # Escape remaining HTML
     text = html.escape(text)
+    text = text.replace("&amp;#42;", "*")
 
     # 4. Bold and italic
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
 
-    # Restore tokens
-    for idx, frag in enumerate(tokens):
-        text = text.replace(f"\x00TOK{idx}\x00", frag)
+    # Restore tokens in reverse order so nested tokens (e.g. `code` inside [link](url)) expand cleanly
+    for idx in range(len(tokens) - 1, -1, -1):
+        text = text.replace(f"\x00TOK{idx}\x00", tokens[idx])
     return text
 
 
@@ -305,7 +380,7 @@ def md_to_html(
         # Display math $$...$$
         if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             expr = stripped[2:-2].strip()
-            rendered = DISPLAY_MATH_MAP.get(expr, html.escape(expr))
+            rendered = DISPLAY_MATH_MAP.get(expr, format_latex_fallback(expr))
             out.append(f'<div class="math-block">{rendered}</div>')
             i += 1
             continue
@@ -317,10 +392,10 @@ def md_to_html(
                 out.append(
                     """
                     <div class="cover-banner">
-                      <div class="cover-kicker">OPEN-SOURCE 12-PAGE MONOGRAPH · v0.2</div>
+                      <div class="cover-kicker">OPEN-SOURCE 14-CHAPTER MONOGRAPH · v1.0</div>
                       <div class="cover-title">Understanding AI Benchmarks</div>
                       <div class="cover-subtitle">Quantitative Analysis and Evaluation Design</div>
-                      <div class="cover-meta">ktwu01 &nbsp;·&nbsp; Companion code: <code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book</div>
+                      <div class="cover-meta">Koutian Wu &nbsp;·&nbsp; Companion code: <code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book</div>
                     </div>
                     """
                 )
@@ -390,25 +465,32 @@ def md_to_html(
             items: list[str] = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
-                items.append(f"<li>{render_inline(item_text)}</li>")
                 i += 1
+                sub_blocks: list[str] = []
+                while i < n and lines[i].startswith("  ") and lines[i].strip():
+                    sub = lines[i].strip()
+                    sub_blocks.append(f"<div class='list-cont'>{render_inline(sub)}</div>")
+                    i += 1
+                items.append(f"<li>{render_inline(item_text)}{''.join(sub_blocks)}</li>")
             out.append(f"<ol>{''.join(items)}</ol>")
             continue
 
-        # Unordered list (supports indented $$ math inside list item)
+        # Unordered list (supports indented $$ math or nested bullets inside list item)
         if stripped.startswith("- "):
             items = []
-            while i < n and lines[i].strip().startswith("- "):
+            while i < n and lines[i].strip().startswith("- ") and not lines[i].startswith("  "):
                 item_text = lines[i].strip()[2:]
                 i += 1
-                sub_blocks: list[str] = []
+                sub_blocks = []
                 while i < n and lines[i].startswith("  ") and lines[i].strip():
                     sub = lines[i].strip()
                     if sub.startswith("$$") and sub.endswith("$$"):
                         expr = sub[2:-2].strip()
                         sub_blocks.append(
-                            f'<div class="math-block compact">{DISPLAY_MATH_MAP.get(expr, html.escape(expr))}</div>'
+                            f'<div class="math-block compact">{DISPLAY_MATH_MAP.get(expr, format_latex_fallback(expr))}</div>'
                         )
+                    elif sub.startswith("- "):
+                        sub_blocks.append(f"<div class='list-cont'>&bull; {render_inline(sub[2:])}</div>")
                     else:
                         sub_blocks.append(f"<div class='list-cont'>{render_inline(sub)}</div>")
                     i += 1
@@ -680,8 +762,8 @@ tbody tr:last-child td {
 
 def build() -> None:
     chapter_files = sorted(CHAPTERS_DIR.glob("*.md"))
-    if len(chapter_files) != 12:
-        raise RuntimeError(f"Expected 12 chapter files, found {len(chapter_files)}")
+    if len(chapter_files) != 14:
+        raise RuntimeError(f"Expected 14 chapter files, found {len(chapter_files)}")
 
     sections: list[str] = []
     for idx, path in enumerate(chapter_files):
@@ -719,7 +801,7 @@ def build() -> None:
 
     subprocess.run([weasyprint, str(html_path), str(OUTPUT_PDF)], check=True)
 
-    # Verify exact 12-page count if pdfinfo is available
+    # Verify >= 14 pages if pdfinfo is available
     pdfinfo = shutil.which("pdfinfo")
     if pdfinfo:
         info = subprocess.check_output([pdfinfo, str(OUTPUT_PDF)], text=True)
@@ -727,8 +809,8 @@ def build() -> None:
         if m:
             pages = int(m.group(1))
             print(f"Built {OUTPUT_PDF.name}: {pages} pages")
-            if pages != 12:
-                raise RuntimeError(f"Expected exactly 12 pages, got {pages}")
+            if pages < 14:
+                raise RuntimeError(f"Expected at least 14 pages, got {pages}")
             return
     print(f"Built {OUTPUT_PDF.name}")
 

@@ -1,29 +1,41 @@
-# Chapter 10: Authoring Frontier Tasks & Evaluation Economics
+# Chapter 10: Authoring Frontier Tasks & The Big Bench Economy
 
-Most evaluation guides explain how to score existing leaderboards, not how to **author a single frontier task** or navigate the market incentives that warp public rankings. Yet one great Terminal-Bench-caliber task is worth more than a thousand synthetic quiz items.
+Most evaluation literature treats benchmarks as exogenous datasets downloaded from
+Hugging Face. In practice, **one well-engineered, verifiable frontier task teaches
+more—and commands higher market value—than ten thousand synthetic quiz items.**
+Understanding how frontier tasks are authored from live trajectories and how
+billion-dollar data incentives reshape public leaderboards is essential for every
+evaluation engineer.
 
-## Authoring from Trajectories: Find → Cut → Build → Run
+## The Practitioner's Four-Step Loop: Find → Cut → Build → Run
 
-The best raw material for frontier tasks sits in your own agent logs (Claude Code, Codex)—where an expert had to intervene after a plausible-looking wrong decision:
+Synthetic prompt brainstorming rarely challenges frontier agents; `95%` of purely
+AI-synthesized daily benchmarks sink with zero community adoption
+([Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/)). James Zhu's
+practitioner manual
+([A Survival Guide for the Big Bench Era](https://benchmark-radar.org/blog/big-bench-survival-guide/))
+extracts Terminal-Bench-caliber tasks directly from daily `Claude Code` and `Codex`
+failure logs:
 
-1. **Find:** Screen local trajectories for high-value rework: many turns, clear deliverables, and a specific mistake avoidable *using only pre-mistake context* (not missing user specs).
-2. **Cut:** Slice the exact segment from just before the mistake to the unsatisfactory output. **Avoid the over-long horizon trap:** if big task $A$ requires sub-stages $B, C, D$ that models fail individually, build $B, C, D$ as standalone tasks first—otherwise signal is sparse and noisy.
-3. **Build:** Condense pre-mistake context into a restrained prompt (no hidden hints) plus a starting database and pinned Docker environment.
-4. **Run & Read Trajectories:** Test a clean agent repeatedly, attach a passing **oracle**, and **read every trajectory**. Check whether failures reflect real capability gaps, too-narrow verifiers, or leaked hints. *The essence of evaluation engineering is reading trajectories.*
+1. **Find (Mine High-Rework Sessions):** Filter local agent transcripts for four conditions: *(a)* explicit user dissatisfaction followed by a large human-rework diff, *(b)* deep multi-turn tool interaction, *(c)* a pinpointed wrong decision that was **avoidable using only pre-mistake context** (never penalize an agent for missing unstated user preferences added ten turns later), and *(d)* unambiguous inputs and testable acceptance criteria.
+2. **Cut (The Task Decomposition Theorem):** Slice the trajectory from the state immediately preceding the wrong decision to the delivery of the defective artifact. **Decomposition rule:** If composite workflow $A = B \to C \to D$ and frontier models still fail $B$, $C$, and $D$ individually, *do not bundle $A$ into an end-to-end zero-pass monster task* (`0%` pass rates yield zero diagnostic or RL gradient signal). Ship $B, C, D$ as standalone tasks first; promote $A$ to a long-horizon integration task only after models pass $B, C, D$ separately yet fail their composition.
+3. **Build Environment:** Freeze the pre-cut repository/database state inside a pinned Docker image, strip hints from the natural-language `instruction.md`, and pair a deterministic **100% Oracle** reference script with a binary (`0/1`) or continuous (`0–100`) **Verifier** calibrated against both false negatives (rejecting valid alternatives) and false positives (passing partial hacks).
+4. **Run & Read Trajectories:** Execute clean frontier trials and **read every trajectory step by step**. Automated verifiers alone cannot catch "spilled-tea" solutions where a machine rubric awards `5/5` to brittle or unmaintainable output that a human specialist grades `3/5`. *The craft of benchmark engineering is reading trajectories.*
 
-## The Business & Incentives Behind Leaderboards
+## Industrial Economics of the "Big Bench Theory"
 
-Once a benchmark shapes funding, launches, or procurement, market dynamics reshape the ruler itself:
+As foundation-model pretraining recipes converge, competitive power shifts to **who
+defines the questions and reward environments** ("Verifier's Law"; Aaron Shen,
+[Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/)):
 
-| Ecosystem Role | Incentive Structure | Hidden Failure Mode |
+| Market Actor | Economic Model & Scale (2026) | Structural Distortion / Trap |
 |---|---|---|
-| **Data Vendors** | Build open benchmark → sell private same-distribution data | Benchmarks optimized to sell pipelines; "one fish, many meals" |
-| **Independent Referees** | Annual framework contracts & blind arenas | **DXOMARK trap:** paid "score-assist" subsets or sponsored boards |
-| **Procurement Squeezes** | Cutting cost/item (e.g., 2,000+ RMB → 200 RMB) | **200-yuan trap:** loses top experts; gets 70% quality, misses SOTA |
-| **Model Labs** | Release-cycle KPIs on public indices | **Benchmaxxing** on flawed boards instead of real-world capability |
+| **Scarcity of Task Authors** | `Terminal-Bench v4.1` (66 tasks) & `TB-Science` (101 tasks) have **~100+ external contributors globally**; **1** release-grade expert task costs **`$1,000–$2,000`** (`$200K–$500K+` & ≥6 mo per public suite) | Severe human-expert bottleneck (e.g., <200 Tsinghua/PKU Olympiad undergrads able to author fresh IMO-grade items) |
+| **Frontier Data Unicorns** | **Mercor** (`$750M` Series D at **`$20B`**, `$1M → $3B` run-rate in 27 mo); **Mechanize** (**`>$1.5B`** Google DeepMind deal in 1 yr); labs spend **`$1B–$2B/yr` each** at >50% vendor margin | Public benchmarks act as loss-leader funnels for private RL environments; **"one fish, many meals"** non-exclusive licensing replaces 3×–5× buyouts as half-lives hit 3.8 mo |
+| **Procurement Price Wars** | Domestic price wars slashing expert item pay from `2,000–5,000 RMB` down to **`200 RMB/item`** | **The 200-RMB Squeeze Trap:** drives away real specialists, locking buyers at "70% quality for 1/7 the price" |
+| **Independent Referees** | `Artificial Analysis`, `LMArena`, `Vals AI`, `SuperCLUE`, `Sinan` selling `$100K+` blind hold-out contracts (~10× smaller revenue than data vendors) | **The DXOMARK Dilemma:** commercial pressure toward paid "representative subsets" or sponsored vertical leaderboards |
 
-## Beyond Verifiable Public Leaderboards
+## Neo-Lab Data Strategy and the Human Side of Goodhart's Law
 
-- **Hot public boards are already ground on:** Any popular verifiable leaderboard enters post-training quickly; unpopular ones are often low quality.
-- **Closed-loop proprietary environments are the moat:** As base model capabilities commoditize, competitive advantage shifts to owning the real-world scene where you control task generation, execution, verification, and failure-case feedback—avoiding opaque vendor data whose filtering and synthetic mixing you cannot audit.
-- **Internal frontier evals need OOD + human judgment:** Stay ahead of public leaderboards with out-of-distribution workflows and expert human taste where automated verifiers still fall short.
+- **Own the Loop, Commoditize N−1 (`Devalue Your Own Tech`):** Weiran Xu ([Devaluing Your Own Technology](https://benchmark-radar.org/blog/devalue-your-own-tech/)) warns startups against buying opaque multi-hand vendor datasets (*"you are what you eat"*—unrecorded failure filtering and synthetic contamination silently cap post-training ceilings). Teams owning real user workflows can deliberately open-release distilled **N−1** capabilities to expand adoption and harvest proprietary **N+1** failure trajectories—turning continuous data production into the new compute moat.
+- **Guarding Against "Excellence Without a Soul":** Quantified leaderboards warp researchers as deeply as model weights. Tsinghua PhD researcher Junxiao Yang ([Excellence Without a Soul](https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/)) diagnoses **the human side of Goodhart's Law**: scholars trained as "excellent sheep" sprint efficiently toward fixed SOTA bullseyes yet suffer acute disorientation when metrics saturate. Great benchmark authors cultivate independent **research taste**—defining problems that matter before a leaderboard exists to validate them.

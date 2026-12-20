@@ -1,35 +1,75 @@
-# Chapter 4: Sample Size, Noise, and Statistical Power
+# Chapter 4: Sample Size, Psychometrics, and Statistical Power
 
-A 2-percentage-point gain on a 200-item benchmark looks decisive on a launch slide. Mathematically, it is indistinguishable from a coin flip. Every benchmark score is a finite-sample estimate with a quantifiable noise floor.
+A 2-percentage-point lead on a 200-item benchmark looks decisive on a release graphic.
+Under basic sampling theory, it is indistinguishable from a coin toss. Every finite
+benchmark score is a random variable whose standard error, correlation structure, and
+tail bounds dictate which claims are scientifically defensible.
 
-## Binomial Standard Error and Confidence Intervals
+## Binomial Standard Error and Wilson Confidence Intervals
 
-For $n$ independent binary items with observed pass rate $\hat{p}$, the standard error is:
+For $n$ independent binary items with observed accuracy $\hat{p}$, the sampling standard
+error is:
 
 $$\text{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
 
-At $\hat{p} = 0.70$, a 95% Wilson confidence interval scales inversely with $\sqrt{n}$ (`calc.py se`):
+Because symmetric Wald intervals ($\hat{p} \pm 1.96\,\text{SE}$) overshoot $[0, 1]$ near
+high accuracy ceilings, always report **95% Wilson score intervals**. At
+$\hat{p} = 0.70$, uncertainty shrinks only with $\sqrt{n}$
+(`python3 calculations/calc.py se --p 0.70 --n 300`):
 
-| Items ($n$) | SE (pp) | 95% Wilson CI | Half-Width | Takeaway |
+| Items ($n$) | SE (pp) | 95% Wilson CI | Half-Width | Resolving Power |
 |---:|---:|---:|---:|---|
-| 100 | 4.58 | [60.4%, 78.1%] | ±8.84 pp | Only detects massive (>15 pp) jumps |
-| 300 | 2.65 | [64.6%, 74.9%] | ±5.16 pp | Standard small eval; ±5 pp noise band |
-| 1,000 | 1.45 | [67.1%, 72.8%] | ±2.84 pp | Resolves ~3–4 pp differences reliably |
-| 3,000 | 0.84 | [68.3%, 71.6%] | ±1.64 pp | Needed for tight frontier leaderboards |
+| 100 | 4.58 | [60.4%, 78.1%] | ±8.84 pp | Detects only coarse (>15 pp) architectural leaps |
+| 300 | 2.65 | [64.6%, 74.9%] | ±5.16 pp | Typical coding split (`SWE-bench Lite`); ±5 pp noise floor |
+| 1,000 | 1.45 | [67.1%, 72.8%] | ±2.84 pp | Resolves ~3–4 pp model differences reliably |
+| 3,000 | 0.84 | [68.3%, 71.6%] | ±1.64 pp | Minimum scale for dense sub-2 pp frontier rankings |
 
-## Paired vs. Unpaired Comparisons (The 2.7× Free Lunch)
+## Paired McNemar Testing: The 2.7× Sample-Size Free Lunch
 
-When comparing Model A ($\hat{p}_1$) and Model B ($\hat{p}_2$) on the **exact same items**, their errors correlate strongly. Using **paired testing (McNemar's test)** depends only on the discordant fraction $d = P(A\text{ pass}, B\text{ fail}) + P(A\text{ fail}, B\text{ pass})$. For 80% power at $\alpha = 0.05$ with $d = 0.15$ (`calc.py power`):
+Comparing two models using independent summary percentages discards item-level
+covariance. Because hard items stump both models and easy items pass both, evaluating
+Model A ($\hat{p}_1$) and Model B ($\hat{p}_2$) on the **exact same items** enables
+**paired McNemar testing**, where variance depends solely on the discordant fraction
+$d = P(A\text{ pass}, B\text{ fail}) + P(A\text{ fail}, B\text{ pass})$. For 80%
+statistical power at two-sided $\alpha = 0.05$ and typical frontier discordance
+$d = 0.15$
+(`python3 calculations/calc.py power --p1 0.70 --p2 0.73 --discordance 0.15`):
 
-| Comparison | Gap ($\Delta$) | Unpaired $n$ | Paired $n$ ($d=0.15$) | Paired Speedup |
+| Target Comparison | Effect ($\Delta$) | Unpaired $n$ (per model) | Paired $n$ ($d=0.15$) | Sample Reduction |
 |---|---:|---:|---:|---:|
 | 70% vs. 75% | 5 pp | 1,251 | 469 | **2.7×** |
 | 70% vs. 73% | 3 pp | 3,554 | 1,306 | **2.7×** |
 | 70% vs. 71% | 1 pp | 32,647 | 11,771 | **2.8×** |
 
-## Clustered Items & Rare-Failure Bounds
+Publishing per-item `0/1` response matrices lets downstream researchers run paired tests
+without re-spending thousands of GPU dollars.
 
-Two real-world traps inflate required sample sizes well beyond naive formulas:
+## Clustered Items and Clopper-Pearson Rare-Failure Bounds
 
-- **Clustered items:** When $m$ questions share one passage or repo with intra-cluster correlation $\rho$, effective sample size shrinks to $n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}$. Ten items per repo at $\rho = 0.30$ turn 500 items into $n_{\text{eff}} \approx 135$. Always cluster-bootstrap CIs at the repo/document level.
-- **Rare safety/deployment failures (Rule of Three):** A budget sized for average accuracy cannot certify a low severe-failure rate. With **0 observed failures** in $n$ independent trials, the exact one-sided 95% upper confidence bound is $p_{\text{upper}} = 1 - 0.05^{1/n} \approx 3/n$ (`calc.py rare-failure`): `0/100` still allows a **2.95%** failure rate, and even `0/1,000` only bounds severe failures at **≤ 0.30%**.
+Two structural traps invalidate textbook sample-size formulas in real deployments:
+
+- **Intra-Cluster Correlation ($n_{\text{eff}}$):** When $m$ prompts share one source repository, legal contract, or patient chart with intra-cluster correlation $\rho$, effective sample size collapses to:
+  $$n_{\text{eff}} = \frac{n}{1 + (m - 1)\rho}$$
+
+  At $m = 10$ tasks per repository and $\rho = 0.30$, a 500-item benchmark yields $n_{\text{eff}} = 500 / 3.7 \approx 135$, nearly doubling true confidence-interval widths. Always cluster-bootstrap standard errors at the repository or document level.
+
+- **Rare Catastrophic Harm Certification (Rule of Three):** Sample sizes adequate for estimating mean accuracy cannot certify low severe-failure rates (sandbox escapes, PII leaks, destructive SQL). Observing **0 severe failures** across $n$ independent representative trials yields an exact one-sided 95% Clopper-Pearson upper bound $p_{\text{upper}} = 1 - 0.05^{1/n} \approx 3/n$ (`python3 calculations/calc.py rare-failure --n 1000 --failures 0`):
+
+| Independent Trials ($n$) | Observed Failures | Exact 95% Upper Bound | Rule of Three ($3/n$) | Safety Implication |
+|---:|---:|---:|---:|---|
+| 100 | 0 | **2.95%** | 3.00% | Up to ~1 in 34 runs may still fail catastrophically |
+| 300 | 0 | **0.99%** | 1.00% | Bounds severe harm only below ~1% |
+| 1,000 | 0 | **0.30%** | 0.30% | Standard AIMS rule-of-thumb for ≤0.3% tail bound |
+| 3,000 | 0 | **0.10%** | 0.10% | Required to certify ≤1-in-1,000 operational risk |
+
+## Psychometric Models and Adaptive Evaluation Budgets
+
+Classical accuracy treats every item as interchangeable. Stanford AIMS's `torch_measure`
+toolkit
+([Why AI Benchmarks Are Broken](https://benchmark-radar.org/blog/why-ai-benchmarks-are-broken/))
+brings four psychometric upgrades—and two crucial caveats—to AI measurement:
+
+1. **Item Response Theory (IRT / Rasch):** Jointly estimates latent system ability $\theta_i$ and item difficulty/discrimination $(\beta_j, \alpha_j)$, explaining why $+10\text{ pp}$ at 50% is a far smaller capability jump than $+10\text{ pp}$ at 90% (though Madaan et al., 2024, `arXiv:2406.10229`, caution that simple prompt/format stabilization sometimes reduces LLM variance more reliably than post-hoc IRT scaling).
+2. **Bradley–Terry Pairwise Models:** Convert head-to-head preference win matrices into continuous interval ratings with uncertainty bands.
+3. **Generalizability Theory (G-Theory):** Partitions observed score variance into $\sigma^2_{\text{system}} + \sigma^2_{\text{task}} + \sigma^2_{\text{judge}} + \sigma^2_{\text{residual}}$, revealing whether evaluation dollars should buy more items or a cleaner verifier.
+4. **Adaptive & Predictive Evaluation (Brier-Scored Budgets):** NeurIPS 2026's **Predictive AI Evaluation Competition** tests active item selection under extreme budgets of **`0, 1, 3, 7, 15, 31`** observed labels per `(system, benchmark)` pair, scored by proper **Brier score** on held-out items. *Safety caveat:* Computerized Adaptive Testing (CAT) aggressively prunes low-discrimination items—never let adaptive pruning drop rare-harm safety probes that almost all models pass until one catastrophic regression fails them.
