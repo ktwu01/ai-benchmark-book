@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{55}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -59,6 +59,11 @@ A.~Desai et~al.
 \newblock What {AI} benchmarks actually measure: Adapting construct validity testing to language model evaluation, 2026.
 \newblock URL \url{https://arxiv.org/abs/2609.08812}.
 
+\bibitem[Geng et~al.(2026)Geng, Huang, Li, Li, Wu, Zhou, Pang, Liu, Xu, Li, Zhang, Dong, Sun, Zheng, Xie, Ma, Shi, Wang, Xie, Di, Liu, Gao, Liu, Pan, Huang, Ma, Yuan, Zhu, Liu, Xu, Liang, Xian, Zhao, Ma, Chang, Hu, Xu, Tang, Xie, Zhang, Gao, Xing, Zhao, Wang, Wang, Wu, Ge, Liao, Chen, Li, Lu, Pan, Lin, Tu, Liu, Tan, Xiao, Xiao, Xing, Meng, Yin, Wu, and Yang]{geng2026scienceide}
+Hejia Geng, Zesen Huang, Haoyang Li, Wenbin Li, Koutian Wu, Zihan Zhou, Yuanbo Pang, Weihao Liu, Zigong Xu, Zhiping Li, Zongzheng Zhang, Chuanfei Dong, Jiankai Sun, Tianzhe Zheng, Fengyu Xie, Yue Ma, Yueheng Shi, Junkai Wang, Tong Xie, Zonglin Di, Xianrong Liu, Qucheng Gao, Yimin Liu, Jiaming Pan, Sheng Huang, Xiao-Han Ma, Lanqing Yuan, Zhenlin Zhu, Ziang Liu, Ziyang Xu, Kangkai Liang, Jiayi Xian, Zehong Zhao, Taigao Ma, Fuming Chang, Yuanzhe Hu, Liuwei Xu, Xianzhe Tang, Jingxu Xie, Peijin Zhang, Qiang Gao, Chengyi Xing, Zhe Zhao, Xi~Wang, Leo Wang, Fang Wu, Jiacheng Ge, Weixuan Liao, Jungang Chen, Shuozhe Li, Yi~Daniel Lu, Xu~Pan, Shuhang Lin, Peihan Tu, Nan Liu, Zelin Tan, Yunze Xiao, Hao Xiao, Yaopeng Xing, Xing Meng, Zhenfei Yin, Yingcheng Wu, and Ling Yang.
+\newblock {ScienceIDE}: Turning world's scientific codebase into agent learnable environments, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.19134}.
+
 \bibitem[Glazer et~al.(2024)Glazer, Erdil, Besiroglu, Chughtai, et~al.]{glazer2024frontiermath}
 Elliot Glazer, Ege Erdil, Tamay Besiroglu, Bilal Chughtai, et~al.
 \newblock {FrontierMath}: A benchmark for evaluating advanced mathematical reasoning in {AI}, 2024.
@@ -97,6 +102,11 @@ Art Kanke.
 Ezra Karger, Houtan Bastani, Chen Yueh-Han, Zachary Jacobs, Danny Halawi, Fred Zhang, and Philip~E. Tetlock.
 \newblock {ForecastBench}: A dynamic benchmark of {AI} forecasting capabilities, 2024.
 \newblock URL \url{https://arxiv.org/abs/2409.19839}.
+
+\bibitem[Li et~al.(2026)Li, Hao, Hou, Huang, Wen, Huang, Liu, Liu, Fan, Wang, Wu, Gao, Mohsin, Tang, Joshi, Liu, Deng, Di, Jajee, Lu, Zhang, Kapoor, Gupta, Zhao, Park, Lu, Hu, Xiao, Mohan, Xing, Zhang, Kulshreshtha, Xu, Zhu, Wang, Xiao, Jiang, Su, Chai, Liu, Chen, Zhao, Ye, Patel, Xie, Richmond, Ding, Okcular, Mathew, Wang, Khan, Peng, Wu, Nie, Han, Kim, Zhang, Qi, Su, Pan, Gourabathina, Jeong, Ramesh, Alhamoud, Hamidieh, Xiong, Schmidgall, Han, Huang, Wang, Yang, Gu, Wang, Paruchuri, Li, Cui, Ding, Dong, Wang, He, Wang, Bhattacharya, Peng, Liang, Gordon, Du, Zitnik, Zou, Tambe, Torr, Fox, Ozdaglar, and Song]{li2026matraix}
+Xiaomin Li, Yuexing Hao, Jianheng Hou, Jintao Huang, Qianfeng Wen, Shirley Huang, Yifan Liu, Xiaoyi Liu, Yilan Fan, Yijun Wang, Koutian Wu, Ruoqi Gao, Muhammad~Ahmed Mohsin, Jing Tang, Brihi Joshi, Heming Liu, Zheyuan Deng, Zonglin Di, Sankalp Jajee, Jiuyao Lu, Zhiwei Zhang, Saksham Kapoor, Ishan Gupta, Yunhan Zhao, Chanwoo Park, Yucheng Lu, Bing Hu, Weihang Xiao, Aravind Mohan, Hanwen Xing, Runyu Zhang, Mihir Kulshreshtha, Yuanda Xu, Qianyu Zhu, Dianzhuo Wang, Yuxin Xiao, Bowen Jiang, Yongye Su, Wenhao Chai, Zuxin Liu, Lawrence~Yunliang Chen, Xuandong Zhao, Ethan Ye, Shivam Patel, Jason Xie, Alex~Martin Richmond, Weixiang Ding, Emre Okcular, Diya Mathew, Ziheng Wang, Rana M.~Shahroz Khan, Zhejian Peng, Fang Wu, Fan Nie, Xinyang Han, Yubin Kim, Jiawei Zhang, Zhenting Qi, Huangyuan Su, Xu~Pan, Abinitha Gourabathina, Hyewon Jeong, Hemanth~Neelgund Ramesh, Kumail Alhamoud, Kimia Hamidieh, Zidi Xiong, Samuel Schmidgall, Pengrui Han, Yepeng Huang, Yongheng Wang, Bowen Yang, Alex Gu, Yuchu Wang, Akshay Paruchuri, Brenna Li, Hejie Cui, Jiayuan Ding, Chaosheng Dong, Jiahao Wang, Yixuan He, Chi Wang, Pamela Bhattacharya, Tianyi Peng, Paul~Pu Liang, Mitchell Gordon, Yilun Du, Marinka Zitnik, James Zou, Prasanna Tambe, Philip Torr, Emily Fox, Asu Ozdaglar, and Dawn Song.
+\newblock {MatrAIx}: Simulating the world with 8.3 billion persona agents, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.04205}.
 
 \bibitem[Madaan et~al.(2024)Madaan, Singh, Schaeffer, Poulton, Koyejo, Stenetorp, Narang, and Hupkes]{madaan2024variance}
 Lovish Madaan, Aaditya~K. Singh, Rylan Schaeffer, Andrew Poulton, Sanmi Koyejo, Pontus Stenetorp, Sharan Narang, and Dieuwke Hupkes.
@@ -226,17 +236,25 @@ Koutian Wu.
 \newblock Public reproducibility archive and evidence release, 2026{\natexlab{c}}.
 \newblock URL \url{https://github.com/ktwu01/benchmark-half-life-paper}.
 
+\bibitem[Wu(2026{\natexlab{d}})]{wu2026noahmpbench}
+Koutian Wu.
+\newblock {Noah-MP-bench}: Are {AI}-generated land surface model changes physically consistent?
+\newblock Zenodo, 2026{\natexlab{d}}.
+\newblock URL \url{https://doi.org/10.5281/zenodo.24884493}.
+
 \bibitem[Wu et~al.(2026{\natexlab{a}})Wu, Cao, Mai, and Liu]{wu2026esmbench}
 Koutian Wu, Yuxuan Cao, Gengchen Mai, and Zeping Liu.
-\newblock {ESM-Bench}: A benchmark for evaluating whether {AI} agents understand earth system model physics and code, 2026{\natexlab{a}}.
+\newblock {ESM-Bench}: A benchmark for evaluating whether {AI} agents understand earth system model physics and code.
+\newblock In \emph{HydroML 2026}, 2026{\natexlab{a}}.
 \newblock URL \url{https://arxiv.org/abs/2611.28477}.
+\newblock Poster. arXiv:2611.28477.
 
 \bibitem[Wu et~al.(2026{\natexlab{b}})Wu, Huang, and Geng]{wu2026whatgitdoesnotrecord}
 Koutian Wu, Zesen Huang, and Hejia Geng.
 \newblock What {Git} does not record: Provenance legibility in two {AI}-assisted research repositories.
-\newblock In \emph{NeurIPS 2026 Workshop on AI-Native Academia}, 2026{\natexlab{b}}.
+\newblock In \emph{{NeurIPS} 2026 Workshop on {AI}-Native Academia}, 2026{\natexlab{b}}.
 \newblock URL \url{https://arxiv.org/abs/2610.28655}.
-\newblock arXiv:2610.28655.
+\newblock arXiv:2610.28655; Poster DOI: 10.5281/zenodo.25428518.
 
 \bibitem[Wu et~al.(2026{\natexlab{c}})Wu, Shang, Xu, and Yang]{wu2026bfe}
 Koutian Wu, Ergan Shang, Jiajun Xu, and Xinmei Yang.
@@ -247,6 +265,11 @@ Koutian Wu, Ergan Shang, Jiajun Xu, and Xinmei Yang.
 Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, Rudy {Mizrahi Celekli}, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Faizan Khan, and Lin Shi.
 \newblock {Benchmark Radar}: A living database and search engine for {AI} benchmarks and evaluation, 2026{\natexlab{d}}.
 \newblock URL \url{https://arxiv.org/abs/2609.11115}.
+
+\bibitem[Xu et~al.(2026)Xu, Li, Ye, Cao, Chen, Gao, Wang, Li, Li, Xu, Chai, Yu, Zhao, Zhao, Ma, Guo, Wu, Zhou, Yin, Cheng, Hu, Li, Mi, Xie, Zhou, Chen, Zhou, Guo, Zhou, He, Xu, Gu, Wu, Liu, Song, Ling, Zhou, Tang, Li, Su, Ye, Sun, Wang, Yang, Yin, Fu, Zhai, Ouyang, Zhang, Bai, and Zhang]{xu2026researchclawbench}
+Wanghan Xu, Shuo Li, Tianlin Ye, Qinglong Cao, Yixin Chen, Hengjian Gao, Yiheng Wang, Qi~Li, Kun Li, Sheng Xu, Shengdu Chai, Fangchen Yu, Xiangyu Zhao, Zhangrui Zhao, Weijie Ma, Zijie Guo, Koutian Wu, Haoyu Zhou, Haoxiang Yin, Lixue Cheng, Chaofan Hu, Haoxuan Li, Lu~Mi, Xuxuan Xie, Yifan Zhou, Ruizhe Chen, Zhiwang Zhou, Xingjian Guo, Yuhao Zhou, Xuming He, Shengyuan Xu, Xinyu Gu, Jiamin Wu, Mianxin Liu, Chunfeng Song, Fenghua Ling, Dongzhan Zhou, Shixiang Tang, Yuqiang Li, Mao Su, Peng Ye, Siqi Sun, Bin Wang, Xue Yang, Zhenfei Yin, Tianfan Fu, Guangtao Zhai, Wanli Ouyang, Bo~Zhang, Lei Bai, and Wenlong Zhang.
+\newblock {ResearchClawBench}: A benchmark for end-to-end autonomous scientific research, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.07591}.
 
 \bibitem[Xu(2026)]{xu2026devalue}
 Weiran Xu.
@@ -271,15 +294,20 @@ Shanshan Zhong, Chen Xu, Jingjie Ning, Zhengzhong Liu, Aviral Kumar, and Chenyan
 \newblock {IdeaTaste}: Do {LLMs} share the research taste of human researchers?, 2026.
 \newblock URL \url{https://arxiv.org/abs/2611.03424}.
 
-\bibitem[Zhou et~al.(2026)Zhou, Sun, Li, Zhou, Pan, Wang, Ren, Jia, Zhou, Cao, Chen, Feng, Wu, Zhang, Chen, Xue, You, Wang, Wu, Gao, Wu, Li, Shang, Zheng, Zhou, Jia, Xu, and Zha]{zhou2026asibench}
-Junwei Zhou, Zhen Sun, Binyu Li, Jiangyu Zhou, Yuexi Pan, Hengyu Wang, Honghe Ren, Xiaohan Jia, Xueyang Zhou, Xiaoyu Cao, Yongchao Chen, Yuanning Feng, Junhao Wu, Cheng Zhang, Sijia Chen, Haoyu Xue, Chengsong You, Huan Wang, Koutian Wu, Peigan Gao, Jiakun Wu, Wenzhe Li, Ergan Shang, Qingyuan Zheng, Jingjing Zhou, Ruixuan Jia, Yan Xu, and Hongrui Zha.
+\bibitem[Zhou et~al.(2026)Zhou, Sun, Li, Zhou, Pan, Wang, Ren, Jia, Zhou, Cao, Chen, Feng, Wu, Zhang, Chen, Xue, You, Wang, Wu, Gao, Wu, Li, Shang, Zheng, Zhou, Jia, Xu, Zhang, Ma, Cheng, Hao, Mai, Ji, Zhang, Chen, Huang, Wang, Hua, Hao, Zhai, Zhao, and Xie]{zhou2026asibench}
+Junwei Zhou, Zhen Sun, Binyu Li, Jiangyu Zhou, Yuexi Pan, Hengyu Wang, Honghe Ren, Xiaohan Jia, Xueyang Zhou, Xiaoyu Cao, Yongchao Chen, Yuanning Feng, Junhao Wu, Cheng Zhang, Sijia Chen, Haoyu Xue, Chengsong You, Huan Wang, Koutian Wu, Peigan Gao, Jiakun Wu, Wenzhe Li, Ergan Shang, Qingyuan Zheng, Jingjing Zhou, Ruixuan Jia, Yan Xu, Hongrui Zhang, Xiao-Han Ma, Zhengxiang Cheng, Yuexing Hao, Liting Mai, Xianglin Ji, Wenjun Zhang, Zhuofan Chen, Yixiao Huang, Chi Wang, Wenyue Hua, Yilun Hao, Yuantao Zhai, Ziyan Zhao, and Jingyan Xie.
 \newblock {ASI-Bench}: At the dawn of artificial superintelligence, 2026.
 \newblock URL \url{https://arxiv.org/abs/2608.17271}.
 
-\bibitem[Zhu(2026)]{zhu2026lastexam}
+\bibitem[Zhu(2026)]{zhu2026survivalguide}
 James Zhu.
-\newblock {Benchmarks' Last Exam} and a survival guide for the big bench era.
-\newblock 86-benchmark empirical lifespan census (\texttt{benchmarks-last-exam.com}) and practitioner authoring guide, 2026.
+\newblock A survival guide for the big bench era.
+\newblock Practitioner evaluation and authoring guide, Benchmark Radar, 2026.
 \newblock URL \url{https://benchmark-radar.org/blog/big-bench-survival-guide/}.
+
+\bibitem[Zhu and Cat(2026)]{zhu2026lastexam}
+James Zhu and Zekki Cat.
+\newblock {Benchmarks' Last Exam}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.27622}.
 
 \end{thebibliography}

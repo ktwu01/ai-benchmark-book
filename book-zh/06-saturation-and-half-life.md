@@ -4,7 +4,7 @@
 
 # 第 6 章：饱和、剩余空间与 Benchmark 半衰期
 
-静态 AI benchmark 是极易腐坏的易耗测量仪器。在 **Benchmarks' Last Exam**（`benchmarks-last-exam.com`）项目中，James Zhu 对 2020 年 9 月至 2026 年 11 月间 **86 个主流百分制 benchmark** 开展的纵向追踪研究——经 Aaron Shen 的深度调查报道（[Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/)）系统披露——记录到了一组触目惊心的数据：**静态 benchmark 的中位半衰期坍缩了 75%，从 2020 年代初期的 15.0 个月暴跌至 2026 年的仅 3.8 个月**。与此同时，benchmark 的中位有效寿命也从 **2025 年的 9.7 个月进一步缩短至 2026 年的 8.2 个月**：不妨将早年的常青树主力 `MATH`（**38.3 个月**）、`MMLU`（**25.4 个月**）、`SWE-bench Verified`（**18 个月**）以及 `GPQA Diamond`（**12.5 个月**），与 `AIME 2025`（仅 **2.1 个月**）做一番对照。由于组织专家设计、打磨并验证一套严谨的 benchmark 通常需要耗费 **6 到 12 个月**，如今静态测试集失效腐坏的速度，已经超过了人类专家构建它们的速度。无独有偶，Akhtar、Reuel 等人（ICML 2026，*When AI Benchmarks Plateau*，`arXiv:2602.16763`）对 60 个广泛使用的 LLM benchmark 进行独立评估后发现，其中已有 **29 个（占比 48.3%）** 处于高度或极度饱和状态。
+静态 AI benchmark 是极易腐坏的易耗测量仪器。在 **Benchmarks' Last Exam**（`arXiv:2611.27622`，Zhu & Cat, 2026；`benchmarks-last-exam.com`）项目中，针对 2020 年 9 月至 2026 年 11 月间 **86 个主流百分制 benchmark** 开展的纵向追踪研究——经 Aaron Shen 的深度调查报道（[Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/)）系统披露——记录到了一组触目惊心的数据：**静态 benchmark 的中位半衰期坍缩了 75%，从 2020 年代初期的 15.0 个月暴跌至 2026 年的仅 3.8 个月**。与此同时，benchmark 的中位有效寿命也从 **2025 年的 9.7 个月进一步缩短至 2026 年的 8.2 个月**：不妨将早年的常青树主力 `MATH`（**38.3 个月**）、`MMLU`（**25.4 个月**）、`SWE-bench Verified`（**18 个月**）以及 `GPQA Diamond`（**12.5 个月**），与 `AIME 2025`（仅 **2.1 个月**）做一番对照。由于组织专家设计、打磨并验证一套严谨的 benchmark 通常需要耗费 **6 到 12 个月**，如今静态测试集失效腐坏的速度，已经超过了人类专家构建它们的速度。无独有偶，Akhtar、Reuel 等人（ICML 2026，*When AI Benchmarks Plateau*，`arXiv:2602.16763`）对 60 个广泛使用的 LLM benchmark 进行独立评估后发现，其中已有 **29 个（占比 48.3%）** 处于高度或极度饱和状态。
 
 ## 经缺陷修正的有效上限与指数衰减半衰期
 
