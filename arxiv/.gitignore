@@ -1,0 +1,13 @@
+# Ignore generated AutoTeX tarball and transient LaTeX build files
+arxiv-submission.tar.gz
+main.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.blg
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
