@@ -457,8 +457,9 @@ def render_poster_html(
     qr_svg = make_qr_svg(qr_url, pixel_size=qr_size, bg_color=qr_bg)
 
     is_zh = loc.get("html_lang", "").startswith("zh")
-    title_margin = "-10px" if loc.get("title_prefix") == "《" else "0px"
-    title_size = "37px" if is_zh else "39px"
+    title_margin = "-11px" if str(loc.get("title_prefix", "")).startswith("《") else "0px"
+    title_size = "38px" if is_zh else "40px"
+    title_stroke = "0.9px" if is_zh else "0.25px"
 
     readers_logos_html: list[str] = []
     for item in meta.get("readers_logos", []):
@@ -563,16 +564,21 @@ def render_poster_html(
     flex-direction: column;
   }}
   .book-title {{
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
     font-size: {title_size};
-    font-weight: 800;
+    font-weight: 900;
+    -webkit-text-stroke: {title_stroke} {t['text_title']};
+    paint-order: stroke fill;
     line-height: 1.18;
     color: {t['text_title']};
-    letter-spacing: -0.015em;
+    letter-spacing: 0.005em;
     margin-left: {title_margin};
     white-space: nowrap;
   }}
   .book-title .hl {{
     color: {t['title_hl']};
+    -webkit-text-stroke: 0.25px {t['title_hl']};
+    paint-order: stroke fill;
   }}
   .book-sub-primary {{
     margin-top: 5px;
@@ -961,6 +967,30 @@ def render_png(
         export_html_dir.mkdir(parents=True, exist_ok=True)
         (export_html_dir / f"{stem}.html").write_text(html_text, encoding="utf-8")
 
+    chrome_bin = find_chrome_binary()
+    if chrome_bin:
+        chrome_profile = BUILD_DIR / "chrome-headless-profile"
+        chrome_profile.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                chrome_bin,
+                "--headless=new",
+                f"--user-data-dir={chrome_profile}",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                f"--window-size={width_px},{height_px}",
+                f"--force-device-scale-factor={scale}",
+                f"--screenshot={out_png}",
+                html_path.resolve().as_uri(),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return
+
     weasy_bin = shutil.which("weasyprint")
     pdftoppm_bin = shutil.which("pdftoppm")
     env = os.environ.copy()
@@ -980,25 +1010,6 @@ def render_png(
             [pdftoppm_bin, "-png", "-r", str(dpi), "-singlefile", str(pdf_path), str(prefix)],
             check=True,
             env=env,
-        )
-        return
-
-    chrome_bin = find_chrome_binary()
-    if chrome_bin:
-        subprocess.run(
-            [
-                chrome_bin,
-                "--headless",
-                "--disable-gpu",
-                "--hide-scrollbars",
-                f"--window-size={width_px},{height_px}",
-                f"--force-device-scale-factor={scale}",
-                f"--screenshot={out_png}",
-                html_path.resolve().as_uri(),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
         )
         return
 

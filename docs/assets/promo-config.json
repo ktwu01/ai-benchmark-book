@@ -19,9 +19,9 @@
   "locales": {
     "zh": {
       "html_lang": "zh-CN",
-      "title_prefix": "《",
-      "title_highlight": "从零到一",
-      "title_main": "理解 AI Benchmark》",
+      "title_prefix": "《从零到一理解 ",
+      "title_highlight": "AI Benchmark",
+      "title_main": "》",
       "subtitle_primary": "为什么 AI 跑分总拿第一、一干真活就翻车？怎么看懂并造出一套真评测",
       "subtitle_secondary": "Understanding AI Benchmarks: How AI Tests Really Work, Why They Break, and How to Build Good Ones",
       "projects_heading": "我亲手写过这 8 个 AI 评测与训练项目的代码",
@@ -147,9 +147,9 @@
     },
     "en": {
       "html_lang": "en",
-      "title_prefix": "",
-      "title_highlight": "Understanding",
-      "title_main": " AI Benchmarks",
+      "title_prefix": "Understanding ",
+      "title_highlight": "AI Benchmarks",
+      "title_main": "",
       "subtitle_primary": "Why AI Models Top the Charts on Launch Day and Break on Real Work the Next Morning",
       "subtitle_secondary": "《从零到一理解 AI Benchmark》 · How AI Tests Really Work, Why They Break, and How to Build Good Ones",
       "projects_heading": "BUILT FROM WRITING CODE ACROSS 8 REAL AI BENCHMARKS & ENVIRONMENTS",
