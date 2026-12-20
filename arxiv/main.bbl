@@ -1,0 +1,275 @@
+\begin{thebibliography}{48}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Akhtar et~al.(2026)Akhtar, Reuel, et~al.]{akhtar2026plateau}
+Mubashara Akhtar, Anka Reuel, et~al.
+\newblock When {AI} benchmarks plateau: A systematic study of benchmark saturation.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning (ICML)}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.16763}.
+\newblock arXiv:2602.16763.
+
+\bibitem[Bessembinder(2018)]{bessembinder2018stocks}
+Hendrik Bessembinder.
+\newblock Do stocks outperform treasury bills?
+\newblock \emph{Journal of Financial Economics}, 129\penalty0 (3):\penalty0 440--457, 2018.
+\newblock \doi{10.1016/j.jfineco.2018.06.004}.
+
+\bibitem[Box(1976)]{box1976science}
+George E.~P. Box.
+\newblock Science and statistics.
+\newblock \emph{Journal of the American Statistical Association}, 71\penalty0 (356):\penalty0 791--799, 1976.
+
+\bibitem[Box(1979)]{box1979robustness}
+George E.~P. Box.
+\newblock Robustness in the strategy of scientific model building.
+\newblock In Robert~L. Launer and Graham~N. Wilkinson, editors, \emph{Robustness in Statistics}, pages 201--236. Academic Press, 1979.
+
+\bibitem[Box and Draper(1987)]{box1987empirical}
+George E.~P. Box and Norman~R. Draper.
+\newblock \emph{Empirical Model-Building and Response Surfaces}.
+\newblock John Wiley \& Sons, 1987.
+
+\bibitem[Chan et~al.(2024)Chan, Chowdhury, Jaffe, Aung, Sherburn, Mays, Starace, Liu, Maksin, Patwardhan, et~al.]{chan2024mlebench}
+Jun~Shern Chan, Neil Chowdhury, Oliver Jaffe, James Aung, Dane Sherburn, Evan Mays, Giulio Starace, Kevin Liu, Leon Maksin, Tejal Patwardhan, et~al.
+\newblock {MLE-bench}: Evaluating machine learning agents on machine learning engineering, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.07095}.
+
+\bibitem[Chen and {OpenAI Alignment Team}(2026)]{chen2026understanding}
+Kai Chen and {OpenAI Alignment Team}.
+\newblock Preserving human understanding in the age of superintelligence.
+\newblock Alignment position paper, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/preserving-human-understanding/}.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, Pinto, Kaplan, Edwards, Burda, Joseph, Brockman, et~al.]{chen2021codex}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de~Oliveira Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et~al.
+\newblock Evaluating large language models trained on code, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.03374}.
+
+\bibitem[Clopper and Pearson(1934)]{clopper1934confidence}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of the binomial.
+\newblock \emph{Biometrika}, 26\penalty0 (4):\penalty0 404--413, 1934.
+
+\bibitem[Desai et~al.(2026)]{desai2026whatbenchmarks}
+A.~Desai et~al.
+\newblock What {AI} benchmarks actually measure: Adapting construct validity testing to language model evaluation, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.08812}.
+
+\bibitem[Glazer et~al.(2024)Glazer, Erdil, Besiroglu, Chughtai, et~al.]{glazer2024frontiermath}
+Elliot Glazer, Ege Erdil, Tamay Besiroglu, Bilal Chughtai, et~al.
+\newblock {FrontierMath}: A benchmark for evaluating advanced mathematical reasoning in {AI}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.04872}.
+
+\bibitem[Goyal and {Braintrust Engineering}(2026)]{goyal2026brainstore}
+Ankur Goyal and {Braintrust Engineering}.
+\newblock Why {Braintrust} rebuilt the database to become the observability agent: {Evals} as the new {PRD} and trace packing.
+\newblock Architecture study on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/braintrust-observability-agent/}.
+
+\bibitem[Gulati et~al.(2025)Gulati, Miranda, Chen, Xia, Fronsdal, Dumont, Obbad, and Koyejo]{gulati2025putnamaxiom}
+Aryan Gulati, Brando Miranda, Eric Chen, Emily Xia, Kai Fronsdal, Bruno Dumont, Elyas Obbad, and Sanmi Koyejo.
+\newblock {Putnam-AXIOM}: A functional \& static benchmark for measuring higher level mathematical reasoning in {LLMs}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning (ICML)}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2508.08292}.
+\newblock arXiv:2508.08292v3.
+
+\bibitem[Hardy et~al.(2026)]{hardy2026cartography}
+M.~Hardy et~al.
+\newblock {AI} cartography: Latent factor structure and redundancy across language model leaderboards.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning (ICML)}, volume 306 of \emph{Proceedings of Machine Learning Research}, 2026.
+
+\bibitem[Holmes(2026)]{holmes2026warpevals}
+Ben Holmes.
+\newblock Grade your agents on your own past work, not on vibes.
+\newblock Warp coding-agent evaluation methodology synthesis on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/warp-agent-evals/}.
+
+\bibitem[Karger et~al.(2024)Karger, Bastani, Yueh-Han, Jacobs, Halawi, Zhang, and Tetlock]{karger2024forecastbench}
+Ezra Karger, Houtan Bastani, Chen Yueh-Han, Zachary Jacobs, Danny Halawi, Fred Zhang, and Philip~E. Tetlock.
+\newblock {ForecastBench}: A dynamic benchmark of {AI} forecasting capabilities, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.19839}.
+
+\bibitem[Madaan et~al.(2024)Madaan, Singh, Schaeffer, Poulton, Koyejo, Stenetorp, Narang, and Hupkes]{madaan2024variance}
+Lovish Madaan, Aaditya~K. Singh, Rylan Schaeffer, Andrew Poulton, Sanmi Koyejo, Pontus Stenetorp, Sharan Narang, and Dieuwke Hupkes.
+\newblock Quantifying variance in evaluation benchmarks, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.10229}.
+
+\bibitem[McNemar(1947)]{mcnemar1947note}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+
+\bibitem[Miranda(2026)]{miranda2026defense}
+Brando Miranda.
+\newblock \emph{Beyond Benchmark Scores: Toward Trustworthy {AI} Evaluation in Mathematical Reasoning, Code Verification, and {LLM} Judges}.
+\newblock PhD thesis, Stanford University, 2026.
+\newblock URL \url{https://purl.stanford.edu/qs076nf2423}.
+\newblock Includes {VeriBench} 255-task {Python}-to-{Lean}-4 specification authorship audit.
+
+\bibitem[Miranda et~al.(2026)Miranda, Hersch, Obbad, Daruru, Zhou, Acharya, and Koyejo]{miranda2026certjudge}
+Brando Miranda, Ethan~S. Hersch, Elyas Obbad, Srivatsava Daruru, Zhanke Zhou, Kirill Acharya, and Sanmi Koyejo.
+\newblock {CertJudge}: Variance-aware behavioral certification of {LLM} judges.
+\newblock In \emph{ICML 2026 Workshop on AI for Math}, 2026.
+
+\bibitem[Pachaar(2026{\natexlab{a}})]{pachaar2026agentevals}
+Akshay Pachaar.
+\newblock 15 agent eval techniques for production, self-grading rules, and self-repairing harnesses.
+\newblock Production agent evaluation synthesis on Benchmark Radar, 2026{\natexlab{a}}.
+\newblock URL \url{https://benchmark-radar.org/blog/akshay-agent-eval-techniques/}.
+
+\bibitem[Pachaar(2026{\natexlab{b}})]{pachaar2026opik}
+Akshay Pachaar.
+\newblock Your agent harness should repair itself: Trace-to-fix regression loops in {Opik}.
+\newblock Trace-to-fix architecture review on Benchmark Radar, 2026{\natexlab{b}}.
+\newblock URL \url{https://benchmark-radar.org/blog/akshay-self-repairing-agent-harness/}.
+
+\bibitem[Phan et~al.(2025)Phan, Gatti, Han, Li, Hu, Zhang, et~al.]{phan2025hle}
+Long Phan, Alice Gatti, Ziwen Han, Nathaniel Li, Josephina Hu, Hugh Zhang, et~al.
+\newblock {Humanity's Last Exam}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.14249}.
+
+\bibitem[Qiu(2026)]{qiu2026sidechannel}
+Yike Qiu.
+\newblock {GPT-6.3}'s multimodal side channels: A tool-augmentation story, and who gets to make the data.
+\newblock Multimodal tool-augmentation attribution study on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/gpt-6-3-astra-side-channel/}.
+
+\bibitem[Rahman et~al.(2025)Rahman, Khatoonabadi, and Shihab]{rahman2025toyvsreal}
+Md~Nakhla~Rafi Rahman, Seyedhassan Khatoonabadi, and Emad Shihab.
+\newblock From standalone functions to real repositories: Measuring the coding capability gap of large language models, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.26130}.
+
+\bibitem[Rasp et~al.(2023)Rasp, Hoyer, Merose, Langmore, Battaglia, Russel, Sanchez-Gonzalez, Yang, Carver, Agrawal, et~al.]{rasp2023weatherbench2}
+Stephan Rasp, Stephan Hoyer, Alexander Merose, Ian Langmore, Peter Battaglia, Tyler Russel, Alvaro Sanchez-Gonzalez, Vivian Yang, Rob Carver, Shreya Agrawal, et~al.
+\newblock {WeatherBench 2}: A benchmark for the next generation of data-driven global weather models, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.15560}.
+
+\bibitem[Recht et~al.(2019)Recht, Roelofs, Schmidt, and Shankar]{recht2019imagenet}
+Benjamin Recht, Rebecca Roelofs, Ludwig Schmidt, and Vaishaal Shankar.
+\newblock Do {ImageNet} classifiers generalize to {ImageNet}?
+\newblock In \emph{Proceedings of the 36th International Conference on Machine Learning (ICML)}, volume~97, pages 5389--5400, 2019.
+\newblock URL \url{https://arxiv.org/abs/1902.10811}.
+\newblock arXiv:1902.10811.
+
+\bibitem[Rogan and Gladen(1978)]{rogan1978estimating}
+Walter~J. Rogan and Beth Gladen.
+\newblock Estimating prevalence from the results of a screening test.
+\newblock \emph{American Journal of Epidemiology}, 107\penalty0 (1):\penalty0 71--76, 1978.
+
+\bibitem[Schaeffer et~al.(2026)]{schaeffer2026contamination}
+Rylan Schaeffer et~al.
+\newblock Test set contamination of generative evaluations, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.04301}.
+
+\bibitem[{Sense AI} and {PostHog Engineering}(2026)]{posthog2026telemetry}
+{Sense AI} and {PostHog Engineering}.
+\newblock Production {MCP} behavioral telemetry and log-trained domain small models at scale.
+\newblock Empirical developer-tools telemetry study on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/posthog-100m-arr/}.
+
+\bibitem[Shen(2026)]{shen2026bigbench}
+Aaron Shen.
+\newblock Deep dive: The business behind the ``big bench theory''.
+\newblock Z Finance investigative report, translated and archived on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/big-bench-theory/}.
+
+\bibitem[Starace et~al.(2025)Starace, Jaffe, Sherburn, Aung, Chan, Maksin, Dias, Wadhwani, Mays, Kinsella, et~al.]{starace2025paperbench}
+Giulio Starace, Oliver Jaffe, Dane Sherburn, James Aung, Jun~Shern Chan, Leon Maksin, Rachel Dias, Evan Wadhwani, Wyatt Mays, Benjamin Kinsella, et~al.
+\newblock {PaperBench}: Evaluating {AI}'s ability to replicate {AI} research, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.01848}.
+
+\bibitem[Truong and Koyejo(2026)]{truong2026aims}
+Sang~T. Truong and Sanmi Koyejo.
+\newblock \emph{{AI} Measurement Science}.
+\newblock Stanford AI Measurement Science (AIMS), Stanford Institute for Human-Centered AI, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/why-ai-benchmarks-are-broken/}.
+
+\bibitem[Truong et~al.(2025)]{truong2025fantasticbugs}
+Sang~T. Truong et~al.
+\newblock Fantastic bugs and where to find them in {AI} benchmarks.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025.
+
+\bibitem[Wijk et~al.(2024)Wijk, Lin, Becker, Jawhar, Parikh, Broadley, Chan, Chen, Clymer, Dhyani, et~al.]{wijk2024rebench}
+Hjalmar Wijk, Tao Lin, Joel Becker, Sami Jawhar, Neev Parikh, Thomas Broadley, Lawrence Chan, Michael Chen, Josh Clymer, Jai Dhyani, et~al.
+\newblock {RE-Bench}: Evaluating frontier {AI} {R\&D} capabilities of language model agents against human experts, 2024.
+\newblock URL \url{https://arxiv.org/abs/2411.15114}.
+
+\bibitem[Wilson(1927)]{wilson1927probable}
+Edwin~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22\penalty0 (158):\penalty0 209--212, 1927.
+
+\bibitem[Wu(2026{\natexlab{a}})]{wu2026allbenchmarks}
+Koutian Wu.
+\newblock All benchmarks are wrong, some are useful.
+\newblock Benchmark Radar Essay on capability ceilings and construct validity, 2026{\natexlab{a}}.
+\newblock URL \url{https://benchmark-radar.org/blog/all-benchmarks-are-wrong-some-are-useful/}.
+
+\bibitem[Wu(2026{\natexlab{b}})]{wu2026antibearthesis}
+Koutian Wu.
+\newblock An index fund is the baseline to beat: Pre-registered baselines, matched-protocol gap audits, and heavy-tailed distributions.
+\newblock Primary-source baseline audit on Benchmark Radar, 2026{\natexlab{b}}.
+\newblock URL \url{https://benchmark-radar.org/blog/antibearthesis-game-of-money/}.
+
+\bibitem[Wu(2026{\natexlab{c}})]{wu2026halflife}
+Koutian Wu.
+\newblock {Benchmark Half-Life}: Protocol-aware saturation audit and survival design on {Benchmark Radar} v0.16.0.
+\newblock Public reproducibility archive and evidence release, 2026{\natexlab{c}}.
+\newblock URL \url{https://github.com/ktwu01/benchmark-half-life-paper}.
+
+\bibitem[Wu and Shang(2026)]{wu2026bfe}
+Koutian Wu and Ergan Shang.
+\newblock {Benchmarks' First Exam}: 13 levels of {AI} benchmarks, 2026.
+\newblock URL \url{https://benchmarkfirstexam.com}.
+
+\bibitem[Wu et~al.(2026{\natexlab{a}})Wu, Cao, Mai, and Liu]{wu2026esmbench}
+Koutian Wu, Yuxuan Cao, Gengchen Mai, and Zeping Liu.
+\newblock {ESM-Bench}: A benchmark for evaluating whether {AI} agents understand earth system model physics and code, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2611.28477}.
+
+\bibitem[Wu et~al.(2026{\natexlab{b}})Wu, Huang, and Geng]{wu2026whatgitdoesnotrecord}
+Koutian Wu, Zesen Huang, and Hejia Geng.
+\newblock What {Git} does not record: Provenance legibility in two {AI}-assisted research repositories.
+\newblock In \emph{NeurIPS 2026 Workshop on AI-Native Academia}, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2610.28655}.
+\newblock arXiv:2610.28655.
+
+\bibitem[Wu et~al.(2026{\natexlab{c}})Wu, Zhang, Zhou, Han, Bao, Shang, Wang, Wang, Xu, Lu, Li, {Mizrahi Celekli}, Ravshanov, Bian, Han, Khan, and Shi]{wu2026benchmarkradarlivingdatabase}
+Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, Rudy {Mizrahi Celekli}, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Faizan Khan, and Lin Shi.
+\newblock {Benchmark Radar}: A living database and search engine for {AI} benchmarks and evaluation, 2026{\natexlab{c}}.
+\newblock URL \url{https://arxiv.org/abs/2609.11115}.
+
+\bibitem[Xu(2026)]{xu2026devalue}
+Weiran Xu.
+\newblock Devaluing your own technology may be the best {AI} startup strategy.
+\newblock Essay on post-training taste and proprietary deployment loops on Benchmark Radar, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/devalue-your-own-tech/}.
+
+\bibitem[Yang(2026{\natexlab{a}})]{yang2026cs329z}
+John Yang.
+\newblock How to evaluate {AI} agents: Benchmark design.
+\newblock Stanford CS329Z Lecture 12 synthesis, 2026{\natexlab{a}}.
+\newblock URL \url{https://benchmark-radar.org/blog/stanford-cs329z-benchmark-design/}.
+
+\bibitem[Yang(2026{\natexlab{b}})]{yang2026goodhart}
+Junxiao Yang.
+\newblock Excellence without a soul: An {AI} {PhD} on chasing the metric.
+\newblock Essay on the human side of Goodhart's law on Benchmark Radar, 2026{\natexlab{b}}.
+\newblock URL \url{https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/}.
+
+\bibitem[Zhou et~al.(2026)Zhou, Sun, Li, Zhou, Pan, Wang, Ren, Jia, Zhou, Cao, Chen, Feng, Wu, Zhang, Chen, Xue, You, Wang, Wu, Gao, Wu, Li, Shang, Zheng, Zhou, Jia, Xu, and Zha]{zhou2026asibench}
+Junwei Zhou, Zhen Sun, Binyu Li, Jiangyu Zhou, Yuexi Pan, Hengyu Wang, Honghe Ren, Xiaohan Jia, Xueyang Zhou, Xiaoyu Cao, Yongchao Chen, Yuanning Feng, Junhao Wu, Cheng Zhang, Sijia Chen, Haoyu Xue, Chengsong You, Huan Wang, Koutian Wu, Peigan Gao, Jiakun Wu, Wenzhe Li, Ergan Shang, Qingyuan Zheng, Jingjing Zhou, Ruixuan Jia, Yan Xu, and Hongrui Zha.
+\newblock {ASI-Bench}: At the dawn of artificial superintelligence, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.17271}.
+
+\bibitem[Zhu(2026)]{zhu2026lastexam}
+James Zhu.
+\newblock {Benchmarks' Last Exam} and a survival guide for the big bench era.
+\newblock 86-benchmark empirical lifespan census (\texttt{benchmarks-last-exam.com}) and practitioner authoring guide, 2026.
+\newblock URL \url{https://benchmark-radar.org/blog/big-bench-survival-guide/}.
+
+\end{thebibliography}
