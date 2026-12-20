@@ -3,7 +3,7 @@
 This directory contains the standalone academic monograph source for:
 
 > **Understanding AI Benchmarks: Quantitative Analysis, Capability Taxonomy, and Evaluation Design**  
-> **Author:** Koutian Wu (The University of Texas at Austin / Benchmark Radar, `k@benchmark-radar.org`)
+> **Author:** Koutian Wu (Benchmark Radar, `k@benchmark-radar.org`, `https://ai-benchmark-book.com`)
 
 ## Files
 
