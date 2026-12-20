@@ -11,7 +11,7 @@ All four `1800×2400` (`3:4` portrait Retina) promotional posters—including th
 
 ## How to Customize or Reuse
 
-1. **Edit text, project cards, numbers, or `"qr_url"` directly in [`promo-config.json`](promo-config.json)** — no Python changes required.
+1. **Edit text, project cards, numbers, institution logos (`"readers_logos"` in [`logos/`](logos/)), or `"qr_url"` directly in [`promo-config.json`](promo-config.json)** — no Python changes required.
 2. **Regenerate all four `1800×2400` PNGs**:
 
 ```bash

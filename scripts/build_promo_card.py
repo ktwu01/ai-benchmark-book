@@ -17,6 +17,7 @@ Zero third-party Python package dependencies required:
 from __future__ import annotations
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -28,6 +29,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = ROOT / "docs" / "assets" / "promo-config.json"
 DEFAULT_OUT_DIR = ROOT / "docs" / "assets"
+LOGOS_DIR = ROOT / "docs" / "assets" / "logos"
 BUILD_DIR = ROOT / "build" / "promo-cards"
 
 # ---------------------------------------------------------------------------
@@ -424,6 +426,15 @@ def esc(text: Any) -> str:
     return html.escape(str(text), quote=True)
 
 
+def load_logo_data_uri(logo_file: str) -> str:
+    path = LOGOS_DIR / logo_file
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing logo file: {path}")
+    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    mime = "image/svg+xml" if path.suffix.lower() == ".svg" else "image/png"
+    return f"data:{mime};base64,{b64}"
+
+
 def render_poster_html(
     meta: dict[str, Any],
     loc: dict[str, Any],
@@ -434,11 +445,20 @@ def render_poster_html(
     h = int(meta.get("height_px", 1200))
     repo_short = str(meta.get("repo_short", "github.com/ktwu01/ai-benchmark-book"))
     qr_url = str(meta.get("qr_url", "https://github.com/ktwu01/ai-benchmark-book"))
-    qr_svg = make_qr_svg(qr_url, pixel_size=84)
+    qr_svg = make_qr_svg(qr_url, pixel_size=80)
 
     is_zh = loc.get("html_lang", "").startswith("zh")
     title_margin = "-10px" if loc.get("title_prefix") == "《" else "0px"
-    title_size = "38px" if is_zh else "40px"
+    title_size = "37px" if is_zh else "39px"
+
+    readers_logos_html: list[str] = []
+    for item in meta.get("readers_logos", []):
+        uri = load_logo_data_uri(item["file"])
+        h_px = int(item.get("height_px", 18))
+        alt = esc(item.get("alt", item["file"]))
+        readers_logos_html.append(
+            f'<img src="{uri}" alt="{alt}" style="height:{h_px}px; width:auto; display:block;" />'
+        )
 
     projects_html: list[str] = []
     for p in loc["projects"]:
@@ -513,7 +533,7 @@ def render_poster_html(
     position: relative;
     width: {w}px;
     height: {h}px;
-    padding: 28px 36px 24px 36px;
+    padding: 23px 36px 20px 36px;
     background: {t['canvas_bg']};
     display: flex;
     flex-direction: column;
@@ -546,15 +566,15 @@ def render_poster_html(
     color: {t['title_hl']};
   }}
   .book-sub-primary {{
-    margin-top: 6px;
-    font-size: 16px;
+    margin-top: 5px;
+    font-size: 14.6px;
     color: {t['text_primary']};
     font-weight: 600;
     white-space: nowrap;
   }}
   .book-sub-secondary {{
-    margin-top: 3px;
-    font-size: 12.2px;
+    margin-top: 2.5px;
+    font-size: 11.4px;
     color: {t['text_muted']};
     font-weight: 400;
     white-space: nowrap;
@@ -566,14 +586,14 @@ def render_poster_html(
     background: {t['panel_bg']};
     border: 1px solid {t['panel_border']};
     border-radius: 14px;
-    padding: 13px 16px;
+    padding: 11px 15px;
   }}
   .section-label {{
     font-size: 12px;
     font-weight: 700;
     color: {t['section_heading']};
-    letter-spacing: 0.03em;
-    margin-bottom: 9px;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -590,16 +610,16 @@ def render_poster_html(
   .bench-grid {{
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 7px 12px;
   }}
   .bench-card {{
-    width: 391px;
-    height: 80px;
+    width: 392px;
+    height: 75px;
     background: {t['card_bg']};
     border: 1px solid {t['card_border']};
     border-left: 3.5px solid {t['accent_sky']};
     border-radius: 9px;
-    padding: 8px 11px;
+    padding: 7px 10.5px;
   }}
   .bench-card.acc-sky {{ border-left-color: {t['accent_sky']}; }}
   .bench-card.acc-teal {{ border-left-color: {t['accent_teal']}; }}
@@ -632,17 +652,43 @@ def render_poster_html(
   }}
 
   .quote-strip {{
-    margin-top: 9px;
-    padding: 8px 12px;
+    margin-top: 8px;
+    padding: 7px 11px;
     border-radius: 9px;
     background: {t['quote_bg']};
     border: 1px solid {t['quote_border']};
-    font-size: 11.4px;
+    font-size: 11.2px;
     color: {t['quote_text']};
-    line-height: 1.42;
+    line-height: 1.4;
   }}
   .quote-strip strong {{
     color: {t['quote_lead']};
+  }}
+
+  /* Viewed or Used by Researchers Strip (Official SVG Logos on Crisp White Pill) */
+  .readers-block {{
+    width: 828px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }}
+  .readers-caption {{
+    font-size: 10.6px;
+    font-weight: 700;
+    color: {t['text_muted']};
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }}
+  .readers-strip {{
+    width: 828px;
+    height: 36px;
+    background: #ffffff;
+    border: 1px solid {t['panel_border']};
+    border-radius: 10px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }}
 
   /* Section 2: 4 Quantitative Callouts */
@@ -653,15 +699,15 @@ def render_poster_html(
   }}
   .stat-box {{
     width: 199.5px;
-    height: 94px;
+    height: 88px;
     background: {t['panel_bg']};
     border: 1px solid {t['panel_border']};
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 8.5px 11px;
   }}
   .stat-num {{
     font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     line-height: 1.15;
     white-space: nowrap;
@@ -681,13 +727,13 @@ def render_poster_html(
   .band-list {{
     display: flex;
     flex-direction: column;
-    gap: 6.5px;
+    gap: 5.5px;
   }}
   .band-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 11px;
+    padding: 5.5px 11px;
     border-radius: 8px;
     background: {t['card_bg']};
     border: 1px solid {t['card_border']};
@@ -739,18 +785,18 @@ def render_poster_html(
   .band-share.b4 {{ color: {t['b4_share']}; }}
 
   .pillars {{
-    margin-top: 9px;
+    margin-top: 8px;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5.5px;
   }}
   .pillar-chip {{
-    font-size: 10.4px;
+    font-size: 10.3px;
     font-weight: 500;
     color: {t['chip_text']};
     background: {t['chip_bg']};
     border: 1px solid {t['chip_border']};
-    padding: 3.5px 9px;
+    padding: 3px 8.5px;
     border-radius: 5px;
     white-space: nowrap;
   }}
@@ -758,11 +804,11 @@ def render_poster_html(
   /* Bottom CTA Bar: ONLY GitHub link + Scannable GitHub QR Code (+ Author & benchmark-radar.org) */
   .cta-bar {{
     width: 828px;
-    height: 104px;
+    height: 96px;
     background: {t['cta_bg']};
     border: 1.5px solid {t['cta_border']};
     border-radius: 14px;
-    padding: 10px 16px;
+    padding: 8px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -806,8 +852,8 @@ def render_poster_html(
     gap: 10px;
   }}
   .qr-box {{
-    width: 88px;
-    height: 88px;
+    width: 84px;
+    height: 84px;
     background: #ffffff;
     border: 1px solid {t['qr_card_border']};
     border-radius: 8px;
@@ -838,6 +884,13 @@ def render_poster_html(
       </div>
       <div class="quote-strip">
         <strong>{esc(loc['quote_lead'])}</strong> {esc(loc['quote_body'])}
+      </div>
+    </div>
+
+    <div class="readers-block">
+      <div class="readers-caption">{esc(loc['readers_label'])}</div>
+      <div class="readers-strip">
+        {''.join(readers_logos_html)}
       </div>
     </div>
 
