@@ -31,5 +31,5 @@ make verify
 
 1. Runs the 4-pass `pdflatex -> bibtex -> pdflatex -> pdflatex` pipeline.
 2. Audits `main.blg` and `main.log` to enforce **zero** BibTeX warnings/errors, **zero** undefined citations, **zero** undefined cross-references, and **zero** severe `Overfull \hbox` defects (`> 15.0pt`).
-3. Packages `arxiv/arxiv-submission.tar.gz` containing **only** `main.tex` and `main.bbl` (plus any local `.sty` or `figures/` assets if added in the future, explicitly excluding `references.bib`).
-4. Extracts `arxiv-submission.tar.gz` into a clean isolated directory (`$TMPDIR/arxiv-autotex-verify` or `./build/arxiv-verify`) and runs `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice **without `bibtex`**, proving first-try arXiv AutoTeX upload compatibility.
+3. Packages both `arxiv/arxiv-submission.zip` and `arxiv/arxiv-submission.tar.gz` containing **only** `main.tex` (with `\pdfoutput=1` on line 2) and `main.bbl` (plus any local `.sty` or `figures/` assets if added in the future, explicitly excluding `references.bib` and `.pdf`).
+4. Extracts both `arxiv-submission.zip` and `arxiv-submission.tar.gz` into a clean isolated directory (`$TMPDIR/arxiv-autotex-verify` or `./build/arxiv-verify`) and runs `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice **without `bibtex`**, proving first-try arXiv AutoTeX upload compatibility.
