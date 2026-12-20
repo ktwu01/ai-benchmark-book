@@ -1,6 +1,6 @@
 # Companion Calculation Tools
 
-Every quantitative table and worked example in *Understanding AI Benchmarks* (14-chapter v1.0 monograph) can be reproduced with Python 3.10+ and **zero external dependencies**.
+Every quantitative table and worked example in *Understanding AI Benchmarks* (14-chapter v0.2.0 monograph) can be reproduced with Python 3.10+ and **zero external dependencies**.
 
 ## Subcommands Overview
 

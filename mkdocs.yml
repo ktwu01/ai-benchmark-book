@@ -55,7 +55,7 @@ plugins:
           default: false
           name: 简体中文
           build: true
-          site_name: 理解 AI Benchmark
+          site_name: 从零到一理解 AI Benchmark
           theme:
             language: zh
 

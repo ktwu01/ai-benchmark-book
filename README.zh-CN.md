@@ -1,8 +1,8 @@
-# 读懂 AI Benchmark：定量分析与评测工程设计（简体中文版导航）
+# 从零到一理解 AI Benchmark：定量分析、能力分级与评测设计（简体中文版导航）
 
 [English](README.md) · **[简体中文完整主页](docs/zh-CN/README.md)** · [贡献新语言翻译](docs/i18n-guide.md)
 
-欢迎阅读《读懂 AI Benchmark：定量分析与评测工程设计》（*Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design*）v1.0 简体中文版：
+欢迎阅读《从零到一理解 AI Benchmark：定量分析、能力分级与评测设计》（*Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design*）v0.2.0 简体中文版：
 
 - **简体中文版完整项目主页与工具文档**：[`docs/zh-CN/README.md`](docs/zh-CN/README.md)
 - **在线多语言电子书**：[ktwu01.github.io/ai-benchmark-book/zh-CN/](https://ktwu01.github.io/ai-benchmark-book/zh-CN/)（[English Web Book](https://ktwu01.github.io/ai-benchmark-book/)）

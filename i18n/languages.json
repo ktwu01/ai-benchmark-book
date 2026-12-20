@@ -19,7 +19,7 @@
         "title": "Understanding AI Benchmarks",
         "full_title": "Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design",
         "subtitle": "Quantitative Analysis, Capability Grading, and Evaluation Design",
-        "kicker_template": "OPEN-SOURCE {chapters}-CHAPTER MONOGRAPH · v1.0",
+        "kicker_template": "OPEN-SOURCE {chapters}-CHAPTER MONOGRAPH · v0.2.0",
         "meta_html": "ktwu01 &nbsp;·&nbsp; Companion code: <code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book",
         "header_right": "Understanding AI Benchmarks",
         "footer_left": "github.com/ktwu01/ai-benchmark-book"
@@ -104,17 +104,17 @@
       "readme": "docs/zh-CN/README.md",
       "pdf": "AI-Benchmark-Book-zh-CN.pdf",
       "book": {
-        "title": "理解 AI Benchmark",
-        "full_title": "理解 AI Benchmark：定量分析、能力分级与评测设计",
+        "title": "从零到一理解 AI Benchmark",
+        "full_title": "从零到一理解 AI Benchmark：定量分析、能力分级与评测设计",
         "subtitle": "定量分析、能力分级与评测设计",
-        "kicker_template": "开源 {chapters} 章定量评测专著 · v1.0",
+        "kicker_template": "开源 {chapters} 章定量评测专著 · v0.2.0",
         "meta_html": "ktwu01 &nbsp;·&nbsp; 配套计算工具：<code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book",
-        "header_right": "理解 AI Benchmark：定量分析、能力分级与评测设计",
+        "header_right": "从零到一理解 AI Benchmark：定量分析、能力分级与评测设计",
         "footer_left": "github.com/ktwu01/ai-benchmark-book"
       },
       "web": {
-        "site_name": "理解 AI Benchmark",
-        "site_description": "理解 AI Benchmark：定量分析、能力分级与评测设计 —— 开源专著与零依赖定量计算工具。",
+        "site_name": "从零到一理解 AI Benchmark",
+        "site_description": "从零到一理解 AI Benchmark：定量分析、能力分级与评测设计 —— 开源专著与零依赖定量计算工具。",
         "home_nav": "全书概览",
         "chapters_nav": "章节目录",
         "editions_nav": "PDF 与 arXiv 版本",
