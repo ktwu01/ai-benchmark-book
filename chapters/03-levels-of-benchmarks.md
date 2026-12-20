@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](02-validity-and-decisions.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/03-levels-of-benchmarks.md) · [Next →](04-sample-size-and-power.md)
+<!-- book-nav-end -->
+
 # Chapter 3: Benchmarks' First Exam — The 13 Levels (L0–L12)
 
 Comparing a 96% score on a 30-second multiple-choice quiz against a 34% score on a

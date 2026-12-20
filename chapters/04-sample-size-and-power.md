@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](03-levels-of-benchmarks.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/04-sample-size-and-power.md) · [Next →](05-stochasticity-and-cost.md)
+<!-- book-nav-end -->
+
 # Chapter 4: Sample Size, Psychometrics, and Statistical Power
 
 A 2-percentage-point lead on a 200-item benchmark looks decisive on a release graphic.

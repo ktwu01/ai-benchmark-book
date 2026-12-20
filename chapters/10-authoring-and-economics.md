@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](09-agentic-harnesses.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/10-authoring-and-economics.md) · [Next →](11-production-flywheels.md)
+<!-- book-nav-end -->
+
 # Chapter 10: Authoring Frontier Tasks & The Big Bench Economy
 
 Most evaluation literature treats benchmarks as exogenous datasets downloaded from

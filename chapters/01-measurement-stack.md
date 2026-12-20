@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](00-preface.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/01-measurement-stack.md) · [Next →](02-validity-and-decisions.md)
+<!-- book-nav-end -->
+
 # Chapter 1: Anatomy of an AI Benchmark (The Measurement Stack)
 
 When a technical report announces *"Model X scores 74.2% on Benchmark Y,"* it collapses

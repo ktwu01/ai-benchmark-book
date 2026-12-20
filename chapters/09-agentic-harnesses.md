@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](08-verifiers-and-judges.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/09-agentic-harnesses.md) · [Next →](10-authoring-and-economics.md)
+<!-- book-nav-end -->
+
 # Chapter 9: Agentic Harnesses, Scaffolds, and Muddy Simulations
 
 Scoring a single-turn completion is an exercise in statistics; scoring an autonomous

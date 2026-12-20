@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[← Prev](05-stochasticity-and-cost.md) · [Table of Contents](../README.md) · **English** · [简体中文](../book-zh/06-saturation-and-half-life.md) · [Next →](07-contamination-and-leakage.md)
+<!-- book-nav-end -->
+
 # Chapter 6: Saturation, Headroom, and Benchmark Half-Life
 
 Static AI benchmarks are perishable instruments. In **Benchmarks' Last Exam**

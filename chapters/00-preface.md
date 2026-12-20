@@ -1,3 +1,7 @@
+<!-- book-nav-start -->
+[Table of Contents](../README.md) · **English** · [简体中文](../book-zh/00-preface.md) · [Ch. 1 →](01-measurement-stack.md)
+<!-- book-nav-end -->
+
 # Preface: All Benchmarks Are Wrong, Some Are Useful
 
 In 1976, the statistician George E. P. Box warned empirical scientists: *"Since all
