@@ -8,7 +8,7 @@
 
 > [!TIP]
 > **在线阅读与本地复现（v0.2.0 —— 14 章定量技术专著）**
-> - **多语言在线电子书**：[ktwu01.github.io/ai-benchmark-book/zh-CN/](https://ktwu01.github.io/ai-benchmark-book/zh-CN/)（[English Online Web Book](https://ktwu01.github.io/ai-benchmark-book/)）
+> - **多语言在线电子书**：[ai-benchmark-book.com/zh-CN/](https://ai-benchmark-book.com/zh-CN/)（[English Online Web Book](https://ai-benchmark-book.com/)）
 > - **整书排版 PDF 下载**：[简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](../../AI-Benchmark-Book-zh-CN.pdf) · [English PDF (`AI-Benchmark-Book.pdf`)](../../AI-Benchmark-Book.pdf)
 > - **arXiv LaTeX 专著源码**：`arxiv/`（参见 [`CITATIONS.bib`](../../CITATIONS.bib) 获取 Benchmark Radar `arXiv:2609.11115` 与 Benchmarks' First Exam `arXiv:2612.02337` 标准引用条目）
 > - **在 GitHub 上阅读 Markdown**：[简体中文版章节 (`book-zh/`)](../../book-zh/00-preface.md) · [English Chapters (`chapters/`)](../../chapters/00-preface.md)

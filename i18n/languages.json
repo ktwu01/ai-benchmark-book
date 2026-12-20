@@ -2,7 +2,8 @@
   "default_language": "en",
   "repo_url": "https://github.com/ktwu01/ai-benchmark-book",
   "repo_short": "github.com/ktwu01/ai-benchmark-book",
-  "site_url": "https://ktwu01.github.io/ai-benchmark-book/",
+  "site_url": "https://ai-benchmark-book.com/",
+  "cname": "ai-benchmark-book.com",
   "arxiv_pdf": "arxiv/AI-Benchmark-Book-arXiv.pdf",
   "arxiv_public_pdf": "AI-Benchmark-Book-arXiv.pdf",
   "languages": {

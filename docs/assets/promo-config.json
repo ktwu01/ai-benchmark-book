@@ -3,7 +3,7 @@
     "width_px": 900,
     "height_px": 1200,
     "scale": 2,
-    "repo_short": "github.com/ktwu01/ai-benchmark-book",
+    "repo_short": "ai-benchmark-book.com",
     "qr_url": "https://github.com/ktwu01/ai-benchmark-book",
     "readers_logos": [
       {"file": "openai.svg", "alt": "OpenAI", "height_px": 19},
@@ -145,7 +145,7 @@
       ],
       "author_name": "Koutian Wu",
       "author_affil": "benchmark-radar.org",
-      "cta_hint": "微信长按或相机扫码直达 GitHub · 免费在线阅读全书与下载 PDF"
+      "cta_hint": "右侧扫码直达 GitHub 开源仓库 · 免费在线阅读与下载 PDF"
     },
     "en": {
       "html_lang": "en",
@@ -273,7 +273,7 @@
       ],
       "author_name": "Koutian Wu",
       "author_affil": "benchmark-radar.org",
-      "cta_hint": "Scan QR code to open the GitHub repository · Read free online or download PDF"
+      "cta_hint": "Scan QR code for GitHub repository · Read free online or download PDF"
     }
   }
 }

@@ -8,7 +8,7 @@
 
 > [!TIP]
 > **Read & Reproduce (v0.2.0 — 14-Chapter Quantitative Monograph)**
-> - **Online Multi-Language Web Book**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/) ([简体中文在线阅读](https://ktwu01.github.io/ai-benchmark-book/zh-CN/))
+> - **Online Multi-Language Web Book**: [ai-benchmark-book.com](https://ai-benchmark-book.com/) ([简体中文在线阅读](https://ai-benchmark-book.com/zh-CN/))
 > - **Compiled Book PDFs**: [English PDF (`AI-Benchmark-Book.pdf`)](AI-Benchmark-Book.pdf) · [简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](AI-Benchmark-Book-zh-CN.pdf)
 > - **arXiv LaTeX Monograph**: `arxiv/` (see [`CITATIONS.bib`](CITATIONS.bib) for Benchmark Radar `arXiv:2609.11115` and Benchmarks' First Exam `arXiv:2612.02337`)
 > - **Read Markdown on GitHub**: [English Chapters (`chapters/`)](chapters/00-preface.md) · [简体中文版 (`book-zh/`)](book-zh/00-preface.md)

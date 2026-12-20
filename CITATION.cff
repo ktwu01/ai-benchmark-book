@@ -9,7 +9,7 @@ version: 0.2.0
 date-released: 2026-12-20
 license: Apache-2.0
 repository-code: "https://github.com/ktwu01/ai-benchmark-book"
-url: "https://ktwu01.github.io/ai-benchmark-book/"
+url: "https://ai-benchmark-book.com/"
 keywords:
   - AI benchmarks
   - evaluation design

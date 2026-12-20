@@ -691,6 +691,9 @@ def stage_and_build_site(
     )
 
     (out_site_dir / ".nojekyll").touch()
+    cname = str(manifest.get("cname", "")).strip()
+    if cname:
+        (out_site_dir / "CNAME").write_text(f"{cname}\n", encoding="utf-8")
     print(
         f"Built MkDocs site -> {out_site_dir} "
         f"(languages: {', '.join(code for code, _ in active_langs)}; "
