@@ -1,5 +1,6 @@
-# Ignore generated AutoTeX tarball and transient LaTeX build files
+# Ignore generated AutoTeX archives and transient LaTeX build files
 arxiv-submission.tar.gz
+arxiv-submission.zip
 main.pdf
 *.aux
 *.log

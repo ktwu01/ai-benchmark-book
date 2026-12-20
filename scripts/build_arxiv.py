@@ -24,12 +24,14 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import zipfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARXIV_DIR = REPO_ROOT / "arxiv"
 OUTPUT_PDF_NAME = "AI-Benchmark-Book-arXiv.pdf"
 TARBALL_NAME = "arxiv-submission.tar.gz"
+ZIP_NAME = "arxiv-submission.zip"
 
 INTERMEDIATE_SUFFIXES = (
     ".aux",
@@ -173,6 +175,40 @@ def build_submission_tarball(arxiv_dir: Path, tarball_path: Path) -> list[str]:
     return archived_names
 
 
+def build_submission_zip(arxiv_dir: Path, zip_path: Path) -> list[str]:
+    """Create flat arXiv AutoTeX .zip archive with main.tex, main.bbl, and optional .sty/figures."""
+    required = ["main.tex", "main.bbl"]
+    for req in required:
+        if not (arxiv_dir / req).is_file():
+            raise RuntimeError(f"Required AutoTeX artifact missing: {arxiv_dir / req}")
+
+    included: list[Path] = [arxiv_dir / "main.tex", arxiv_dir / "main.bbl"]
+    for sty in sorted(arxiv_dir.glob("*.sty")):
+        included.append(sty)
+    fig_dir = arxiv_dir / "figures"
+    if fig_dir.is_dir():
+        for asset in sorted(fig_dir.rglob("*")):
+            if asset.is_file() and asset.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg", ".eps", ".tikz"}:
+                included.append(asset)
+
+    if zip_path.exists():
+        zip_path.unlink()
+
+    archived_names: list[str] = []
+    with zipfile.ZipFile(zip_path, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for file_path in included:
+            rel_name = file_path.relative_to(arxiv_dir).as_posix()
+            if rel_name.endswith(".bib"):
+                raise RuntimeError("AutoTeX zip must NEVER contain .bib files")
+            zinfo = zipfile.ZipInfo(filename=rel_name, date_time=(2026, 12, 20, 0, 0, 0))
+            zinfo.compress_type = zipfile.ZIP_DEFLATED
+            zinfo.external_attr = 0o644 << 16
+            zf.writestr(zinfo, file_path.read_bytes())
+            archived_names.append(rel_name)
+
+    return archived_names
+
+
 def get_pdf_page_count(pdf_path: Path, env: dict[str, str]) -> int | None:
     pdfinfo_bin = shutil.which("pdfinfo", path=env.get("PATH"))
     if not pdfinfo_bin:
@@ -189,8 +225,8 @@ def get_pdf_page_count(pdf_path: Path, env: dict[str, str]) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def verify_tarball(tarball_path: Path, env: dict[str, str], max_overfull_pt: float) -> int | None:
-    """Extract submission tarball into clean scratch directory and run pdflatex twice (no bibtex)."""
+def verify_archive(archive_path: Path, env: dict[str, str], max_overfull_pt: float) -> int | None:
+    """Extract submission .tar.gz or .zip into clean scratch directory and run pdflatex twice (no bibtex)."""
     verify_dir = resolve_verify_base_dir()
     if _is_forbidden_scratch(verify_dir):
         raise RuntimeError(f"Refusing forbidden scratch path: {verify_dir}")
@@ -200,13 +236,22 @@ def verify_tarball(tarball_path: Path, env: dict[str, str], max_overfull_pt: flo
     verify_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        with tarfile.open(tarball_path, mode="r:gz") as tf:
-            members = tf.getnames()
-            if any(name.endswith(".bib") for name in members):
-                raise RuntimeError(f"Tarball contains forbidden .bib file: {members}")
-            if "main.tex" not in members or "main.bbl" not in members:
-                raise RuntimeError(f"Tarball missing main.tex or main.bbl: {members}")
-            tf.extractall(path=verify_dir)
+        if archive_path.suffix == ".zip":
+            with zipfile.ZipFile(archive_path, mode="r") as zf:
+                members = zf.namelist()
+                if any(name.endswith(".bib") for name in members):
+                    raise RuntimeError(f"Zip contains forbidden .bib file: {members}")
+                if "main.tex" not in members or "main.bbl" not in members:
+                    raise RuntimeError(f"Zip missing main.tex or main.bbl: {members}")
+                zf.extractall(path=verify_dir)
+        else:
+            with tarfile.open(archive_path, mode="r:gz") as tf:
+                members = tf.getnames()
+                if any(name.endswith(".bib") for name in members):
+                    raise RuntimeError(f"Tarball contains forbidden .bib file: {members}")
+                if "main.tex" not in members or "main.bbl" not in members:
+                    raise RuntimeError(f"Tarball missing main.tex or main.bbl: {members}")
+                tf.extractall(path=verify_dir)
 
         pdflatex_cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"]
         run_cmd(pdflatex_cmd, cwd=verify_dir, env=env)
@@ -271,6 +316,8 @@ def build_monograph(verify: bool, max_overfull_pt: float) -> None:
 
     tarball_path = ARXIV_DIR / TARBALL_NAME
     archived = build_submission_tarball(ARXIV_DIR, tarball_path)
+    zip_path = ARXIV_DIR / ZIP_NAME
+    zip_archived = build_submission_zip(ARXIV_DIR, zip_path)
 
     clean_intermediates(ARXIV_DIR, remove_main_pdf=True)
 
@@ -292,12 +339,17 @@ def build_monograph(verify: bool, max_overfull_pt: float) -> None:
         f"Packaged {tarball_path.relative_to(REPO_ROOT)} "
         f"({tarball_path.stat().st_size:,} bytes; contents: {archived})."
     )
+    print(
+        f"Packaged {zip_path.relative_to(REPO_ROOT)} "
+        f"({zip_path.stat().st_size:,} bytes; contents: {zip_archived})."
+    )
 
     if verify:
-        print("[AutoTeX] Verifying standalone tarball compilation (2x pdflatex, no bibtex)...")
-        v_pages = verify_tarball(tarball_path, env=env, max_overfull_pt=max_overfull_pt)
-        v_str = f"{v_pages} pages" if v_pages is not None else "verified"
-        print(f"[AutoTeX] PASS: Standalone tarball compiled cleanly ({v_str}, zero undefined refs/citations).")
+        print("[AutoTeX] Verifying standalone tarball & zip compilation (2x pdflatex, no bibtex)...")
+        v_pages = verify_archive(tarball_path, env=env, max_overfull_pt=max_overfull_pt)
+        z_pages = verify_archive(zip_path, env=env, max_overfull_pt=max_overfull_pt)
+        v_str = f"{z_pages or v_pages} pages" if (z_pages or v_pages) is not None else "verified"
+        print(f"[AutoTeX] PASS: Standalone .tar.gz and .zip compiled cleanly ({v_str}, zero undefined refs/citations).")
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
