@@ -72,7 +72,7 @@ All Simplified Chinese files (`book-zh/*.md`, `docs/zh-CN/README.md`, and `zh-CN
 
 1. **Keep `"benchmark"` in English** across Chinese prose, tables, and headings (e.g., `AI benchmark`, `benchmark 半衰期`, `benchmark 饱和`), **except** in George Box's aphorism `所有基准都是错的，但有些有用`. Never translate `benchmark` as `基准`, and always use **`基线`** for `baseline`.
 2. **Preserve Arabic numerals verbatim**: Use Arabic chapter and band numbers (`第 1 章` … `第 13 章`, `第 1 档` … `第 4 档`), standard ASCII digits, exact decimal percentages (`74.0%`), and thousands commas (`33,735`, `4,631`).
-3. **Official Benchmarks' First Exam (BFE 1.0) Chinese Terms**:
+3. **Official Benchmarks' First Exam (BFE 1.1) Chinese Terms**:
    - **Bands**:
      - `第 1 档：单一已知答案（L0–L2）`
      - `第 2 档：环境中工作（L3–L5）`
@@ -82,5 +82,5 @@ All Simplified Chinese files (`book-zh/*.md`, `docs/zh-CN/README.md`, and `zh-CN
      - `L0 检索` · `L1 小测` · `L2 专家题`
      - `L3 真实编程` · `L4 长程智能体任务` · `L5 完整工作`
      - `L6 检验测试` · `L7 复现研究`（`复现` / `重新发现`）· `L8 自我改进`
-     - `L9 开放问题` · `L10 未知事实` · `L11 混沌系统` · `L12 拉普拉斯妖`
+     - `L9 开放问题` · `L10 实时预测` · `L11 品味与判断` · `L12 提出问题`
      - Non-rung labels: `未定级` (`unclassified`), `元评测` (`meta-evaluation`)

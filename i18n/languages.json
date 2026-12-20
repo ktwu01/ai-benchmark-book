@@ -71,7 +71,7 @@
             {"title": "Band 1: Closed Answer (L0–L2)", "subtitle": "L0 Retrieval · L1 Quiz · L2 Expert"},
             {"title": "Band 2: Applied Work (L3–L5)", "subtitle": "L3 Real Coding · L4 Long Agent · L5 Whole Jobs"},
             {"title": "Band 3: Meta & Research (L6–L8)", "subtitle": "L6 Test Audits · L7 Replicate · L8 Self-Improve"},
-            {"title": "Band 4: Unknown Answer (L9–L12)", "subtitle": "L9 Open · L10 Hidden · L11 Chaos · L12 Laplace"}
+            {"title": "Band 4: Unknown Answer (L9–L12)", "subtitle": "L9 Open · L10 Forecast · L11 Taste · L12 Formulate"}
           ]
         },
         "10": {
@@ -159,7 +159,7 @@
             {"title": "第 1 档：单一已知答案（L0–L2）", "subtitle": "L0 检索 · L1 小测 · L2 专家题"},
             {"title": "第 2 档：环境中工作（L3–L5）", "subtitle": "L3 真实编程 · L4 长程智能体任务 · L5 完整工作"},
             {"title": "第 3 档：已知结果的研究与元检验（L6–L8）", "subtitle": "L6 检验测试 · L7 复现研究 · L8 自我改进"},
-            {"title": "第 4 档：未知答案（L9–L12）", "subtitle": "L9 开放问题 · L10 未知事实 · L11 混沌系统 · L12 拉普拉斯妖"}
+            {"title": "第 4 档：未知答案（L9–L12）", "subtitle": "L9 开放问题 · L10 实时预测 · L11 品味与判断 · L12 提出问题"}
           ]
         },
         "10": {

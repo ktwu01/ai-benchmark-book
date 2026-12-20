@@ -1,4 +1,4 @@
-\begin{thebibliography}{48}
+\begin{thebibliography}{50}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -87,6 +87,11 @@ Ben Holmes.
 \newblock Grade your agents on your own past work, not on vibes.
 \newblock Warp coding-agent evaluation methodology synthesis on Benchmark Radar, 2026.
 \newblock URL \url{https://benchmark-radar.org/blog/warp-agent-evals/}.
+
+\bibitem[Kanke(2026)]{kanke2026rtaste}
+Art Kanke.
+\newblock {rTaste}: Do research agents have taste? evaluating early stage research judgment, 2026.
+\newblock URL \url{https://arxiv.org/abs/2610.40488}.
 
 \bibitem[Karger et~al.(2024)Karger, Bastani, Yueh-Han, Jacobs, Halawi, Zhang, and Tetlock]{karger2024forecastbench}
 Ezra Karger, Houtan Bastani, Chen Yueh-Han, Zachary Jacobs, Danny Halawi, Fred Zhang, and Philip~E. Tetlock.
@@ -221,11 +226,6 @@ Koutian Wu.
 \newblock Public reproducibility archive and evidence release, 2026{\natexlab{c}}.
 \newblock URL \url{https://github.com/ktwu01/benchmark-half-life-paper}.
 
-\bibitem[Wu and Shang(2026)]{wu2026bfe}
-Koutian Wu and Ergan Shang.
-\newblock {Benchmarks' First Exam}: 13 levels of {AI} benchmarks, 2026.
-\newblock URL \url{https://benchmarkfirstexam.com}.
-
 \bibitem[Wu et~al.(2026{\natexlab{a}})Wu, Cao, Mai, and Liu]{wu2026esmbench}
 Koutian Wu, Yuxuan Cao, Gengchen Mai, and Zeping Liu.
 \newblock {ESM-Bench}: A benchmark for evaluating whether {AI} agents understand earth system model physics and code, 2026{\natexlab{a}}.
@@ -238,9 +238,14 @@ Koutian Wu, Zesen Huang, and Hejia Geng.
 \newblock URL \url{https://arxiv.org/abs/2610.28655}.
 \newblock arXiv:2610.28655.
 
-\bibitem[Wu et~al.(2026{\natexlab{c}})Wu, Zhang, Zhou, Han, Bao, Shang, Wang, Wang, Xu, Lu, Li, {Mizrahi Celekli}, Ravshanov, Bian, Han, Khan, and Shi]{wu2026benchmarkradarlivingdatabase}
+\bibitem[Wu et~al.(2026{\natexlab{c}})Wu, Shang, Xu, and Yang]{wu2026bfe}
+Koutian Wu, Ergan Shang, Jiajun Xu, and Xinmei Yang.
+\newblock {Benchmarks' First Exam}: 13 levels of {AI} benchmarks, 2026{\natexlab{c}}.
+\newblock URL \url{https://benchmarkfirstexam.com}.
+
+\bibitem[Wu et~al.(2026{\natexlab{d}})Wu, Zhang, Zhou, Han, Bao, Shang, Wang, Wang, Xu, Lu, Li, {Mizrahi Celekli}, Ravshanov, Bian, Han, Khan, and Shi]{wu2026benchmarkradarlivingdatabase}
 Koutian Wu, Wenjun Zhang, Junjie Zhou, Pengqian Han, Qiming Bao, Ergan Shang, Jiayu Wang, Junkai Wang, Wanghan Xu, Songyuanyi Lu, Yixuan Li, Rudy {Mizrahi Celekli}, Lazizbek Ravshanov, Yaoliang Bian, Xudong Han, Faizan Khan, and Lin Shi.
-\newblock {Benchmark Radar}: A living database and search engine for {AI} benchmarks and evaluation, 2026{\natexlab{c}}.
+\newblock {Benchmark Radar}: A living database and search engine for {AI} benchmarks and evaluation, 2026{\natexlab{d}}.
 \newblock URL \url{https://arxiv.org/abs/2609.11115}.
 
 \bibitem[Xu(2026)]{xu2026devalue}
@@ -260,6 +265,11 @@ Junxiao Yang.
 \newblock Excellence without a soul: An {AI} {PhD} on chasing the metric.
 \newblock Essay on the human side of Goodhart's law on Benchmark Radar, 2026{\natexlab{b}}.
 \newblock URL \url{https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/}.
+
+\bibitem[Zhong et~al.(2026)Zhong, Xu, Ning, Liu, Kumar, and Xiong]{zhong2026ideataste}
+Shanshan Zhong, Chen Xu, Jingjie Ning, Zhengzhong Liu, Aviral Kumar, and Chenyan Xiong.
+\newblock {IdeaTaste}: Do {LLMs} share the research taste of human researchers?, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.03424}.
 
 \bibitem[Zhou et~al.(2026)Zhou, Sun, Li, Zhou, Pan, Wang, Ren, Jia, Zhou, Cao, Chen, Feng, Wu, Zhang, Chen, Xue, You, Wang, Wu, Gao, Wu, Li, Shang, Zheng, Zhou, Jia, Xu, and Zha]{zhou2026asibench}
 Junwei Zhou, Zhen Sun, Binyu Li, Jiangyu Zhou, Yuexi Pan, Hengyu Wang, Honghe Ren, Xiaohan Jia, Xueyang Zhou, Xiaoyu Cao, Yongchao Chen, Yuanning Feng, Junhao Wu, Cheng Zhang, Sijia Chen, Haoyu Xue, Chengsong You, Huan Wang, Koutian Wu, Peigan Gao, Jiakun Wu, Wenzhe Li, Ergan Shang, Qingyuan Zheng, Jingjing Zhou, Ruixuan Jia, Yan Xu, and Hongrui Zha.

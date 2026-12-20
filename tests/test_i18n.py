@@ -165,7 +165,7 @@ class TestMultiLanguageInfra(unittest.TestCase):
         zh_bfe_svg = build_pdf.render_chapter_svg("03-levels-of-benchmarks.md", zh_cfg, en_cfg)
         assert zh_bfe_svg is not None
         self.assertIn("第 1 档：单一已知答案（L0–L2）", zh_bfe_svg)
-        self.assertIn("L12 拉普拉斯妖", zh_bfe_svg)
+        self.assertIn("L12 提出问题", zh_bfe_svg)
 
     def test_i18n_checker_catches_parity_links_math_and_zh_rules(self) -> None:
         repo = self._create_min_repo("valid-bilingual", include_zh=True)

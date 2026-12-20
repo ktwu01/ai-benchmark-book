@@ -17,13 +17,13 @@ handled cleanly. The bar chart was rarely fabricated—the ruler itself was bent
 Trustworthiness in AI evaluation decomposes along two orthogonal axes
 ([All Benchmarks Are Wrong, Some Are Useful](https://benchmark-radar.org/blog/all-benchmarks-are-wrong-some-are-useful/)):
 
-1. **Wrong by design — the Capability Ceiling (L0–L12):** Even if an evaluation is 100% uncontaminated, statistically powered, and bug-free, what is the strongest claim a perfect score can support? An uncontaminated multiple-choice quiz still proves only closed-book quiz answering (L1–L2), not repository engineering (L3) or live discovery (L9–L11).
+1. **Wrong by design — the Capability Ceiling (L0–L12):** Even if an evaluation is 100% uncontaminated, statistically powered, and bug-free, what is the strongest claim a perfect score can support? An uncontaminated multiple-choice quiz still proves only closed-book quiz answering (L1–L2), not repository engineering (L3) or live discovery and problem formulation (L9–L12).
 2. **Wrong in practice — Construct Validity *Under* the Ceiling:** Even below its ceiling, an instrument fails when test items leak into pretraining, when the evaluated agent writes its own formal specification, when uncalibrated LLM judges inflate weak models by +21.9 percentage points, or when 46%–59% of hard items contain grader defects.
 
 Crucially, **"unseen by the model" is not the same as "unknown to anyone."** Fresh
 programmatic variants prevent memorization *under* an L1/L2 ceiling, whereas reaching
-L9–L11 requires that *nobody*—including the benchmark author—holds the answer when the
-run begins.
+L9–L12 requires that *nobody*—including the benchmark author—holds an answer key when
+the run begins.
 
 ## The Empirical Landscape: Benchmark Radar & Benchmarks' First Exam
 
@@ -33,7 +33,7 @@ large-scale empirical evidence from two open companions:
 - **[Benchmark Radar](https://benchmark-radar.org)** ([arXiv:2609.11115](https://arxiv.org/abs/2609.11115); [GitHub](https://github.com/ktwu01/benchmark-radar); [Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar)): A living database and search engine enforcing strict separation between two populations with distinct units (as of `2026-12-20`):
   - **Daily Discovery Corpus:** **38,904** distinct discovery artifact entities backed by **74,094** cumulative evidence observations across **144** daily snapshots from **42** public discovery sources (18 direct connectors + 24 first-party research and engineering feeds).
   - **Shared Benchmark Catalog:** **4,530** canonical benchmark records across **8** catalog sources, tracking **15,961** active protocol-tagged numeric score observations across **1,201** distinct models from **113** organizations.
-- **[Benchmarks' First Exam (BFE 1.0)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)): A 13-level capability census (**L0–L12**) evaluated on the frozen `Benchmark Radar v0.16.0` corpus (**33,735** total records: **29,891** discovery records across **41** sources alongside **3,844** catalog records across **6** leaderboards and registries). Of **4,631** levelled benchmark records (**4,525** after exact-ID deduplication), **74.0%** of new discovery benchmarks and **90.4%** of catalog benchmarks (**81.1%** deduplicated) still test single known answers (L0–L2)—and only **1 of 4,631** (`LiveMacroEval`, L10) asks a question whose answer nobody knew at run start.
+- **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)): A 13-level capability census (**L0–L12**, from retrieval to problem formulation) evaluated on the frozen `Benchmark Radar v0.16.0` corpus (**33,735** total records: **29,891** discovery records across **41** sources alongside **3,844** catalog records across **6** leaderboards and registries). Of **4,631** levelled benchmark records (**4,525** after exact-ID deduplication), **74.0%** of new discovery benchmarks and **90.4%** of catalog benchmarks (**81.1%** deduplicated) still test single known answers (L0–L2)—and only **1 of 4,631** (`LiveMacroEval`, L10) asks a question whose answer nobody knew at run start, while none tests originating a new research problem (L12).
 
 ## Five Diagnostic Questions & Three-Benchmark Check Card
 
@@ -43,7 +43,7 @@ cards:
 
 | Diagnostic Question | `Humanity's Last Exam` (65 cards) | `SWE-bench Verified` (44 cards) | `ForecastBench` (2 cards) |
 |---|---|---|---|
-| **1. Capability ceiling (BFE)?** | **L2** (Expert exam question) | **L3** (Real repository coding) | **L10** (Future-resolved hidden facts) |
+| **1. Capability ceiling (BFE)?** | **L2** (Expert exam question) | **L3** (Real repository coding) | **L10** (Live forecasting — future-resolved) |
 | **2. Evaluator pre-run knowledge?** | Holds static gold answer key | Holds gold patch & hidden unit tests | **None**—world resolves after cutoff |
 | **3. Specification authorship?** | Human author (audit found ~46% defects) | Human issue + PR tests (≥59.4% hard-item defects) | External resolution source criteria |
 | **4. Fresh-variant survival?** | Vulnerable once static split circulates | Drops on fresh/private splits & new scaffolds | Fresh cohorts minted every forecast round |
