@@ -1,0 +1,186 @@
+{
+  "default_language": "en",
+  "repo_url": "https://github.com/ktwu01/ai-benchmark-book",
+  "repo_short": "github.com/ktwu01/ai-benchmark-book",
+  "site_url": "https://ktwu01.github.io/ai-benchmark-book/",
+  "arxiv_pdf": "arxiv/AI-Benchmark-Book-arXiv.pdf",
+  "arxiv_public_pdf": "AI-Benchmark-Book-arXiv.pdf",
+  "languages": {
+    "en": {
+      "code": "en",
+      "name": "English",
+      "material_language": "en",
+      "html_lang": "en",
+      "default": true,
+      "chapters_dir": "chapters",
+      "readme": "README.md",
+      "pdf": "AI-Benchmark-Book.pdf",
+      "book": {
+        "title": "Understanding AI Benchmarks",
+        "full_title": "Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design",
+        "subtitle": "Quantitative Analysis, Capability Grading, and Evaluation Design",
+        "kicker_template": "OPEN-SOURCE {chapters}-CHAPTER MONOGRAPH · v1.0",
+        "meta_html": "ktwu01 &nbsp;·&nbsp; Companion code: <code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book",
+        "header_right": "Understanding AI Benchmarks",
+        "footer_left": "github.com/ktwu01/ai-benchmark-book"
+      },
+      "web": {
+        "site_name": "Understanding AI Benchmarks",
+        "site_description": "Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design — open-source monograph with companion calculators.",
+        "home_nav": "Overview",
+        "chapters_nav": "Chapters",
+        "editions_nav": "PDF & arXiv Editions",
+        "editions_title": "PDF & arXiv Editions",
+        "editions_intro": "Download or preview the typeset print monograph and companion preprints directly in your browser. All editions are built deterministically from the repository sources.",
+        "download_btn": "Download PDF",
+        "open_btn": "Open Fullscreen",
+        "preview_heading": "Interactive PDF Reader",
+        "select_edition": "Preview edition:",
+        "editions_cards": {
+          "en_title": "English Book Edition (WeasyPrint Monograph)",
+          "en_desc": "Compact typeset English monograph compiled directly from chapters/*.md with vector measurement diagrams.",
+          "zh_title": "Simplified Chinese Book Edition (简体中文版)",
+          "zh_desc": "Typeset Simplified Chinese monograph compiled from book-zh/*.md with localized vector diagrams and CJK typography.",
+          "arxiv_title": "Academic Preprint Edition (arXiv Two-Column LaTeX)",
+          "arxiv_desc": "Publication-grade LaTeX monograph formatted for arXiv with full equations, tables, and bibliography."
+        }
+      },
+      "diagrams": {
+        "01": {
+          "aria_label": "The 5-Layer AI Benchmark Measurement Stack",
+          "steps": [
+            {"title": "1. Task Dist. (D)", "subtitle": "Items & split"},
+            {"title": "2. Scaffold (S)", "subtitle": "Prompt & tools"},
+            {"title": "3. Harness (H)", "subtitle": "Sandbox & parser"},
+            {"title": "4. Verifier (V)", "subtitle": "Tests / Judge"},
+            {"title": "5. Metric (M)", "subtitle": "Reported score"}
+          ]
+        },
+        "02": {
+          "aria_label": "Compass vs. Certificate Measurement-to-Decision Validity Chain",
+          "steps": [
+            {"title": "1. Observation", "subtitle": "Responses & traces"},
+            {"title": "2. Construct", "subtitle": "Inferred capability"},
+            {"title": "3. Validity Evidence", "subtitle": "Baselines & transfer"},
+            {"title": "4. Decision", "subtitle": "Compass vs. Certificate"}
+          ]
+        },
+        "03": {
+          "aria_label": "Benchmarks' First Exam (BFE) 4-Band L0-L12 Capability Ladder",
+          "steps": [
+            {"title": "Band 1: Closed Answer (L0–L2)", "subtitle": "L0 Retrieval · L1 Quiz · L2 Expert"},
+            {"title": "Band 2: Applied Work (L3–L5)", "subtitle": "L3 Real Coding · L4 Long Agent · L5 Whole Jobs"},
+            {"title": "Band 3: Meta & Research (L6–L8)", "subtitle": "L6 Test Audits · L7 Replicate · L8 Self-Improve"},
+            {"title": "Band 4: Unknown Answer (L9–L12)", "subtitle": "L9 Open · L10 Hidden · L11 Chaos · L12 Laplace"}
+          ]
+        },
+        "10": {
+          "aria_label": "4-Step Frontier Task Authoring Loop",
+          "steps": [
+            {"title": "1. Find", "subtitle": "Mine real failure logs"},
+            {"title": "2. Cut", "subtitle": "Slice core gap segment"},
+            {"title": "3. Build", "subtitle": "Pinned Docker + prompt"},
+            {"title": "4. Run & Read", "subtitle": "Oracle + trajectory audit"}
+          ]
+        },
+        "11": {
+          "aria_label": "Production Eval & Trace Lake Flywheel",
+          "steps": [
+            {"title": "1. Production Traffic", "subtitle": "Live traces & merged PRs"},
+            {"title": "2. Packed Trace Lake", "subtitle": "Tree-packed O(T) spans"},
+            {"title": "3. Regression Sandbox", "subtitle": "Failing trace → pinned eval"},
+            {"title": "4. Local Post-Training", "subtitle": "Small models & release gate"}
+          ]
+        }
+      }
+    },
+    "zh-CN": {
+      "code": "zh-CN",
+      "name": "简体中文",
+      "material_language": "zh",
+      "html_lang": "zh-CN",
+      "default": false,
+      "chapters_dir": "book-zh",
+      "readme": "docs/zh-CN/README.md",
+      "pdf": "AI-Benchmark-Book-zh-CN.pdf",
+      "book": {
+        "title": "理解 AI Benchmark",
+        "full_title": "理解 AI Benchmark：定量分析、能力分级与评测设计",
+        "subtitle": "定量分析、能力分级与评测设计",
+        "kicker_template": "开源 {chapters} 章定量评测专著 · v1.0",
+        "meta_html": "ktwu01 &nbsp;·&nbsp; 配套计算工具：<code>calculations/calc.py</code> &nbsp;·&nbsp; github.com/ktwu01/ai-benchmark-book",
+        "header_right": "理解 AI Benchmark：定量分析、能力分级与评测设计",
+        "footer_left": "github.com/ktwu01/ai-benchmark-book"
+      },
+      "web": {
+        "site_name": "理解 AI Benchmark",
+        "site_description": "理解 AI Benchmark：定量分析、能力分级与评测设计 —— 开源专著与零依赖定量计算工具。",
+        "home_nav": "全书概览",
+        "chapters_nav": "章节目录",
+        "editions_nav": "PDF 与 arXiv 版本",
+        "editions_title": "PDF 与 arXiv 排版版本",
+        "editions_intro": "在线预览或直接下载由仓库源码确定性编译的中英文排版专著 PDF 与 arXiv 学术预印本 PDF。",
+        "download_btn": "下载 PDF",
+        "open_btn": "全屏打开",
+        "preview_heading": "在线 PDF 阅读器",
+        "select_edition": "切换预览版本：",
+        "editions_cards": {
+          "en_title": "英文专著排版版 (AI-Benchmark-Book.pdf)",
+          "en_desc": "由 chapters/*.md 直接编译的紧凑英文排版专著，内置矢量测量栈与飞轮图。",
+          "zh_title": "简体中文专著排版版 (AI-Benchmark-Book-zh-CN.pdf)",
+          "zh_desc": "由 book-zh/*.md 编译的简体中文排版专著，采用思源宋体/黑体 CJK 排版与中文化矢量图。",
+          "arxiv_title": "arXiv 学术预印本版 (AI-Benchmark-Book-arXiv.pdf)",
+          "arxiv_desc": "面向 arXiv 的 LaTeX 学术排版版本，包含完整公式推导、数据表与参考文献。"
+        }
+      },
+      "diagrams": {
+        "01": {
+          "aria_label": "AI Benchmark 五层测量栈",
+          "steps": [
+            {"title": "1. 任务分布 (D)", "subtitle": "题目与数据划分"},
+            {"title": "2. 脚手架 (S)", "subtitle": "提示词与工具集"},
+            {"title": "3. 执行外壳 (H)", "subtitle": "沙箱与解析器"},
+            {"title": "4. 验证器 (V)", "subtitle": "测试套件 / 裁判"},
+            {"title": "5. 聚合指标 (M)", "subtitle": "最终报告分数"}
+          ]
+        },
+        "02": {
+          "aria_label": "指南针 vs 证书：从测量到部署决策的效度链",
+          "steps": [
+            {"title": "1. 观测输出", "subtitle": "模型响应与轨迹"},
+            {"title": "2. 测量构念", "subtitle": "推断目标能力"},
+            {"title": "3. 效度证据", "subtitle": "基线与迁移审计"},
+            {"title": "4. 部署决策", "subtitle": "指南针 vs 证书"}
+          ]
+        },
+        "03": {
+          "aria_label": "Benchmarks' First Exam (BFE) 4 档 13 级（L0–L12）能力阶梯",
+          "steps": [
+            {"title": "第 1 档：单一已知答案（L0–L2）", "subtitle": "L0 检索 · L1 小测 · L2 专家题"},
+            {"title": "第 2 档：环境中工作（L3–L5）", "subtitle": "L3 真实编程 · L4 长程智能体任务 · L5 完整工作"},
+            {"title": "第 3 档：已知结果的研究与元检验（L6–L8）", "subtitle": "L6 检验测试 · L7 复现研究 · L8 自我改进"},
+            {"title": "第 4 档：未知答案（L9–L12）", "subtitle": "L9 开放问题 · L10 未知事实 · L11 混沌系统 · L12 拉普拉斯妖"}
+          ]
+        },
+        "10": {
+          "aria_label": "前沿评测任务构建 4 步闭环",
+          "steps": [
+            {"title": "1. 发现 (Find)", "subtitle": "挖掘真实失败日志"},
+            {"title": "2. 切片 (Cut)", "subtitle": "截取核心失误片段"},
+            {"title": "3. 构建 (Build)", "subtitle": "固定容器与提示词"},
+            {"title": "4. 运行与精读", "subtitle": "Oracle + 逐条读轨迹"}
+          ]
+        },
+        "11": {
+          "aria_label": "生产级评测飞轮与前缀压缩轨迹湖",
+          "steps": [
+            {"title": "1. 生产真实流量", "subtitle": "线上调用与合并 PR"},
+            {"title": "2. 压缩轨迹湖", "subtitle": "树状前缀打包 O(T)"},
+            {"title": "3. 沙箱回归评测", "subtitle": "失败轨迹 → 固定评测"},
+            {"title": "4. 私有后训练", "subtitle": "小模型微调与门禁"}
+          ]
+        }
+      }
+    }
+  }
+}

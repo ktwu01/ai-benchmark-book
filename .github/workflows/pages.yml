@@ -14,17 +14,53 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  NO_MKDOCS_2_WARNING: "1"
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Assemble Pages artifact
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system fonts and PDF / LaTeX dependencies
         run: |
-          mkdir -p _site
-          cp site/index.html _site/index.html
-          cp AI-Benchmark-Book.pdf _site/AI-Benchmark-Book.pdf
+          sudo apt-get update
+          sudo apt-get install -y \
+            poppler-utils \
+            fonts-noto-cjk \
+            libpango-1.0-0 \
+            libpangoft2-1.0-0 \
+            libharfbuzz0b
+          if [ -f scripts/build_arxiv.py ]; then
+            sudo apt-get install -y \
+              texlive-latex-base \
+              texlive-latex-recommended \
+              texlive-latex-extra \
+              texlive-fonts-recommended \
+              texlive-science \
+              texlive-pictures
+          fi
+
+      - name: Install documentation and PDF Python dependencies
+        run: pip install -r requirements-docs.txt
+
+      - name: Build multi-language monograph PDFs
+        run: python3 scripts/build_pdf.py --lang all
+
+      - name: Build arXiv LaTeX edition (if present)
+        run: |
+          if [ -f scripts/build_arxiv.py ]; then
+            python3 scripts/build_arxiv.py --verify-tarball
+          fi
+
+      - name: Stage and build multi-language MkDocs Material site
+        run: |
+          python3 scripts/build_site.py
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

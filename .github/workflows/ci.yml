@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  NO_MKDOCS_2_WARNING: "1"
+
 jobs:
   test-and-verify:
     runs-on: ubuntu-latest
@@ -15,17 +18,46 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unit tests
+      - name: Run unit tests (stdlib fast path)
         run: python3 -m unittest discover -s tests -v
 
       - name: Verify companion CLI
         run: python3 calculations/calc.py book-examples
 
-      - name: Install WeasyPrint and Poppler
+      - name: Check i18n parity and terminology
+        run: python3 scripts/check_i18n.py
+
+      - name: Install system fonts and WeasyPrint / Poppler dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b
-          pip install weasyprint
+          sudo apt-get install -y \
+            poppler-utils \
+            fonts-noto-cjk \
+            libpango-1.0-0 \
+            libpangoft2-1.0-0 \
+            libharfbuzz0b
 
-      - name: Rebuild and verify 12-page PDF
-        run: python3 scripts/build_pdf.py
+      - name: Install documentation and PDF Python dependencies
+        run: pip install -r requirements-docs.txt
+
+      - name: Build and verify multi-language PDFs
+        run: python3 scripts/build_pdf.py --lang all
+
+      - name: Build and verify arXiv LaTeX edition (if present)
+        run: |
+          if [ -f scripts/build_arxiv.py ]; then
+            sudo apt-get install -y \
+              texlive-latex-base \
+              texlive-latex-recommended \
+              texlive-latex-extra \
+              texlive-fonts-recommended \
+              texlive-science \
+              texlive-pictures
+            python3 scripts/build_arxiv.py --verify-tarball
+          fi
+
+      - name: Build and verify multi-language MkDocs Material site
+        run: python3 scripts/build_site.py
+
+      - name: Run full end-to-end unit tests (with PDF + MkDocs toolchain)
+        run: python3 -m unittest discover -s tests -v
