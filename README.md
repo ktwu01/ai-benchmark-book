@@ -7,7 +7,7 @@
 **English** ← current · [简体中文](docs/zh-CN/README.md) · [Add a Translation](docs/i18n-guide.md)
 
 > [!TIP]
-> **Read & Reproduce (v1.0 — 14-Chapter Quantitative Monograph)**
+> **Read & Reproduce (v0.2.0 — 14-Chapter Quantitative Monograph)**
 > - **Online Multi-Language Web Book**: [ktwu01.github.io/ai-benchmark-book](https://ktwu01.github.io/ai-benchmark-book/) ([简体中文在线阅读](https://ktwu01.github.io/ai-benchmark-book/zh-CN/))
 > - **Compiled Book PDFs**: [English PDF (`AI-Benchmark-Book.pdf`)](AI-Benchmark-Book.pdf) · [简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](AI-Benchmark-Book-zh-CN.pdf)
 > - **arXiv LaTeX Monograph**: `arxiv/` (see [`CITATIONS.bib`](CITATIONS.bib) for Benchmark Radar `arXiv:2609.11115` and Benchmarks' First Exam `arXiv:2612.02337`)
@@ -96,7 +96,7 @@ If this monograph, its formulas, or its companion calculators support your resea
   title     = {Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design},
   author    = {Wu, Koutian},
   year      = {2026},
-  edition   = {1.0},
+  edition   = {0.2.0},
   url       = {https://github.com/ktwu01/ai-benchmark-book}
 }
 

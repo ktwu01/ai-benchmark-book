@@ -1,4 +1,4 @@
-# 读懂 AI Benchmark：定量分析与评测工程设计
+# 从零到一理解 AI Benchmark：定量分析、能力分级与评测设计
 
 [![CI](https://github.com/ktwu01/ai-benchmark-book/actions/workflows/ci.yml/badge.svg)](https://github.com/ktwu01/ai-benchmark-book/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../../LICENSE)
@@ -7,7 +7,7 @@
 [English](../../README.md) · **简体中文** ← 当前 · [贡献新语言翻译](../i18n-guide.md)
 
 > [!TIP]
-> **在线阅读与本地复现（v1.0 —— 14 章定量技术专著）**
+> **在线阅读与本地复现（v0.2.0 —— 14 章定量技术专著）**
 > - **多语言在线电子书**：[ktwu01.github.io/ai-benchmark-book/zh-CN/](https://ktwu01.github.io/ai-benchmark-book/zh-CN/)（[English Online Web Book](https://ktwu01.github.io/ai-benchmark-book/)）
 > - **整书排版 PDF 下载**：[简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](../../AI-Benchmark-Book-zh-CN.pdf) · [English PDF (`AI-Benchmark-Book.pdf`)](../../AI-Benchmark-Book.pdf)
 > - **arXiv LaTeX 专著源码**：`arxiv/`（参见 [`CITATIONS.bib`](../../CITATIONS.bib) 获取 Benchmark Radar `arXiv:2609.11115` 与 Benchmarks' First Exam `arXiv:2612.02337` 标准引用条目）
@@ -99,7 +99,7 @@ python3 scripts/build_pdf.py --all-languages
   title     = {Understanding AI Benchmarks: Quantitative Analysis and Evaluation Design},
   author    = {Wu, Koutian},
   year      = {2026},
-  edition   = {1.0},
+  edition   = {0.2.0},
   url       = {https://github.com/ktwu01/ai-benchmark-book}
 }
 

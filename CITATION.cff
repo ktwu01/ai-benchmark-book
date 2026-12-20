@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Wu
     given-names: Koutian
-version: 1.0.0
+version: 0.2.0
 date-released: 2026-12-20
 license: Apache-2.0
 repository-code: "https://github.com/ktwu01/ai-benchmark-book"

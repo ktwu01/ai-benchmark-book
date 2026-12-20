@@ -491,7 +491,7 @@ def compute_spec_gap(
 
 def print_book_examples() -> None:
     """Print every worked numerical example referenced in the 14-chapter book."""
-    print("# Worked Examples in Understanding AI Benchmarks (v1.0)\n")
+    print("# Worked Examples in Understanding AI Benchmarks (v0.2.0)\n")
 
     print("## Ch. 4 — Binomial SE & 95% Wilson CI (at p = 0.70)")
     print("| n | SE (pp) | 95% CI | Half-width (pp) |")
