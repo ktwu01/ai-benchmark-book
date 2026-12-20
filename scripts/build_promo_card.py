@@ -1,367 +1,555 @@
 #!/usr/bin/env python3
-"""Render high-resolution promotional launch card (2400x1350 PNG) for v0.2.0.
+"""Reusable 3:4 vertical promotional poster generator for ai-benchmark-book.
 
-Uses WeasyPrint + pdftoppm so CJK typography, numbers, and vector badges render
-with razor-sharp Retina fidelity and zero text distortion.
+Reads all text, cards, stats, BFE bands, and version metadata from an editable
+JSON file (`docs/assets/promo-config.json`) so you can update copy, titles,
+or numbers without touching Python code.
+
+Outputs 4 Retina 3:4 vertical posters (1800x2400 px by default):
+  - docs/assets/promo-zh-dark.png   (Chinese · Dark theme)
+  - docs/assets/promo-zh-light.png  (Chinese · White/Light theme)
+  - docs/assets/promo-en-dark.png   (English · Dark theme)
+  - docs/assets/promo-en-light.png  (English · White/Light theme)
+
+Usage examples:
+  # Regenerate all 4 posters from docs/assets/promo-config.json
+  python3 scripts/build_promo_card.py
+
+  # Override version badge or build a single variant
+  python3 scripts/build_promo_card.py --set-version v0.3.0 --lang zh --theme light
+
+  # Export standalone HTML files for live editing/preview in any browser
+  python3 scripts/build_promo_card.py --export-html
 """
 
 from __future__ import annotations
 
+import argparse
+import html
+import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "docs" / "assets"
-BUILD_DIR = ROOT / "build" / "promo-card"
+DEFAULT_CONFIG = ROOT / "docs" / "assets" / "promo-config.json"
+DEFAULT_OUT_DIR = ROOT / "docs" / "assets"
+BUILD_DIR = ROOT / "build" / "promo-cards"
 
-HTML_CARD = """<!DOCTYPE html>
-<html lang="zh-CN">
+THEMES: dict[str, dict[str, str]] = {
+    "dark": {
+        "page_bg": "#070d1a",
+        "canvas_bg": "linear-gradient(155deg, #070e1e 0%, #0d1b36 52%, #081529 100%)",
+        "text_primary": "#f8fafc",
+        "text_title": "#ffffff",
+        "text_secondary": "#cbd5e1",
+        "text_muted": "#94a3b8",
+        "title_hl": "#38bdf8",
+        "kicker_bg": "rgba(56, 189, 248, 0.14)",
+        "kicker_border": "rgba(56, 189, 248, 0.42)",
+        "kicker_text": "#7dd3fc",
+        "pill_bg": "rgba(45, 212, 191, 0.14)",
+        "pill_border": "rgba(45, 212, 191, 0.42)",
+        "pill_text": "#5eead4",
+        "panel_bg": "rgba(15, 23, 42, 0.78)",
+        "panel_border": "rgba(148, 163, 184, 0.24)",
+        "card_bg": "rgba(30, 41, 59, 0.78)",
+        "card_border": "rgba(100, 116, 139, 0.30)",
+        "section_heading": "#93c5fd",
+        "role_bg": "rgba(56, 189, 248, 0.16)",
+        "role_text": "#7dd3fc",
+        "quote_bg": "rgba(56, 189, 248, 0.10)",
+        "quote_border": "rgba(56, 189, 248, 0.28)",
+        "quote_lead": "#7dd3fc",
+        "quote_text": "#e2e8f0",
+        "accent_sky": "#38bdf8",
+        "accent_teal": "#2dd4bf",
+        "accent_indigo": "#818cf8",
+        "accent_amber": "#fbbf24",
+        "accent_rose": "#fb7185",
+        "b1_badge_bg": "#93c5fd",
+        "b1_badge_fg": "#0f172a",
+        "b1_share": "#93c5fd",
+        "b2_badge_bg": "#5eead4",
+        "b2_badge_fg": "#0f172a",
+        "b2_share": "#5eead4",
+        "b3_badge_bg": "#fcd34d",
+        "b3_badge_fg": "#0f172a",
+        "b3_share": "#fcd34d",
+        "b4_badge_bg": "#fda4af",
+        "b4_badge_fg": "#0f172a",
+        "b4_share": "#fda4af",
+        "chip_bg": "rgba(51, 65, 85, 0.65)",
+        "chip_border": "rgba(148, 163, 184, 0.26)",
+        "chip_text": "#e2e8f0",
+        "footer_border": "rgba(148, 163, 184, 0.24)",
+        "link_text": "#7dd3fc",
+        "sep_text": "#475569",
+    },
+    "light": {
+        "page_bg": "#ffffff",
+        "canvas_bg": "linear-gradient(160deg, #ffffff 0%, #f8fafc 58%, #f1f5f9 100%)",
+        "text_primary": "#0f172a",
+        "text_title": "#091122",
+        "text_secondary": "#334155",
+        "text_muted": "#64748b",
+        "title_hl": "#0284c7",
+        "kicker_bg": "#eff6ff",
+        "kicker_border": "#bfdbfe",
+        "kicker_text": "#1d4ed8",
+        "pill_bg": "#f0fdfa",
+        "pill_border": "#99f6e4",
+        "pill_text": "#0f766e",
+        "panel_bg": "#ffffff",
+        "panel_border": "#cbd5e1",
+        "card_bg": "#f8fafc",
+        "card_border": "#cbd5e1",
+        "section_heading": "#1e40af",
+        "role_bg": "#e0f2fe",
+        "role_text": "#0369a1",
+        "quote_bg": "#eff6ff",
+        "quote_border": "#bfdbfe",
+        "quote_lead": "#1d4ed8",
+        "quote_text": "#1e293b",
+        "accent_sky": "#0284c7",
+        "accent_teal": "#0d9488",
+        "accent_indigo": "#4f46e5",
+        "accent_amber": "#d97706",
+        "accent_rose": "#e11d48",
+        "b1_badge_bg": "#dbeafe",
+        "b1_badge_fg": "#1e3a8a",
+        "b1_share": "#1d4ed8",
+        "b2_badge_bg": "#ccfbf1",
+        "b2_badge_fg": "#134e4a",
+        "b2_share": "#0f766e",
+        "b3_badge_bg": "#fef3c7",
+        "b3_badge_fg": "#78350f",
+        "b3_share": "#b45309",
+        "b4_badge_bg": "#ffe4e6",
+        "b4_badge_fg": "#881337",
+        "b4_share": "#be123c",
+        "chip_bg": "#f1f5f9",
+        "chip_border": "#cbd5e1",
+        "chip_text": "#1e293b",
+        "footer_border": "#cbd5e1",
+        "link_text": "#0369a1",
+        "sep_text": "#94a3b8",
+    },
+}
+
+
+def esc(text: Any) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def render_poster_html(
+    meta: dict[str, Any],
+    loc: dict[str, Any],
+    theme_name: str,
+) -> str:
+    t = THEMES[theme_name]
+    w = int(meta.get("width_px", 900))
+    h = int(meta.get("height_px", 1200))
+    version = str(meta.get("version", "v0.2.0"))
+    bfe_version = str(meta.get("bfe_version", "BFE 1.1"))
+
+    edition_badge = str(loc["edition_badge"]).format(
+        version=version, bfe_version=bfe_version
+    )
+    is_zh = loc.get("html_lang", "").startswith("zh")
+    title_margin = "-10px" if loc.get("title_prefix") == "《" else "0px"
+    title_size = "36px" if is_zh else "38px"
+
+    projects_html: list[str] = []
+    for p in loc["projects"]:
+        acc = p.get("accent", "sky")
+        projects_html.append(
+            f"""
+            <div class="bench-card acc-{esc(acc)}">
+              <div class="bench-name">
+                <span>{esc(p['name'])}</span>
+                <span class="role-tag">{esc(p['role'])}</span>
+              </div>
+              <div class="bench-desc">{esc(p['desc'])}</div>
+            </div>"""
+        )
+
+    stats_html: list[str] = []
+    for s in loc["stats"]:
+        acc = s.get("accent", "sky")
+        stats_html.append(
+            f"""
+            <div class="stat-box">
+              <div class="stat-num num-{esc(acc)}">{esc(s['num'])}</div>
+              <div class="stat-cap">{esc(s['cap'])}</div>
+            </div>"""
+        )
+
+    bands_html: list[str] = []
+    for b in loc["bands"]:
+        bc = b.get("band_class", "b1")
+        bands_html.append(
+            f"""
+            <div class="band-row">
+              <div class="band-left">
+                <span class="band-badge {esc(bc)}">{esc(b['badge'])}</span>
+                <div class="band-text">
+                  <span class="band-title">{esc(b['title'])}</span>
+                  <span class="band-levels">{esc(b['levels'])}</span>
+                </div>
+              </div>
+              <span class="band-share {esc(bc)}">{esc(b['share'])}</span>
+            </div>"""
+        )
+
+    pillars_html = "\n".join(
+        f'<span class="pillar-chip">{esc(chip)}</span>' for chip in loc["pillars"]
+    )
+    links_html = '<span class="sep">|</span>'.join(
+        esc(link) for link in loc["links"]
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="{esc(loc.get('html_lang', 'en'))}">
 <head>
 <meta charset="utf-8">
 <style>
-  @page {
-    size: 1200px 675px;
+  @page {{
+    size: {w}px {h}px;
     margin: 0;
-  }
-  * {
+  }}
+  * {{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-  }
-  html, body {
-    width: 1200px;
-    height: 675px;
+  }}
+  html, body {{
+    width: {w}px;
+    height: {h}px;
     overflow: hidden;
-    background: #070d1a;
-    color: #f8fafc;
+    background: {t['page_bg']};
+    color: {t['text_primary']};
     font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-  }
-  .canvas {
+  }}
+  .canvas {{
     position: relative;
-    width: 1200px;
-    height: 675px;
-    padding: 28px 40px 22px 40px;
-    background: linear-gradient(135deg, #070e1e 0%, #0d1b36 52%, #081529 100%);
-  }
-  .accent-bar {
+    width: {w}px;
+    height: {h}px;
+    padding: 30px 36px 24px 36px;
+    background: {t['canvas_bg']};
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }}
+  .accent-bar {{
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 38%, #818cf8 72%, #f59e0b 100%);
-  }
+    height: 6px;
+    background: linear-gradient(90deg, #0284c7 0%, #14b8a6 36%, #6366f1 70%, #f59e0b 100%);
+  }}
 
   /* Header */
-  .top-row {
+  .header {{
+    display: flex;
+    flex-direction: column;
+  }}
+  .top-row {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-  }
-  .kicker {
+    margin-bottom: 12px;
+  }}
+  .kicker {{
     display: inline-block;
-    padding: 4px 13px;
+    padding: 4.5px 11px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.42);
-    color: #7dd3fc;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
+    background: {t['kicker_bg']};
+    border: 1px solid {t['kicker_border']};
+    color: {t['kicker_text']};
+    font-size: 10.4px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     white-space: nowrap;
-  }
-  .edition-pill {
+  }}
+  .edition-pill {{
     display: inline-block;
-    padding: 4px 13px;
+    padding: 4.5px 12px;
     border-radius: 6px;
-    background: rgba(45, 212, 191, 0.14);
-    border: 1px solid rgba(45, 212, 191, 0.42);
-    color: #5eead4;
-    font-family: "SF Mono", "Menlo", "JetBrains Mono", monospace;
-    font-size: 12px;
+    background: {t['pill_bg']};
+    border: 1px solid {t['pill_border']};
+    color: {t['pill_text']};
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
-  }
-  .book-title {
-    font-size: 34px;
+  }}
+  .book-title {{
+    font-size: {title_size};
     font-weight: 800;
-    line-height: 1.2;
-    color: #ffffff;
-    letter-spacing: -0.01em;
+    line-height: 1.18;
+    color: {t['text_title']};
+    letter-spacing: -0.015em;
+    margin-left: {title_margin};
     white-space: nowrap;
-    margin-left: -10px;
-  }
-  .book-title .hl {
-    color: #38bdf8;
-  }
-  .book-sub {
-    margin-top: 5px;
-    font-size: 14.5px;
-    color: #cbd5e1;
-    font-weight: 500;
+  }}
+  .book-title .hl {{
+    color: {t['title_hl']};
+  }}
+  .book-sub-primary {{
+    margin-top: 6px;
+    font-size: 15.5px;
+    color: {t['text_primary']};
+    font-weight: 600;
     white-space: nowrap;
-  }
-  .book-sub .en {
-    color: #94a3b8;
+  }}
+  .book-sub-secondary {{
+    margin-top: 3px;
+    font-size: 12.2px;
+    color: {t['text_muted']};
     font-weight: 400;
-    margin-left: 10px;
-    font-size: 13.5px;
-  }
+    white-space: nowrap;
+  }}
 
-  /* Two-column main grid */
-  .grid {
-    display: flex;
-    gap: 18px;
-    margin-top: 16px;
-    height: 468px;
-  }
-  .col-left {
-    width: 534px;
-    height: 468px;
-    background: rgba(15, 23, 42, 0.76);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+  /* Shared Panel & Section Labels */
+  .panel {{
+    width: 828px;
+    background: {t['panel_bg']};
+    border: 1px solid {t['panel_border']};
     border-radius: 14px;
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .col-right {
-    width: 568px;
-    height: 468px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .section-label {
+    padding: 14px 16px;
+  }}
+  .section-label {{
     font-size: 12px;
     font-weight: 700;
-    color: #93c5fd;
+    color: {t['section_heading']};
     letter-spacing: 0.03em;
     margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     white-space: nowrap;
-  }
-  .section-label span.sub {
-    color: #94a3b8;
-    font-weight: 500;
+  }}
+  .section-label span.sub {{
+    color: {t['text_muted']};
+    font-weight: 600;
     font-size: 10.8px;
     font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-  }
+  }}
 
-  /* 6 Benchmark Trench Cards (2x3) */
-  .bench-grid {
+  /* Section 1: 8 Projects Grid (2x4) */
+  .bench-grid {{
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-  }
-  .bench-card {
-    width: 245px;
-    height: 104px;
-    background: rgba(30, 41, 59, 0.76);
-    border: 1px solid rgba(100, 116, 139, 0.3);
-    border-left: 3.5px solid #38bdf8;
+    gap: 9px 12px;
+  }}
+  .bench-card {{
+    width: 391px;
+    height: 82px;
+    background: {t['card_bg']};
+    border: 1px solid {t['card_border']};
+    border-left: 3.5px solid {t['accent_sky']};
     border-radius: 9px;
-    padding: 9px 10px;
-  }
-  .bench-card.teal { border-left-color: #2dd4bf; }
-  .bench-card.indigo { border-left-color: #818cf8; }
-  .bench-card.amber { border-left-color: #fbbf24; }
-  .bench-name {
-    font-size: 12.8px;
+    padding: 8px 11px;
+  }}
+  .bench-card.acc-sky {{ border-left-color: {t['accent_sky']}; }}
+  .bench-card.acc-teal {{ border-left-color: {t['accent_teal']}; }}
+  .bench-card.acc-indigo {{ border-left-color: {t['accent_indigo']}; }}
+  .bench-card.acc-amber {{ border-left-color: {t['accent_amber']}; }}
+  .bench-name {{
+    font-size: 13px;
     font-weight: 700;
-    color: #f8fafc;
+    color: {t['text_primary']};
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     white-space: nowrap;
-  }
-  .role-tag {
-    font-size: 9.6px;
-    font-weight: 600;
-    padding: 1.5px 6px;
+  }}
+  .role-tag {{
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 1.5px 6.5px;
     border-radius: 4px;
-    background: rgba(56, 189, 248, 0.16);
-    color: #7dd3fc;
+    background: {t['role_bg']};
+    color: {t['role_text']};
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
     white-space: nowrap;
-  }
-  .bench-desc {
+  }}
+  .bench-desc {{
     font-size: 11px;
-    line-height: 1.44;
-    color: #cbd5e1;
-  }
-  .quote-strip {
-    padding: 9px 12px;
-    border-radius: 9px;
-    background: rgba(56, 189, 248, 0.09);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    font-size: 11.3px;
-    color: #e2e8f0;
-    line-height: 1.48;
-  }
-  .quote-strip strong {
-    color: #7dd3fc;
-  }
+    line-height: 1.38;
+    color: {t['text_secondary']};
+  }}
 
-  /* Right column: 4 Key Quantitative Numbers */
-  .stats-row {
+  .quote-strip {{
+    margin-top: 10px;
+    padding: 8.5px 12px;
+    border-radius: 9px;
+    background: {t['quote_bg']};
+    border: 1px solid {t['quote_border']};
+    font-size: 11.4px;
+    color: {t['quote_text']};
+    line-height: 1.44;
+  }}
+  .quote-strip strong {{
+    color: {t['quote_lead']};
+  }}
+
+  /* Section 2: 4 Quantitative Callouts */
+  .stats-row {{
     display: flex;
     gap: 10px;
-    height: 112px;
-  }
-  .stat-box {
-    flex: 1;
-    height: 112px;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid rgba(148, 163, 184, 0.24);
+    width: 828px;
+  }}
+  .stat-box {{
+    width: 199.5px;
+    height: 98px;
+    background: {t['panel_bg']};
+    border: 1px solid {t['panel_border']};
     border-radius: 12px;
-    padding: 11px 11px;
-  }
-  .stat-num {
-    font-family: "SF Mono", "Menlo", "JetBrains Mono", monospace;
-    font-size: 17.5px;
+    padding: 10px 12px;
+  }}
+  .stat-num {{
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 19px;
     font-weight: 800;
-    color: #38bdf8;
-    line-height: 1.18;
+    line-height: 1.15;
     white-space: nowrap;
-  }
-  .stat-num.teal { color: #2dd4bf; }
-  .stat-num.amber { color: #fbbf24; }
-  .stat-num.rose { color: #fb7185; }
-  .stat-cap {
-    margin-top: 6px;
+  }}
+  .num-sky {{ color: {t['accent_sky']}; }}
+  .num-teal {{ color: {t['accent_teal']}; }}
+  .num-amber {{ color: {t['accent_amber']}; }}
+  .num-rose {{ color: {t['accent_rose']}; }}
+  .stat-cap {{
+    margin-top: 5px;
     font-size: 10.6px;
-    line-height: 1.38;
-    color: #cbd5e1;
-  }
+    line-height: 1.35;
+    color: {t['text_secondary']};
+  }}
 
-  /* Right column: BFE 1.1 L0-L12 4-Band Ladder */
-  .ladder-card {
-    width: 568px;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    border-radius: 14px;
-    padding: 13px 15px;
-    height: 342px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .band-list {
+  /* Section 3: BFE 1.1 L0-L12 4-Band Ladder */
+  .band-list {{
     display: flex;
     flex-direction: column;
     gap: 7px;
-  }
-  .band-row {
+  }}
+  .band-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6.5px 10px;
+    padding: 6.5px 11px;
     border-radius: 8px;
-    background: rgba(30, 41, 59, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-  }
-  .band-left {
+    background: {t['card_bg']};
+    border: 1px solid {t['card_border']};
+  }}
+  .band-left {{
     display: flex;
     align-items: center;
-    gap: 10px;
-  }
-  .band-text {
+    gap: 11px;
+  }}
+  .band-text {{
     display: flex;
     flex-direction: column;
     gap: 1.5px;
-  }
-  .band-badge {
+  }}
+  .band-badge {{
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 10.8px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 5px;
+    min-width: 96px;
+    text-align: center;
+    white-space: nowrap;
+  }}
+  .band-badge.b1 {{ background: {t['b1_badge_bg']}; color: {t['b1_badge_fg']}; }}
+  .band-badge.b2 {{ background: {t['b2_badge_bg']}; color: {t['b2_badge_fg']}; }}
+  .band-badge.b3 {{ background: {t['b3_badge_bg']}; color: {t['b3_badge_fg']}; }}
+  .band-badge.b4 {{ background: {t['b4_badge_bg']}; color: {t['b4_badge_fg']}; }}
+  .band-title {{
+    font-size: 12px;
+    font-weight: 700;
+    color: {t['text_primary']};
+    white-space: nowrap;
+  }}
+  .band-levels {{
+    font-size: 9.8px;
+    color: {t['text_secondary']};
+    white-space: nowrap;
+  }}
+  .band-share {{
     font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
     font-size: 10.5px;
     font-weight: 700;
-    padding: 4px 7px;
-    border-radius: 5px;
-    color: #0f172a;
-    background: #93c5fd;
     white-space: nowrap;
-  }
-  .band-badge.b2 { background: #5eead4; }
-  .band-badge.b3 { background: #fcd34d; }
-  .band-badge.b4 { background: #fda4af; }
-  .band-title {
-    font-size: 11.8px;
-    font-weight: 700;
-    color: #f8fafc;
-    white-space: nowrap;
-  }
-  .band-levels {
-    font-size: 9.6px;
-    color: #cbd5e1;
-    font-weight: 400;
-    white-space: nowrap;
-  }
-  .band-share {
-    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 10px;
-    font-weight: 700;
-    color: #93c5fd;
-    white-space: nowrap;
-  }
-  .band-share.b2 { color: #5eead4; }
-  .band-share.b3 { color: #fcd34d; }
-  .band-share.b4 { color: #fda4af; }
+  }}
+  .band-share.b1 {{ color: {t['b1_share']}; }}
+  .band-share.b2 {{ color: {t['b2_share']}; }}
+  .band-share.b3 {{ color: {t['b3_share']}; }}
+  .band-share.b4 {{ color: {t['b4_share']}; }}
 
-  .pillars {
+  .pillars {{
+    margin-top: 10px;
     display: flex;
-    gap: 6px;
     flex-wrap: wrap;
-  }
-  .pillar-chip {
-    font-size: 10.3px;
-    color: #e2e8f0;
-    background: rgba(51, 65, 85, 0.62);
-    border: 1px solid rgba(148, 163, 184, 0.24);
-    padding: 3.5px 8px;
+    gap: 6px;
+  }}
+  .pillar-chip {{
+    font-size: 10.5px;
+    font-weight: 500;
+    color: {t['chip_text']};
+    background: {t['chip_bg']};
+    border: 1px solid {t['chip_border']};
+    padding: 3.5px 9px;
     border-radius: 5px;
     white-space: nowrap;
-  }
+  }}
 
   /* Footer */
-  .footer {
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  .footer {{
+    width: 828px;
+    padding-top: 9px;
+    border-top: 1px solid {t['footer_border']};
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.2px;
+    white-space: nowrap;
+  }}
+  .footer-top {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.8px;
-    color: #cbd5e1;
-    white-space: nowrap;
-  }
-  .author {
+  }}
+  .author {{
     font-weight: 700;
-    color: #f8fafc;
-    white-space: nowrap;
-  }
-  .author span {
-    color: #94a3b8;
+    color: {t['text_primary']};
+  }}
+  .author span {{
+    color: {t['text_muted']};
     font-weight: 400;
-    margin-left: 8px;
-  }
-  .links {
-    font-family: "SF Mono", "Menlo", "JetBrains Mono", monospace;
-    font-size: 11.3px;
-    color: #7dd3fc;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .links span.sep {
-    color: #475569;
-    margin: 0 7px;
-  }
+    margin-left: 7px;
+  }}
+  .footer-tag {{
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 10.2px;
+    color: {t['text_muted']};
+  }}
+  .links {{
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 10.8px;
+    color: {t['link_text']};
+    font-weight: 700;
+  }}
+  .links span.sep {{
+    color: {t['sep_text']};
+    margin: 0 8px;
+  }}
 </style>
 </head>
 <body>
@@ -370,143 +558,50 @@ HTML_CARD = """<!DOCTYPE html>
 
     <div class="header">
       <div class="top-row">
-        <div class="kicker">开源 AI 评测工程专著 · Apache-2.0 · 14 章中英双语 PDF + arXiv 预印本 + 零依赖 Python 计算器</div>
-        <div class="edition-pill">Edition v0.2.0 · BFE 1.1</div>
+        <div class="kicker">{esc(loc['kicker'])}</div>
+        <div class="edition-pill">{esc(edition_badge)}</div>
       </div>
-      <div class="book-title">《<span class="hl">从零到一</span>理解 AI Benchmark》</div>
-      <div class="book-sub">
-        定量分析、能力分级与评测设计
-        <span class="en">Understanding AI Benchmarks: Quantitative Analysis, Capability Grading &amp; Evaluation Design</span>
+      <div class="book-title">{esc(loc.get('title_prefix', ''))}<span class="hl">{esc(loc['title_highlight'])}</span>{esc(loc['title_main'])}</div>
+      <div class="book-sub-primary">{esc(loc['subtitle_primary'])}</div>
+      <div class="book-sub-secondary">{esc(loc['subtitle_secondary'])}</div>
+    </div>
+
+    <div class="panel">
+      <div class="section-label">
+        <span>{esc(loc['projects_heading'])}</span>
+        <span class="sub">{esc(loc['projects_sub'])}</span>
+      </div>
+      <div class="bench-grid">
+        {''.join(projects_html)}
+      </div>
+      <div class="quote-strip">
+        <strong>{esc(loc['quote_lead'])}</strong> {esc(loc['quote_body'])}
       </div>
     </div>
 
-    <div class="grid">
-      <!-- Left Column: 6 Firsthand Codebases -->
-      <div class="col-left">
-        <div>
-          <div class="section-label">
-            <span>源自 6 大一线评测与环境代码仓的真实踩坑</span>
-            <span class="sub">Task · Harness · Verifier · Pipeline</span>
-          </div>
-          <div class="bench-grid">
-            <div class="bench-card">
-              <div class="bench-name"><span>ESM-Bench</span><span class="role-tag">Lead · 107 Tasks</span></div>
-              <div class="bench-desc">地球系统模式评测：揭露前沿编程 Agent 在真实物理守恒与 Fortran 下匹配率 &lt;20%</div>
-            </div>
-            <div class="bench-card">
-              <div class="bench-name"><span>Noah-MP-Bench</span><span class="role-tag">Lead &amp; AAAI-27</span></div>
-              <div class="bench-desc">陆面过程能量与水分守恒检验（含 ResearchClawBench 任务），拦截表面跑通假阳性</div>
-            </div>
-            <div class="bench-card teal">
-              <div class="bench-name"><span>TB-Science</span><span class="role-tag">Code Contributor</span></div>
-              <div class="bench-desc">Terminal-Bench Science 容器化科学工作流：零信任隔离参考二进制、网络与容差漏洞</div>
-            </div>
-            <div class="bench-card teal">
-              <div class="bench-name"><span>ASI-Bench</span><span class="role-tag">Core Contributor</span></div>
-              <div class="bench-desc">编写地球科学任务并加固判分器效度；撤除人类分步方法指导后得分 50.9 → 26.6</div>
-            </div>
-            <div class="bench-card indigo">
-              <div class="bench-name"><span>ScienceIDE</span><span class="role-tag">Core Author · HF #1</span></div>
-              <div class="bench-desc">64 个上游科学代码仓 + 85 道难题：重编译+数值物理输出一致才能防止 RL 奖励作弊</div>
-            </div>
-            <div class="bench-card amber">
-              <div class="bench-name"><span>MatrAIx</span><span class="role-tag">Core · 1,600 GPU-h</span></div>
-              <div class="bench-desc">83 亿智能体世界仿真：vLLM 管线经模式校验与去重提取 38,000 零跨系统重叠画像</div>
-            </div>
-          </div>
-        </div>
+    <div class="stats-row">
+      {''.join(stats_html)}
+    </div>
 
-        <div class="quote-strip">
-          <strong>为什么要开源这本书？</strong> 柱状图很少造假，真正弯曲的是那把尺子。把亲手写任务、搭沙箱、修判分器交过的学费，沉淀为 <strong>14 章第一性原理推演 + 10 个零依赖定量计算工具</strong>。
-        </div>
+    <div class="panel">
+      <div class="section-label">
+        <span>{esc(loc['ladder_heading'])}</span>
+        <span class="sub">{esc(loc['ladder_sub'])}</span>
       </div>
-
-      <!-- Right Column: Empirical Numbers & BFE 1.1 Ladder -->
-      <div class="col-right">
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-num">38,904</div>
-            <div class="stat-cap">Benchmark Radar 实时追踪去重评测实体（42 源）</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num teal">15.0→3.8m</div>
-            <div class="stat-cap">静态评测半衰期暴跌 75%；8 大榜首同协议 0/8 复现</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num amber">+21.9 pp</div>
-            <div class="stat-cap">未校准 LLM 裁判偏差；自编 Lean 规约漏写 25.5%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num rose">1 / 4,631</div>
-            <div class="stat-cap">普查定级记录中真正检验运行前未知答案（L9+）</div>
-          </div>
-        </div>
-
-        <div class="ladder-card">
-          <div class="section-label" style="margin-bottom: 4px;">
-            <span>BFE 1.1 · L0–L12 十三级能力标尺</span>
-            <span class="sub">33,735 Records · 121 Model Cards</span>
-          </div>
-          <div class="band-list">
-            <div class="band-row">
-              <div class="band-left">
-                <span class="band-badge">第 1 档 L0–L2</span>
-                <div class="band-text">
-                  <span class="band-title">单一已知答案（考场答题）</span>
-                  <span class="band-levels">L0 检索 · L1 小测 · L2 专家题</span>
-                </div>
-              </div>
-              <span class="band-share">74.0% 新发 / 90.4% 目录</span>
-            </div>
-            <div class="band-row">
-              <div class="band-left">
-                <span class="band-badge b2">第 2 档 L3–L5</span>
-                <div class="band-text">
-                  <span class="band-title">真实环境中工作（交互执行）</span>
-                  <span class="band-levels">L3 真实编程 · L4 长程智能体任务 · L5 完整工作</span>
-                </div>
-              </div>
-              <span class="band-share b2">18.5% 新发 / 36.1% 模型卡</span>
-            </div>
-            <div class="band-row">
-              <div class="band-left">
-                <span class="band-badge b3">第 3 档 L6–L8</span>
-                <div class="band-text">
-                  <span class="band-title">已知结论的科研与元检验</span>
-                  <span class="band-levels">L6 检验测试 · L7 复现研究 · L8 自我改进</span>
-                </div>
-              </div>
-              <span class="band-share b3">7.5% 新发 / 3.0% 模型卡</span>
-            </div>
-            <div class="band-row">
-              <div class="band-left">
-                <span class="band-badge b4">第 4 档 L9–L12</span>
-                <div class="band-text">
-                  <span class="band-title">运行前世上无人知晓答案</span>
-                  <span class="band-levels">L9 开放问题 · L10 实时预测 · L11 品味与判断 · L12 提出问题</span>
-                </div>
-              </div>
-              <span class="band-share b4">仅 1/4,631 (0.2%)</span>
-            </div>
-          </div>
-
-          <div class="pillars">
-            <span class="pillar-chip">五层测量栈 y=f(Model,D,S,H,V,M,t)</span>
-            <span class="pillar-chip">配对 McNemar 省 2.7× 样本</span>
-            <span class="pillar-chip">pass@k vs pass^k 前沿</span>
-            <span class="pillar-chip">Rogan-Gladen 裁判校准</span>
-            <span class="pillar-chip">O(T²) 轨迹湖 118× 树压缩</span>
-            <span class="pillar-chip">14 项发布门禁清单</span>
-          </div>
-        </div>
+      <div class="band-list">
+        {''.join(bands_html)}
+      </div>
+      <div class="pillars">
+        {pillars_html}
       </div>
     </div>
 
     <div class="footer">
-      <div class="author">Koutian Wu <span>UT Austin · Benchmark Radar</span></div>
-      <div class="links">
-        github.com/ktwu01/ai-benchmark-book<span class="sep">|</span>ktwu01.github.io/ai-benchmark-book/zh-CN/<span class="sep">|</span>benchmark-radar.org
+      <div class="footer-top">
+        <div class="author">{esc(loc['author_name'])}<span>The University of Texas at Austin · Benchmark Radar</span></div>
+        <div class="footer-tag">python3 calculations/calc.py book-examples</div>
       </div>
+      <div class="links">{links_html}</div>
     </div>
   </div>
 </body>
@@ -514,27 +609,161 @@ HTML_CARD = """<!DOCTYPE html>
 """
 
 
-def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    BUILD_DIR.mkdir(parents=True, exist_ok=True)
-    html_path = BUILD_DIR / "promo-card-zh.html"
-    pdf_path = BUILD_DIR / "promo-card-zh.pdf"
-    png_prefix = OUT_DIR / "promo-card-zh"
+def find_chrome_binary() -> str | None:
+    candidates = [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        shutil.which("google-chrome"),
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+    ]
+    for c in candidates:
+        if c and Path(c).is_file():
+            return str(c)
+    return None
 
-    html_path.write_text(HTML_CARD, encoding="utf-8")
-    subprocess.run(
-        ["weasyprint", str(html_path), str(pdf_path)],
-        check=True,
+
+def render_png(
+    html_text: str,
+    out_png: Path,
+    *,
+    width_px: int,
+    height_px: int,
+    scale: int,
+    export_html_dir: Path | None = None,
+) -> None:
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    stem = out_png.stem
+    html_path = BUILD_DIR / f"{stem}.html"
+    html_path.write_text(html_text, encoding="utf-8")
+
+    if export_html_dir is not None:
+        export_html_dir.mkdir(parents=True, exist_ok=True)
+        (export_html_dir / f"{stem}.html").write_text(html_text, encoding="utf-8")
+
+    weasy_bin = shutil.which("weasyprint")
+    pdftoppm_bin = shutil.which("pdftoppm")
+    env = os.environ.copy()
+    if Path("/opt/homebrew/lib").is_dir() and "DYLD_FALLBACK_LIBRARY_PATH" not in env:
+        env["DYLD_FALLBACK_LIBRARY_PATH"] = "/opt/homebrew/lib"
+
+    if weasy_bin and pdftoppm_bin:
+        pdf_path = BUILD_DIR / f"{stem}.pdf"
+        subprocess.run(
+            [weasy_bin, str(html_path), str(pdf_path)],
+            check=True,
+            env=env,
+        )
+        dpi = 96 * scale
+        prefix = out_png.with_suffix("")
+        subprocess.run(
+            [pdftoppm_bin, "-png", "-r", str(dpi), "-singlefile", str(pdf_path), str(prefix)],
+            check=True,
+            env=env,
+        )
+        return
+
+    chrome_bin = find_chrome_binary()
+    if chrome_bin:
+        subprocess.run(
+            [
+                chrome_bin,
+                "--headless",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                f"--window-size={width_px},{height_px}",
+                f"--force-device-scale-factor={scale}",
+                f"--screenshot={out_png}",
+                html_path.resolve().as_uri(),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return
+
+    raise RuntimeError(
+        "Neither (weasyprint + pdftoppm) nor Google Chrome/Chromium was found to render PNGs. "
+        "Pass --export-html to export standalone HTML posters."
     )
-    # 1200px @ 96dpi = 12.5 in -> 192 dpi = exact 2400x1350 Retina PNG
-    subprocess.run(
-        ["pdftoppm", "-png", "-r", "192", "-singlefile", str(pdf_path), str(png_prefix)],
-        check=True,
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(
+        description="Build reusable 3:4 vertical promo posters (zh/en x dark/light) from JSON config."
     )
-    shutil.rmtree(BUILD_DIR, ignore_errors=True)
-    out_png = OUT_DIR / "promo-card-zh.png"
-    print(f"Built {out_png} ({out_png.stat().st_size:,} bytes)")
+    p.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG,
+        help="Path to promo-config.json (default: docs/assets/promo-config.json).",
+    )
+    p.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="Directory for rendered PNGs (default: docs/assets/).",
+    )
+    p.add_argument(
+        "--lang",
+        choices=("zh", "en", "all"),
+        default="all",
+        help="Language variant(s) to render (default: all).",
+    )
+    p.add_argument(
+        "--theme",
+        choices=("dark", "light", "all"),
+        default="all",
+        help="Color theme(s) to render (default: all).",
+    )
+    p.add_argument(
+        "--set-version",
+        default=None,
+        help="Optional version override (e.g. --set-version v0.3.0).",
+    )
+    p.add_argument(
+        "--export-html",
+        action="store_true",
+        help="Also write standalone .html poster files into --out-dir for browser preview/editing.",
+    )
+    return p.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    cfg = json.loads(args.config.read_text(encoding="utf-8"))
+    meta = dict(cfg.get("meta", {}))
+    if args.set_version:
+        meta["version"] = args.set_version
+
+    width_px = int(meta.get("width_px", 900))
+    height_px = int(meta.get("height_px", 1200))
+    scale = int(meta.get("scale", 2))
+
+    langs = ("zh", "en") if args.lang == "all" else (args.lang,)
+    themes = ("dark", "light") if args.theme == "all" else (args.theme,)
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    html_dir = args.out_dir if args.export_html else None
+
+    for lang in langs:
+        loc = cfg["locales"][lang]
+        for theme in themes:
+            html_str = render_poster_html(meta, loc, theme)
+            out_png = args.out_dir / f"promo-{lang}-{theme}.png"
+            render_png(
+                html_str,
+                out_png,
+                width_px=width_px,
+                height_px=height_px,
+                scale=scale,
+                export_html_dir=html_dir,
+            )
+            print(
+                f"Built {out_png.relative_to(ROOT) if out_png.is_relative_to(ROOT) else out_png} "
+                f"({width_px * scale}x{height_px * scale}, {out_png.stat().st_size:,} bytes)"
+            )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

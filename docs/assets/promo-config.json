@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "width_px": 900,
+    "height_px": 1200,
+    "scale": 2,
+    "version": "v0.2.0",
+    "bfe_version": "BFE 1.1"
+  },
+  "locales": {
+    "zh": {
+      "html_lang": "zh-CN",
+      "kicker": "开源 AI 评测工程专著 · Apache-2.0 · 14 章中英双语 PDF + arXiv + 零依赖计算器",
+      "edition_badge": "Edition {version} · {bfe_version}",
+      "title_prefix": "《",
+      "title_highlight": "从零到一",
+      "title_main": "理解 AI Benchmark》",
+      "subtitle_primary": "定量分析、能力分级与评测设计",
+      "subtitle_secondary": "Understanding AI Benchmarks: Quantitative Analysis, Capability Grading & Evaluation Design",
+      "projects_heading": "源自 8 大一线评测平台、标尺与环境代码仓的实战沉淀",
+      "projects_sub": "Task · Harness · Verifier · Living Database",
+      "projects": [
+        {
+          "name": "Benchmark Radar",
+          "role": "Lead Author · HF #1",
+          "accent": "sky",
+          "desc": "动态追踪 42 个公开数据源、38,904 个去重评测实体与 15,961 条带协议标签分数 (arXiv:2609.11115)"
+        },
+        {
+          "name": "Benchmarks' First Exam",
+          "role": "Lead Author · BFE 1.1",
+          "accent": "sky",
+          "desc": "建立 L0–L12 十三级能力标尺，系统普查 33,735 条记录与 121 份前沿模型卡 (arXiv:2612.02337)"
+        },
+        {
+          "name": "ESM-Bench",
+          "role": "Lead · 107 Tasks",
+          "accent": "teal",
+          "desc": "地球系统模式评测：揭露顶尖编程 Agent 在真实物理守恒与大型 Fortran 下匹配率 <20%"
+        },
+        {
+          "name": "Noah-MP-Bench",
+          "role": "Lead & AAAI-27",
+          "accent": "teal",
+          "desc": "陆面过程能量与水分守恒检验（含 ResearchClawBench 科研任务），拦截表面跑通的假阳性"
+        },
+        {
+          "name": "Terminal-Bench Science",
+          "role": "Code Contributor",
+          "accent": "indigo",
+          "desc": "大气/水文/海洋容器化科学工作流：零信任沙箱封堵参考二进制泄漏、外网与容差漏洞"
+        },
+        {
+          "name": "ASI-Bench",
+          "role": "Core Contributor",
+          "accent": "indigo",
+          "desc": "编写地球科学任务并加固判分器效度；实测撤除人类分步方法指导后模型得分 50.9 → 26.6"
+        },
+        {
+          "name": "ScienceIDE",
+          "role": "Core Author · HF #1",
+          "accent": "amber",
+          "desc": "64 个上游科学代码仓 + 85 道难题：重编译科学代码并核验数值物理输出，防止 RL 奖励作弊"
+        },
+        {
+          "name": "MatrAIx",
+          "role": "Core · Nature Rev.",
+          "accent": "amber",
+          "desc": "83 亿智能体世界仿真：构建 vLLM 合成画像管线，经严格模式校验、锚定与去重提取 38,000 零重叠画像"
+        }
+      ],
+      "quote_lead": "为什么要开源这本书？",
+      "quote_body": "发布会柱状图很少造假，真正弯曲变形的是那把尺子。把写任务、搭沙箱、修判分器交过的学费，沉淀为 14 章第一性原理推演 + 10 个零依赖 Python 定量计算子命令。",
+      "stats_heading": "全量实证审计揭示的四大核心真相",
+      "stats_sub": "Benchmark Radar + BFE 1.1 Empirical Findings",
+      "stats": [
+        {
+          "num": "38,904",
+          "accent": "sky",
+          "cap": "Benchmark Radar 实时追踪去重评测实体（42 个公开数据源）"
+        },
+        {
+          "num": "15.0→3.8m",
+          "accent": "teal",
+          "cap": "静态评测中位半衰期暴跌 75%；8 大近满分榜首同协议 0/8 复现"
+        },
+        {
+          "num": "+21.9 pp",
+          "accent": "amber",
+          "cap": "未校准 LLM 裁判虚高偏差；Agent 自编 Lean 规约漏写 25.5%"
+        },
+        {
+          "num": "1 / 4,631",
+          "accent": "rose",
+          "cap": "普查定级记录中真正检验运行前未知答案（L9–L12）"
+        }
+      ],
+      "ladder_heading": "BFE 1.1 · L0–L12 十三级能力标尺与实证分布",
+      "ladder_sub": "33,735 Records · 121 Model Cards",
+      "bands": [
+        {
+          "badge": "第 1 档 L0–L2",
+          "band_class": "b1",
+          "title": "单一已知答案（考场答题）",
+          "levels": "L0 检索 · L1 小测 · L2 专家题",
+          "share": "74.0% 新发 / 90.4% 目录"
+        },
+        {
+          "badge": "第 2 档 L3–L5",
+          "band_class": "b2",
+          "title": "真实环境中工作（交互执行）",
+          "levels": "L3 真实编程 · L4 长程智能体任务 · L5 完整工作",
+          "share": "18.5% 新发 / 36.1% 模型卡"
+        },
+        {
+          "badge": "第 3 档 L6–L8",
+          "band_class": "b3",
+          "title": "已知结论的科研与元检验",
+          "levels": "L6 检验测试 · L7 复现研究 · L8 自我改进",
+          "share": "7.5% 新发 / 3.0% 模型卡"
+        },
+        {
+          "badge": "第 4 档 L9–L12",
+          "band_class": "b4",
+          "title": "运行前世上无人知晓答案",
+          "levels": "L9 开放问题 · L10 实时预测 · L11 品味与判断 · L12 提出问题",
+          "share": "仅 1/4,631 (0.2% 引用)"
+        }
+      ],
+      "pillars": [
+        "五层测量栈 y=f(Model,D,S,H,V,M,t)",
+        "配对 McNemar 省 2.7× 样本",
+        "pass@k vs pass^k 成本—延迟前沿",
+        "Rogan-Gladen 裁判偏差校准",
+        "O(T²) 轨迹湖 118× 树前缀压缩",
+        "14 项发布门禁与 IRT 错题排障"
+      ],
+      "author_name": "Koutian Wu",
+      "author_affil": "UT Austin · Benchmark Radar",
+      "links": [
+        "github.com/ktwu01/ai-benchmark-book",
+        "ktwu01.github.io/ai-benchmark-book/zh-CN/",
+        "benchmark-radar.org"
+      ]
+    },
+    "en": {
+      "html_lang": "en",
+      "kicker": "OPEN-SOURCE MONOGRAPH · APACHE-2.0 · 14 CHAPTERS (EN / ZH / ARXIV) + PYTHON CALCULATORS",
+      "edition_badge": "Edition {version} · {bfe_version}",
+      "title_prefix": "",
+      "title_highlight": "Understanding",
+      "title_main": " AI Benchmarks",
+      "subtitle_primary": "From Zero to One: Quantitative Analysis, Capability Grading & Evaluation Design",
+      "subtitle_secondary": "《从零到一理解 AI Benchmark》 · Psychometrics, Adversarial Harnesses & Production Trace Flywheels",
+      "projects_heading": "FIRSTHAND CODE ACROSS 8 EVALUATION SYSTEMS & ENVIRONMENTS",
+      "projects_sub": "Task · Harness · Verifier · Living Database",
+      "projects": [
+        {
+          "name": "Benchmark Radar",
+          "role": "Lead Author · HF #1",
+          "accent": "sky",
+          "desc": "Living database & search engine tracking 38,904 discovery artifacts across 42 sources & 15,961 tagged scores"
+        },
+        {
+          "name": "Benchmarks' First Exam",
+          "role": "Lead Author · BFE 1.1",
+          "accent": "sky",
+          "desc": "13-level capability scale (L0–L12) auditing 33,735 frozen records & 121 frontier model cards (arXiv:2612.02337)"
+        },
+        {
+          "name": "ESM-Bench",
+          "role": "Lead · 107 Tasks",
+          "accent": "teal",
+          "desc": "Earth System Model benchmark exposing <20% exact match in coding agents on physical validity & Fortran code"
+        },
+        {
+          "name": "Noah-MP-Bench",
+          "role": "Lead & AAAI-27",
+          "accent": "teal",
+          "desc": "Land-surface energy & water conservation benchmark (plus ResearchClawBench task) catching false-positive runs"
+        },
+        {
+          "name": "Terminal-Bench Science",
+          "role": "Code Contributor",
+          "accent": "indigo",
+          "desc": "Containerized atmospheric, hydrology & ocean workflows hardened against binary leaks, egress & loose tolerances"
+        },
+        {
+          "name": "ASI-Bench",
+          "role": "Core Contributor",
+          "accent": "indigo",
+          "desc": "Authored Earth Science tasks & scorer-validity checks; withdrawing human guidance drops scores 50.9 → 26.6"
+        },
+        {
+          "name": "ScienceIDE",
+          "role": "Core Author · HF #1",
+          "accent": "amber",
+          "desc": "64 upstream scientific codebases & 85 hard tasks: recompiling physics outputs prevents RL reward hacking"
+        },
+        {
+          "name": "MatrAIx",
+          "role": "Core · Nature Rev.",
+          "accent": "amber",
+          "desc": "Simulating 8.3B Persona Agents: vLLM synthetic persona pipeline with schema grounding & 38,000 zero-overlap personas"
+        }
+      ],
+      "quote_lead": "Why open-source this monograph?",
+      "quote_body": "Leaderboard bar charts rarely lie about arithmetic—the ruler itself is bent. This book distills hard-won task, harness, and verifier lessons into 14 quantitative chapters + 10 zero-dependency Python CLI estimators.",
+      "stats_heading": "FOUR EMPIRICAL FINDINGS FROM BENCHMARK RADAR & BFE 1.1",
+      "stats_sub": "Reproducible Quantitative Audits",
+      "stats": [
+        {
+          "num": "38,904",
+          "accent": "sky",
+          "cap": "Distinct evaluation artifacts tracked live in Benchmark Radar (42 sources)"
+        },
+        {
+          "num": "15.0→3.8m",
+          "accent": "teal",
+          "cap": "Static benchmark median half-life (-75%); 0/8 near-ceiling repeats under fixed protocols"
+        },
+        {
+          "num": "+21.9 pp",
+          "accent": "amber",
+          "cap": "Uncalibrated LLM-judge bias on weak models; 25.5% omitted clauses in self-authored Lean specs"
+        },
+        {
+          "num": "1 / 4,631",
+          "accent": "rose",
+          "cap": "Levelled census benchmarks testing answers unknown to anyone at run start (L9–L12)"
+        }
+      ],
+      "ladder_heading": "BENCHMARKS' FIRST EXAM (BFE 1.1) · L0–L12 CAPABILITY LADDER",
+      "ladder_sub": "33,735 Records · 121 Model Cards",
+      "bands": [
+        {
+          "badge": "Band 1 · L0–L2",
+          "band_class": "b1",
+          "title": "Single Known Answer (Exams)",
+          "levels": "L0 Retrieval · L1 Quiz questions · L2 Expert-level questions",
+          "share": "74.0% New / 90.4% Catalog"
+        },
+        {
+          "badge": "Band 2 · L3–L5",
+          "band_class": "b2",
+          "title": "Work in Stateful Environments",
+          "levels": "L3 Real coding work · L4 Long agent tasks · L5 Whole jobs",
+          "share": "18.5% New / 36.1% Cards"
+        },
+        {
+          "badge": "Band 3 · L6–L8",
+          "band_class": "b3",
+          "title": "Known-Outcome Research & Meta",
+          "levels": "L6 Testing the tests · L7 Reproducing research · L8 Self-improvement",
+          "share": "7.5% New / 3.0% Cards"
+        },
+        {
+          "badge": "Band 4 · L9–L12",
+          "band_class": "b4",
+          "title": "Unknown at Run Start",
+          "levels": "L9 Open problems · L10 Live forecasting · L11 Taste & judgment · L12 Problem formulation",
+          "share": "1/4,631 (0.2% Mentions)"
+        }
+      ],
+      "pillars": [
+        "5-Layer Stack y=f(Model,D,S,H,V,M,t)",
+        "Paired McNemar (2.7× Sample Savings)",
+        "pass@k vs pass^k Cost-Latency Frontiers",
+        "Rogan-Gladen Judge Calibration",
+        "O(T²) Trace Packing (118× Compression)",
+        "14-Point Gate & IRT Bug Triage"
+      ],
+      "author_name": "Koutian Wu",
+      "author_affil": "UT Austin · Benchmark Radar",
+      "links": [
+        "github.com/ktwu01/ai-benchmark-book",
+        "ktwu01.github.io/ai-benchmark-book",
+        "benchmark-radar.org"
+      ]
+    }
+  }
+}
