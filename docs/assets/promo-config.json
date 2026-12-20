@@ -6,16 +6,14 @@
     "repo_short": "ai-benchmark-book.com",
     "qr_url": "https://github.com/ktwu01/ai-benchmark-book",
     "readers_logos": [
-      {"file": "openai.svg", "alt": "OpenAI", "height_px": 19},
+      {"file": "openai.svg", "alt": "OpenAI", "height_px": 20},
       {"file": "anthropic.svg", "alt": "Anthropic", "height_px": 15},
-      {"file": "google.svg", "alt": "Google", "height_px": 19},
-      {"file": "nvidia.svg", "alt": "NVIDIA", "height_px": 18},
-      {"file": "meta.svg", "alt": "Meta", "height_px": 17},
-      {"file": "harvard.svg", "alt": "Harvard", "height_px": 20},
-      {"file": "mit.svg", "alt": "MIT", "height_px": 17},
-      {"file": "cmu.svg", "alt": "Carnegie Mellon", "height_px": 19},
-      {"file": "berkeley.svg", "alt": "UC Berkeley", "height_px": 19},
-      {"file": "tsinghua.svg", "alt": "Tsinghua", "height_px": 21}
+      {"file": "google.svg", "alt": "Google", "height_px": 20},
+      {"file": "nvidia.svg", "alt": "NVIDIA", "height_px": 19},
+      {"file": "meta.svg", "alt": "Meta", "height_px": 18},
+      {"file": "harvard.svg", "alt": "Harvard", "height_px": 21},
+      {"file": "mit.svg", "alt": "MIT", "height_px": 18},
+      {"file": "tsinghua.svg", "alt": "Tsinghua", "height_px": 22}
     ]
   },
   "locales": {

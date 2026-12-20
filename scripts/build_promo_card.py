@@ -304,10 +304,16 @@ def _qr_matrix(payload_str: str) -> list[list[int]]:
     return best_mat
 
 
-def make_qr_svg(url: str, *, pixel_size: int = 86, dark_color: str = "#091122") -> str:
+def make_qr_svg(
+    url: str,
+    *,
+    pixel_size: int = 108,
+    dark_color: str = "#091122",
+    bg_color: str | None = "#ffffff",
+) -> str:
     mat = _qr_matrix(url)
     n = len(mat)
-    quiet = 2
+    quiet = 2 if bg_color else 0
     total = n + 2 * quiet
     rects: list[str] = []
     for r, row in enumerate(mat):
@@ -315,10 +321,11 @@ def make_qr_svg(url: str, *, pixel_size: int = 86, dark_color: str = "#091122") 
             if val:
                 rects.append(f'<rect x="{c + quiet}" y="{r + quiet}" width="1" height="1"/>')
     inner = "".join(rects)
+    bg_rect = f'<rect width="{total}" height="{total}" rx="2.2" fill="{bg_color}"/>' if bg_color else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" '
         f'width="{pixel_size}" height="{pixel_size}" shape-rendering="crispEdges" aria-label="GitHub QR">'
-        f'<rect width="{total}" height="{total}" fill="#ffffff"/>'
+        f"{bg_rect}"
         f'<g fill="{dark_color}">{inner}</g>'
         f"</svg>"
     )
@@ -445,7 +452,9 @@ def render_poster_html(
     h = int(meta.get("height_px", 1200))
     repo_short = str(meta.get("repo_short", "github.com/ktwu01/ai-benchmark-book"))
     qr_url = str(meta.get("qr_url", "https://github.com/ktwu01/ai-benchmark-book"))
-    qr_svg = make_qr_svg(qr_url, pixel_size=80)
+    qr_bg = "#ffffff" if theme_name == "dark" else None
+    qr_size = 108 if theme_name == "dark" else 104
+    qr_svg = make_qr_svg(qr_url, pixel_size=qr_size, bg_color=qr_bg)
 
     is_zh = loc.get("html_lang", "").startswith("zh")
     title_margin = "-10px" if loc.get("title_prefix") == "《" else "0px"
@@ -681,11 +690,11 @@ def render_poster_html(
   }}
   .readers-strip {{
     width: 828px;
-    height: 36px;
+    height: 38px;
     background: #ffffff;
     border: 1px solid {t['panel_border']};
     border-radius: 10px;
-    padding: 0 16px;
+    padding: 0 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -801,21 +810,24 @@ def render_poster_html(
     white-space: nowrap;
   }}
 
-  /* Bottom CTA Bar: ONLY GitHub link + Scannable GitHub QR Code (+ Author & benchmark-radar.org) */
-  .cta-bar {{
+  /* Bottom Footer Row: Author/Domain Box on Left + Standalone Unframed Large GitHub QR on Right */
+  .footer-row {{
     width: 828px;
-    height: 96px;
-    background: {t['cta_bg']};
-    border: 1.5px solid {t['cta_border']};
-    border-radius: 14px;
-    padding: 8px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 22px;
   }}
-  .cta-left {{
+  .cta-bar {{
+    flex: 1;
+    height: 104px;
+    background: {t['cta_bg']};
+    border: 1.5px solid {t['cta_border']};
+    border-radius: 14px;
+    padding: 10px 20px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 4px;
   }}
   .author-line {{
@@ -835,7 +847,7 @@ def render_poster_html(
   }}
   .repo-url {{
     font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
     color: {t['repo_url_color']};
     letter-spacing: -0.01em;
@@ -846,21 +858,14 @@ def render_poster_html(
     color: {t['text_secondary']};
     white-space: nowrap;
   }}
-  .qr-wrap {{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }}
-  .qr-box {{
-    width: 84px;
-    height: 84px;
-    background: #ffffff;
-    border: 1px solid {t['qr_card_border']};
-    border-radius: 8px;
-    padding: 2px;
+  .qr-standalone {{
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+  }}
+  .qr-standalone svg {{
+    display: block;
   }}
 </style>
 </head>
@@ -911,15 +916,13 @@ def render_poster_html(
       </div>
     </div>
 
-    <div class="cta-bar">
-      <div class="cta-left">
+    <div class="footer-row">
+      <div class="cta-bar">
         <div class="author-line">{esc(loc['author_name'])}<span class="dot">·</span><span class="org">{esc(loc['author_affil'])}</span></div>
         <div class="repo-url">{esc(repo_short)}</div>
         <div class="cta-hint">{esc(loc['cta_hint'])}</div>
       </div>
-      <div class="qr-wrap">
-        <div class="qr-box">{qr_svg}</div>
-      </div>
+      <div class="qr-standalone">{qr_svg}</div>
     </div>
   </div>
 </body>
