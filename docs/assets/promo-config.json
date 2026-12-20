@@ -3,14 +3,13 @@
     "width_px": 900,
     "height_px": 1200,
     "scale": 2,
-    "version": "v0.2.0",
-    "bfe_version": "BFE 1.1"
+    "repo_short": "github.com/ktwu01/ai-benchmark-book",
+    "qr_url": "https://github.com/ktwu01/ai-benchmark-book"
   },
   "locales": {
     "zh": {
       "html_lang": "zh-CN",
-      "kicker": "开源 AI 评测工程专著 · Apache-2.0 · 14 章中英双语 PDF + arXiv + 零依赖计算器",
-      "edition_badge": "Edition {version} · {bfe_version}",
+      "brand_tag": "benchmark-radar.org",
       "title_prefix": "《",
       "title_highlight": "从零到一",
       "title_main": "理解 AI Benchmark》",
@@ -69,9 +68,7 @@
         }
       ],
       "quote_lead": "为什么要开源这本书？",
-      "quote_body": "发布会柱状图很少造假，真正弯曲变形的是那把尺子。把写任务、搭沙箱、修判分器交过的学费，沉淀为 14 章第一性原理推演 + 10 个零依赖 Python 定量计算子命令。",
-      "stats_heading": "全量实证审计揭示的四大核心真相",
-      "stats_sub": "Benchmark Radar + BFE 1.1 Empirical Findings",
+      "quote_body": "发布会柱状图很少造假，真正弯曲变形的是那把尺子。把亲手写任务、搭沙箱、修判分器交过的学费，沉淀为一套从第一性原理出发、人人可复现的开源评测工程方法论。",
       "stats": [
         {
           "num": "38,904",
@@ -135,17 +132,13 @@
         "14 项发布门禁与 IRT 错题排障"
       ],
       "author_name": "Koutian Wu",
-      "author_affil": "UT Austin · Benchmark Radar",
-      "links": [
-        "github.com/ktwu01/ai-benchmark-book",
-        "ktwu01.github.io/ai-benchmark-book/zh-CN/",
-        "benchmark-radar.org"
-      ]
+      "author_affil": "benchmark-radar.org",
+      "cta_hint": "长按或扫码打开 GitHub 开源仓库 · 免费在线阅读全书与下载 PDF",
+      "qr_caption": "扫码直达 GitHub"
     },
     "en": {
       "html_lang": "en",
-      "kicker": "OPEN-SOURCE MONOGRAPH · APACHE-2.0 · 14 CHAPTERS (EN / ZH / ARXIV) + PYTHON CALCULATORS",
-      "edition_badge": "Edition {version} · {bfe_version}",
+      "brand_tag": "benchmark-radar.org",
       "title_prefix": "",
       "title_highlight": "Understanding",
       "title_main": " AI Benchmarks",
@@ -203,10 +196,8 @@
           "desc": "Simulating 8.3B Persona Agents: vLLM synthetic persona pipeline with schema grounding & 38,000 zero-overlap personas"
         }
       ],
-      "quote_lead": "Why open-source this monograph?",
-      "quote_body": "Leaderboard bar charts rarely lie about arithmetic—the ruler itself is bent. This book distills hard-won task, harness, and verifier lessons into 14 quantitative chapters + 10 zero-dependency Python CLI estimators.",
-      "stats_heading": "FOUR EMPIRICAL FINDINGS FROM BENCHMARK RADAR & BFE 1.1",
-      "stats_sub": "Reproducible Quantitative Audits",
+      "quote_lead": "Why open-source this book?",
+      "quote_body": "Leaderboard bar charts rarely lie about arithmetic—the ruler itself is bent. This open-source book distills hard-won task, harness, and verifier lessons into a reproducible first-principles discipline.",
       "stats": [
         {
           "num": "38,904",
@@ -270,12 +261,9 @@
         "14-Point Gate & IRT Bug Triage"
       ],
       "author_name": "Koutian Wu",
-      "author_affil": "UT Austin · Benchmark Radar",
-      "links": [
-        "github.com/ktwu01/ai-benchmark-book",
-        "ktwu01.github.io/ai-benchmark-book",
-        "benchmark-radar.org"
-      ]
+      "author_affil": "benchmark-radar.org",
+      "cta_hint": "Scan QR code to open the GitHub repository · Free web book & full PDF",
+      "qr_caption": "Scan for GitHub"
     }
   }
 }

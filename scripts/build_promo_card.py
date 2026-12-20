@@ -1,25 +1,17 @@
 #!/usr/bin/env python3
 """Reusable 3:4 vertical promotional poster generator for ai-benchmark-book.
 
-Reads all text, cards, stats, BFE bands, and version metadata from an editable
-JSON file (`docs/assets/promo-config.json`) so you can update copy, titles,
-or numbers without touching Python code.
-
-Outputs 4 Retina 3:4 vertical posters (1800x2400 px by default):
-  - docs/assets/promo-zh-dark.png   (Chinese · Dark theme)
-  - docs/assets/promo-zh-light.png  (Chinese · White/Light theme)
-  - docs/assets/promo-en-dark.png   (English · Dark theme)
-  - docs/assets/promo-en-light.png  (English · White/Light theme)
-
-Usage examples:
-  # Regenerate all 4 posters from docs/assets/promo-config.json
-  python3 scripts/build_promo_card.py
-
-  # Override version badge or build a single variant
-  python3 scripts/build_promo_card.py --set-version v0.3.0 --lang zh --theme light
-
-  # Export standalone HTML files for live editing/preview in any browser
-  python3 scripts/build_promo_card.py --export-html
+Zero third-party Python package dependencies required:
+  - Reads all text, project cards, stats, BFE bands, and GitHub URL/QR target
+    from `docs/assets/promo-config.json`.
+  - Includes a built-in pure-Python ISO/IEC 18004 QR Code (ECC-M) vector SVG
+    encoder so changing `"qr_url"` in `promo-config.json` automatically mints a
+    fresh, crisp vector QR code without installing any pip packages.
+  - Renders 4 Retina 3:4 vertical posters (1800x2400 px):
+      * docs/assets/promo-zh-dark.png
+      * docs/assets/promo-zh-light.png
+      * docs/assets/promo-en-dark.png
+      * docs/assets/promo-en-light.png
 """
 
 from __future__ import annotations
@@ -38,6 +30,302 @@ DEFAULT_CONFIG = ROOT / "docs" / "assets" / "promo-config.json"
 DEFAULT_OUT_DIR = ROOT / "docs" / "assets"
 BUILD_DIR = ROOT / "build" / "promo-cards"
 
+# ---------------------------------------------------------------------------
+# Pure-Python ISO/IEC 18004 QR Code Matrix Generator (Byte Mode, ECC Level M)
+# Supports Versions 1..6 (up to 106 UTF-8 bytes at ECC-M).
+# ---------------------------------------------------------------------------
+
+# (version): (total_data_codewords, ec_codewords_per_block, num_blocks, alignment_centers)
+_QR_V_M: dict[int, tuple[int, int, int, tuple[int, ...]]] = {
+    1: (16, 10, 1, ()),
+    2: (28, 16, 1, (6, 18)),
+    3: (44, 26, 1, (6, 22)),
+    4: (64, 18, 2, (6, 26)),
+    5: (86, 24, 2, (6, 30)),
+    6: (108, 16, 4, (6, 34)),
+}
+
+
+def _gf_tables() -> tuple[list[int], list[int]]:
+    exp = [0] * 512
+    log = [0] * 256
+    x = 1
+    for i in range(255):
+        exp[i] = x
+        log[x] = i
+        x <<= 1
+        if x & 0x100:
+            x ^= 0x11D
+    for i in range(255, 512):
+        exp[i] = exp[i - 255]
+    return exp, log
+
+
+_GF_EXP, _GF_LOG = _gf_tables()
+
+
+def _gf_mul(a: int, b: int) -> int:
+    if a == 0 or b == 0:
+        return 0
+    return _GF_EXP[_GF_LOG[a] + _GF_LOG[b]]
+
+
+def _rs_generator(degree: int) -> list[int]:
+    g = [1]
+    for i in range(degree):
+        nxt = [0] * (len(g) + 1)
+        factor = _GF_EXP[i]
+        for j, coeff in enumerate(g):
+            nxt[j] ^= coeff
+            nxt[j + 1] ^= _gf_mul(coeff, factor)
+        g = nxt
+    return g
+
+
+def _rs_encode(data: list[int], ec_len: int) -> list[int]:
+    gen = _rs_generator(ec_len)
+    rem = [0] * ec_len
+    for byte in data:
+        factor = byte ^ rem[0]
+        rem = rem[1:] + [0]
+        for i in range(ec_len):
+            rem[i] ^= _gf_mul(gen[i + 1], factor)
+    return rem
+
+
+def _qr_matrix(payload_str: str) -> list[list[int]]:
+    raw = payload_str.encode("utf-8")
+    ver = next((v for v, (cap, _, _, _) in _QR_V_M.items() if len(raw) + 2 <= cap), 0)
+    if ver == 0:
+        raise ValueError(f"QR URL too long ({len(raw)} bytes; max 106 bytes)")
+    data_cap, ec_per_blk, num_blks, aligns = _QR_V_M[ver]
+
+    # Encode Byte-mode bit stream (mode=0100, 8-bit length)
+    bits: list[int] = [0, 1, 0, 0]
+    for shift in range(7, -1, -1):
+        bits.append((len(raw) >> shift) & 1)
+    for b in raw:
+        for shift in range(7, -1, -1):
+            bits.append((b >> shift) & 1)
+    max_bits = data_cap * 8
+    bits.extend([0] * min(4, max_bits - len(bits)))
+    while len(bits) % 8 != 0:
+        bits.append(0)
+    codewords = [
+        sum(bits[i + k] << (7 - k) for k in range(8)) for i in range(0, len(bits), 8)
+    ]
+    pad_seq = (0xEC, 0x11)
+    idx = 0
+    while len(codewords) < data_cap:
+        codewords.append(pad_seq[idx % 2])
+        idx += 1
+
+    # Split blocks & compute Reed-Solomon EC codewords
+    blk_len = data_cap // num_blks
+    data_blocks = [codewords[i * blk_len : (i + 1) * blk_len] for i in range(num_blks)]
+    ec_blocks = [_rs_encode(blk, ec_per_blk) for blk in data_blocks]
+
+    interleaved: list[int] = []
+    for col in range(blk_len):
+        for b in range(num_blks):
+            interleaved.append(data_blocks[b][col])
+    for col in range(ec_per_blk):
+        for b in range(num_blks):
+            interleaved.append(ec_blocks[b][col])
+
+    stream_bits: list[int] = []
+    for cw in interleaved:
+        for shift in range(7, -1, -1):
+            stream_bits.append((cw >> shift) & 1)
+    # Remainder bits (7 for V2..V6, 0 for V1)
+    if ver >= 2:
+        stream_bits.extend([0] * 7)
+
+    size = 17 + 4 * ver
+    grid: list[list[int | None]] = [[None] * size for _ in range(size)]
+    is_func = [[False] * size for _ in range(size)]
+
+    def set_fn(r: int, c: int, val: int) -> None:
+        grid[r][c] = val
+        is_func[r][c] = True
+
+    def place_finder(top: int, left: int) -> None:
+        for dr in range(-1, 8):
+            for dc in range(-1, 8):
+                r, c = top + dr, left + dc
+                if 0 <= r < size and 0 <= c < size:
+                    if 0 <= dr <= 6 and 0 <= dc <= 6:
+                        on = (
+                            dr in (0, 6)
+                            or dc in (0, 6)
+                            or (2 <= dr <= 4 and 2 <= dc <= 4)
+                        )
+                        set_fn(r, c, 1 if on else 0)
+                    else:
+                        set_fn(r, c, 0)
+
+    place_finder(0, 0)
+    place_finder(0, size - 7)
+    place_finder(size - 7, 0)
+
+    # Alignment patterns
+    for ar in aligns:
+        for ac in aligns:
+            if (ar == 6 and ac == 6) or (ar == 6 and ac == size - 7) or (ar == size - 7 and ac == 6):
+                continue
+            for dr in range(-2, 3):
+                for dc in range(-2, 3):
+                    on = max(abs(dr), abs(dc)) in (0, 2)
+                    set_fn(ar + dr, ac + dc, 1 if on else 0)
+
+    # Timing patterns & dark module
+    for i in range(8, size - 8):
+        if not is_func[6][i]:
+            set_fn(6, i, 1 if i % 2 == 0 else 0)
+        if not is_func[i][6]:
+            set_fn(i, 6, 1 if i % 2 == 0 else 0)
+    set_fn(size - 8, 8, 1)
+
+    # Reserve format info slots
+    for i in range(9):
+        if i != 6:
+            if not is_func[8][i]:
+                set_fn(8, i, 0)
+            if not is_func[i][8]:
+                set_fn(i, 8, 0)
+    for i in range(8):
+        set_fn(8, size - 1 - i, 0)
+        if i < 7:
+            set_fn(size - 1 - i, 8, 0)
+
+    # Zigzag data placement
+    bit_i = 0
+    upward = True
+    col = size - 1
+    while col > 0:
+        if col == 6:
+            col -= 1
+        rows = range(size - 1, -1, -1) if upward else range(size)
+        for r in rows:
+            for dc in (0, -1):
+                c = col + dc
+                if not is_func[r][c]:
+                    grid[r][c] = stream_bits[bit_i] if bit_i < len(stream_bits) else 0
+                    bit_i += 1
+        upward = not upward
+        col -= 2
+
+    def write_format(mat: list[list[int]], mask_id: int) -> None:
+        # ECC Level M = 00
+        fmt_data = (0b00 << 3) | mask_id
+        rem = fmt_data << 10
+        for shift in range(4, -1, -1):
+            if rem & (1 << (shift + 10)):
+                rem ^= 0x537 << shift
+        fmt = ((fmt_data << 10) | rem) ^ 0x5412
+        fbits = [(fmt >> i) & 1 for i in range(15)]  # LSB..MSB
+
+        coords_a = [
+            (8, 0), (8, 1), (8, 2), (8, 3), (8, 4), (8, 5), (8, 7), (8, 8),
+            (7, 8), (5, 8), (4, 8), (3, 8), (2, 8), (1, 8), (0, 8),
+        ]
+        for idx_f, (r, c) in enumerate(coords_a):
+            mat[r][c] = fbits[14 - idx_f]
+        for idx_f in range(7):
+            mat[size - 1 - idx_f][8] = fbits[14 - idx_f]
+        for idx_f in range(7, 15):
+            mat[8][size - 15 + idx_f] = fbits[14 - idx_f]
+
+    def mask_fn(mask_id: int, r: int, c: int) -> bool:
+        if mask_id == 0:
+            return (r + c) % 2 == 0
+        if mask_id == 1:
+            return r % 2 == 0
+        if mask_id == 2:
+            return c % 3 == 0
+        if mask_id == 3:
+            return (r + c) % 3 == 0
+        if mask_id == 4:
+            return (r // 2 + c // 3) % 2 == 0
+        if mask_id == 5:
+            return (r * c) % 2 + (r * c) % 3 == 0
+        if mask_id == 6:
+            return ((r * c) % 2 + (r * c) % 3) % 2 == 0
+        return ((r + c) % 2 + (r * c) % 3) % 2 == 0
+
+    def penalty(mat: list[list[int]]) -> int:
+        score = 0
+        for r in range(size):
+            run = 1
+            for c in range(1, size):
+                if mat[r][c] == mat[r][c - 1]:
+                    run += 1
+                    if run == 5:
+                        score += 3
+                    elif run > 5:
+                        score += 1
+                else:
+                    run = 1
+        for c in range(size):
+            run = 1
+            for r in range(1, size):
+                if mat[r][c] == mat[r - 1][c]:
+                    run += 1
+                    if run == 5:
+                        score += 3
+                    elif run > 5:
+                        score += 1
+                else:
+                    run = 1
+        for r in range(size - 1):
+            for c in range(size - 1):
+                v = mat[r][c]
+                if v == mat[r][c + 1] == mat[r + 1][c] == mat[r + 1][c + 1]:
+                    score += 3
+        return score
+
+    best_mat: list[list[int]] | None = None
+    best_pen = 10**9
+    for mid in range(8):
+        cand = [[int(grid[r][c] or 0) for c in range(size)] for r in range(size)]
+        for r in range(size):
+            for c in range(size):
+                if not is_func[r][c] and mask_fn(mid, r, c):
+                    cand[r][c] ^= 1
+        write_format(cand, mid)
+        p = penalty(cand)
+        if p < best_pen:
+            best_pen = p
+            best_mat = cand
+
+    assert best_mat is not None
+    return best_mat
+
+
+def make_qr_svg(url: str, *, pixel_size: int = 86, dark_color: str = "#091122") -> str:
+    mat = _qr_matrix(url)
+    n = len(mat)
+    quiet = 2
+    total = n + 2 * quiet
+    rects: list[str] = []
+    for r, row in enumerate(mat):
+        for c, val in enumerate(row):
+            if val:
+                rects.append(f'<rect x="{c + quiet}" y="{r + quiet}" width="1" height="1"/>')
+    inner = "".join(rects)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {total}" '
+        f'width="{pixel_size}" height="{pixel_size}" shape-rendering="crispEdges" aria-label="GitHub QR">'
+        f'<rect width="{total}" height="{total}" fill="#ffffff"/>'
+        f'<g fill="{dark_color}">{inner}</g>'
+        f"</svg>"
+    )
+
+
+# ---------------------------------------------------------------------------
+# Color Themes (Dark & White/Light)
+# ---------------------------------------------------------------------------
+
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
         "page_bg": "#070d1a",
@@ -47,12 +335,7 @@ THEMES: dict[str, dict[str, str]] = {
         "text_secondary": "#cbd5e1",
         "text_muted": "#94a3b8",
         "title_hl": "#38bdf8",
-        "kicker_bg": "rgba(56, 189, 248, 0.14)",
-        "kicker_border": "rgba(56, 189, 248, 0.42)",
-        "kicker_text": "#7dd3fc",
-        "pill_bg": "rgba(45, 212, 191, 0.14)",
-        "pill_border": "rgba(45, 212, 191, 0.42)",
-        "pill_text": "#5eead4",
+        "brand_text": "#7dd3fc",
         "panel_bg": "rgba(15, 23, 42, 0.78)",
         "panel_border": "rgba(148, 163, 184, 0.24)",
         "card_bg": "rgba(30, 41, 59, 0.78)",
@@ -84,9 +367,10 @@ THEMES: dict[str, dict[str, str]] = {
         "chip_bg": "rgba(51, 65, 85, 0.65)",
         "chip_border": "rgba(148, 163, 184, 0.26)",
         "chip_text": "#e2e8f0",
-        "footer_border": "rgba(148, 163, 184, 0.24)",
-        "link_text": "#7dd3fc",
-        "sep_text": "#475569",
+        "cta_bg": "rgba(15, 23, 42, 0.88)",
+        "cta_border": "rgba(56, 189, 248, 0.36)",
+        "repo_url_color": "#38bdf8",
+        "qr_card_border": "rgba(255, 255, 255, 0.25)",
     },
     "light": {
         "page_bg": "#ffffff",
@@ -96,12 +380,7 @@ THEMES: dict[str, dict[str, str]] = {
         "text_secondary": "#334155",
         "text_muted": "#64748b",
         "title_hl": "#0284c7",
-        "kicker_bg": "#eff6ff",
-        "kicker_border": "#bfdbfe",
-        "kicker_text": "#1d4ed8",
-        "pill_bg": "#f0fdfa",
-        "pill_border": "#99f6e4",
-        "pill_text": "#0f766e",
+        "brand_text": "#0284c7",
         "panel_bg": "#ffffff",
         "panel_border": "#cbd5e1",
         "card_bg": "#f8fafc",
@@ -133,9 +412,10 @@ THEMES: dict[str, dict[str, str]] = {
         "chip_bg": "#f1f5f9",
         "chip_border": "#cbd5e1",
         "chip_text": "#1e293b",
-        "footer_border": "#cbd5e1",
-        "link_text": "#0369a1",
-        "sep_text": "#94a3b8",
+        "cta_bg": "#ffffff",
+        "cta_border": "#93c5fd",
+        "repo_url_color": "#0284c7",
+        "qr_card_border": "#cbd5e1",
     },
 }
 
@@ -152,15 +432,13 @@ def render_poster_html(
     t = THEMES[theme_name]
     w = int(meta.get("width_px", 900))
     h = int(meta.get("height_px", 1200))
-    version = str(meta.get("version", "v0.2.0"))
-    bfe_version = str(meta.get("bfe_version", "BFE 1.1"))
+    repo_short = str(meta.get("repo_short", "github.com/ktwu01/ai-benchmark-book"))
+    qr_url = str(meta.get("qr_url", "https://github.com/ktwu01/ai-benchmark-book"))
+    qr_svg = make_qr_svg(qr_url, pixel_size=84)
 
-    edition_badge = str(loc["edition_badge"]).format(
-        version=version, bfe_version=bfe_version
-    )
     is_zh = loc.get("html_lang", "").startswith("zh")
     title_margin = "-10px" if loc.get("title_prefix") == "《" else "0px"
-    title_size = "36px" if is_zh else "38px"
+    title_size = "38px" if is_zh else "40px"
 
     projects_html: list[str] = []
     for p in loc["projects"]:
@@ -207,9 +485,6 @@ def render_poster_html(
     pillars_html = "\n".join(
         f'<span class="pillar-chip">{esc(chip)}</span>' for chip in loc["pillars"]
     )
-    links_html = '<span class="sep">|</span>'.join(
-        esc(link) for link in loc["links"]
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="{esc(loc.get('html_lang', 'en'))}">
@@ -238,7 +513,7 @@ def render_poster_html(
     position: relative;
     width: {w}px;
     height: {h}px;
-    padding: 30px 36px 24px 36px;
+    padding: 28px 36px 24px 36px;
     background: {t['canvas_bg']};
     display: flex;
     flex-direction: column;
@@ -253,40 +528,10 @@ def render_poster_html(
     background: linear-gradient(90deg, #0284c7 0%, #14b8a6 36%, #6366f1 70%, #f59e0b 100%);
   }}
 
-  /* Header */
+  /* Clean Header (No clutter pills or version numbers) */
   .header {{
     display: flex;
     flex-direction: column;
-  }}
-  .top-row {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }}
-  .kicker {{
-    display: inline-block;
-    padding: 4.5px 11px;
-    border-radius: 999px;
-    background: {t['kicker_bg']};
-    border: 1px solid {t['kicker_border']};
-    color: {t['kicker_text']};
-    font-size: 10.4px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }}
-  .edition-pill {{
-    display: inline-block;
-    padding: 4.5px 12px;
-    border-radius: 6px;
-    background: {t['pill_bg']};
-    border: 1px solid {t['pill_border']};
-    color: {t['pill_text']};
-    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 11.5px;
-    font-weight: 700;
-    white-space: nowrap;
   }}
   .book-title {{
     font-size: {title_size};
@@ -302,7 +547,7 @@ def render_poster_html(
   }}
   .book-sub-primary {{
     margin-top: 6px;
-    font-size: 15.5px;
+    font-size: 16px;
     color: {t['text_primary']};
     font-weight: 600;
     white-space: nowrap;
@@ -321,14 +566,14 @@ def render_poster_html(
     background: {t['panel_bg']};
     border: 1px solid {t['panel_border']};
     border-radius: 14px;
-    padding: 14px 16px;
+    padding: 13px 16px;
   }}
   .section-label {{
     font-size: 12px;
     font-weight: 700;
     color: {t['section_heading']};
     letter-spacing: 0.03em;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -345,11 +590,11 @@ def render_poster_html(
   .bench-grid {{
     display: flex;
     flex-wrap: wrap;
-    gap: 9px 12px;
+    gap: 8px 12px;
   }}
   .bench-card {{
     width: 391px;
-    height: 82px;
+    height: 80px;
     background: {t['card_bg']};
     border: 1px solid {t['card_border']};
     border-left: 3.5px solid {t['accent_sky']};
@@ -367,7 +612,7 @@ def render_poster_html(
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 3.5px;
     white-space: nowrap;
   }}
   .role-tag {{
@@ -387,14 +632,14 @@ def render_poster_html(
   }}
 
   .quote-strip {{
-    margin-top: 10px;
-    padding: 8.5px 12px;
+    margin-top: 9px;
+    padding: 8px 12px;
     border-radius: 9px;
     background: {t['quote_bg']};
     border: 1px solid {t['quote_border']};
     font-size: 11.4px;
     color: {t['quote_text']};
-    line-height: 1.44;
+    line-height: 1.42;
   }}
   .quote-strip strong {{
     color: {t['quote_lead']};
@@ -408,7 +653,7 @@ def render_poster_html(
   }}
   .stat-box {{
     width: 199.5px;
-    height: 98px;
+    height: 94px;
     background: {t['panel_bg']};
     border: 1px solid {t['panel_border']};
     border-radius: 12px;
@@ -428,7 +673,7 @@ def render_poster_html(
   .stat-cap {{
     margin-top: 5px;
     font-size: 10.6px;
-    line-height: 1.35;
+    line-height: 1.34;
     color: {t['text_secondary']};
   }}
 
@@ -436,13 +681,13 @@ def render_poster_html(
   .band-list {{
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6.5px;
   }}
   .band-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6.5px 11px;
+    padding: 6px 11px;
     border-radius: 8px;
     background: {t['card_bg']};
     border: 1px solid {t['card_border']};
@@ -494,13 +739,13 @@ def render_poster_html(
   .band-share.b4 {{ color: {t['b4_share']}; }}
 
   .pillars {{
-    margin-top: 10px;
+    margin-top: 9px;
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }}
   .pillar-chip {{
-    font-size: 10.5px;
+    font-size: 10.4px;
     font-weight: 500;
     color: {t['chip_text']};
     background: {t['chip_bg']};
@@ -510,45 +755,66 @@ def render_poster_html(
     white-space: nowrap;
   }}
 
-  /* Footer */
-  .footer {{
+  /* Bottom CTA Bar: ONLY GitHub link + Scannable GitHub QR Code (+ Author & benchmark-radar.org) */
+  .cta-bar {{
     width: 828px;
-    padding-top: 9px;
-    border-top: 1px solid {t['footer_border']};
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 11.2px;
-    white-space: nowrap;
-  }}
-  .footer-top {{
+    height: 104px;
+    background: {t['cta_bg']};
+    border: 1.5px solid {t['cta_border']};
+    border-radius: 14px;
+    padding: 10px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }}
-  .author {{
+  .cta-left {{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }}
+  .author-line {{
+    font-size: 13px;
     font-weight: 700;
     color: {t['text_primary']};
+    white-space: nowrap;
   }}
-  .author span {{
+  .author-line .dot {{
     color: {t['text_muted']};
-    font-weight: 400;
-    margin-left: 7px;
+    margin: 0 7px;
   }}
-  .footer-tag {{
+  .author-line .org {{
+    color: {t['brand_text']};
     font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 10.2px;
-    color: {t['text_muted']};
-  }}
-  .links {{
-    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
-    font-size: 10.8px;
-    color: {t['link_text']};
     font-weight: 700;
   }}
-  .links span.sep {{
-    color: {t['sep_text']};
-    margin: 0 8px;
+  .repo-url {{
+    font-family: "SF Mono", "Menlo", "PingFang SC", monospace;
+    font-size: 20px;
+    font-weight: 800;
+    color: {t['repo_url_color']};
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }}
+  .cta-hint {{
+    font-size: 11.2px;
+    color: {t['text_secondary']};
+    white-space: nowrap;
+  }}
+  .qr-wrap {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }}
+  .qr-box {{
+    width: 88px;
+    height: 88px;
+    background: #ffffff;
+    border: 1px solid {t['qr_card_border']};
+    border-radius: 8px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }}
 </style>
 </head>
@@ -557,10 +823,6 @@ def render_poster_html(
     <div class="accent-bar"></div>
 
     <div class="header">
-      <div class="top-row">
-        <div class="kicker">{esc(loc['kicker'])}</div>
-        <div class="edition-pill">{esc(edition_badge)}</div>
-      </div>
       <div class="book-title">{esc(loc.get('title_prefix', ''))}<span class="hl">{esc(loc['title_highlight'])}</span>{esc(loc['title_main'])}</div>
       <div class="book-sub-primary">{esc(loc['subtitle_primary'])}</div>
       <div class="book-sub-secondary">{esc(loc['subtitle_secondary'])}</div>
@@ -596,12 +858,15 @@ def render_poster_html(
       </div>
     </div>
 
-    <div class="footer">
-      <div class="footer-top">
-        <div class="author">{esc(loc['author_name'])}<span>The University of Texas at Austin · Benchmark Radar</span></div>
-        <div class="footer-tag">python3 calculations/calc.py book-examples</div>
+    <div class="cta-bar">
+      <div class="cta-left">
+        <div class="author-line">{esc(loc['author_name'])}<span class="dot">·</span><span class="org">{esc(loc['author_affil'])}</span></div>
+        <div class="repo-url">{esc(repo_short)}</div>
+        <div class="cta-hint">{esc(loc['cta_hint'])}</div>
       </div>
-      <div class="links">{links_html}</div>
+      <div class="qr-wrap">
+        <div class="qr-box">{qr_svg}</div>
+      </div>
     </div>
   </div>
 </body>
@@ -716,9 +981,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Color theme(s) to render (default: all).",
     )
     p.add_argument(
-        "--set-version",
+        "--qr-url",
         default=None,
-        help="Optional version override (e.g. --set-version v0.3.0).",
+        help="Optional override for the QR code target URL.",
     )
     p.add_argument(
         "--export-html",
@@ -732,8 +997,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     meta = dict(cfg.get("meta", {}))
-    if args.set_version:
-        meta["version"] = args.set_version
+    if args.qr_url:
+        meta["qr_url"] = args.qr_url
 
     width_px = int(meta.get("width_px", 900))
     height_px = int(meta.get("height_px", 1200))
