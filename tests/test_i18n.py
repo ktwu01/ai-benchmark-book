@@ -13,6 +13,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import build_pdf  # noqa: E402
 import check_i18n  # noqa: E402
+import site_seo  # noqa: E402
 
 HAS_DOCS_TOOLCHAIN = all(
     importlib.util.find_spec(mod) is not None
@@ -206,6 +207,88 @@ class TestMultiLanguageInfra(unittest.TestCase):
         errs = check_i18n.run_i18n_checks(repo)
         self.assertTrue(any("Missing 1 chapter file(s)" in e for e in errs), errs)
 
+    def test_stdlib_site_seo_enrichment_scholar_hreflang_jsonld_and_manifests(self) -> None:
+        """Pure-stdlib verification of Google Scholar tags, hreflang, JSON-LD, robots.txt, llms.txt, and sitemap.xml."""
+        repo = self._create_min_repo("seo-stdlib", include_zh=True)
+        site_dir = repo / "_site"
+        for rel in (
+            "index.html",
+            "pdfs/index.html",
+            "03-levels-of-benchmarks/index.html",
+            "zh-CN/index.html",
+            "zh-CN/pdfs/index.html",
+            "zh-CN/03-levels-of-benchmarks/index.html",
+        ):
+            p = site_dir / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(
+                "<!doctype html><html><head>"
+                '<meta name="description" content="generic">'
+                '<link rel="canonical" href="https://example.invalid/">'
+                "</head><body><article><h1>Sample Heading</h1><p>Sample paragraph body text over fifty characters long for fallback.</p></article></body></html>",
+                encoding="utf-8",
+            )
+        for pdf_name in ("AI-Benchmark-Book-arXiv.pdf", "AI-Benchmark-Book.pdf", "AI-Benchmark-Book-zh-CN.pdf"):
+            (site_dir / pdf_name).write_bytes(b"%PDF-1.4\n")
+
+        manifest = build_pdf.load_i18n_manifest(repo / "i18n" / "languages.json")
+        active_langs = build_pdf.get_active_languages(repo, manifest)
+        chapters_by_lang = {
+            "en": [(slug, en_t) for slug, en_t, _ in CANONICAL_14_SLUGS],
+            "zh-CN": [(slug, zh_t) for slug, _, zh_t in CANONICAL_14_SLUGS],
+        }
+        site_seo.enrich_built_site_seo(
+            root=repo,
+            site_dir=site_dir,
+            manifest=manifest,
+            active_langs=active_langs,
+            chapters_by_lang=chapters_by_lang,
+            staged_pdf_names={"AI-Benchmark-Book-arXiv.pdf", "AI-Benchmark-Book.pdf", "AI-Benchmark-Book-zh-CN.pdf"},
+        )
+
+        # 1. Root landing page carries exact arXiv Scholar tags, single canonical, hreflang, OG card, and Book JSON-LD
+        en_home = (site_dir / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(en_home.count('rel="canonical"'), 1)
+        self.assertEqual(en_home.count('name="description"'), 1)
+        self.assertIn(f'content="{site_seo.SCHOLAR_EN_TITLE}"', en_home)
+        self.assertIn('name="citation_author" content="Wu, Koutian"', en_home)
+        self.assertIn('name="citation_pdf_url" content="https://ai-benchmark-book.com/AI-Benchmark-Book-arXiv.pdf"', en_home)
+        self.assertIn('hreflang="zh-CN" href="https://ai-benchmark-book.com/zh-CN/"', en_home)
+        self.assertIn('hreflang="x-default" href="https://ai-benchmark-book.com/"', en_home)
+        self.assertIn('property="og:image" content="https://ai-benchmark-book.com/assets/og-card-en.png"', en_home)
+        import re as _re
+        m_ld = _re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', en_home, _re.DOTALL)
+        self.assertIsNotNone(m_ld)
+        ld_data = json.loads(m_ld.group(1))
+        self.assertEqual(ld_data["@graph"][0]["@type"], ["Book", "ScholarlyArticle"])
+        self.assertEqual(len(ld_data["@graph"][0]["hasPart"]), 14)
+
+        # 2. Chinese landing page carries zh-CN Scholar tags and og-card-zh.png
+        zh_home = (site_dir / "zh-CN" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'name="citation_title" content="{site_seo.SCHOLAR_ZH_TITLE}"', zh_home)
+        self.assertIn('name="citation_pdf_url" content="https://ai-benchmark-book.com/AI-Benchmark-Book-zh-CN.pdf"', zh_home)
+        self.assertIn('property="og:image" content="https://ai-benchmark-book.com/assets/og-card-zh.png"', zh_home)
+
+        # 3. Individual chapter pages omit citation_pdf_url (avoiding Scholar fragmentation) and carry Chapter JSON-LD
+        en_ch3 = (site_dir / "03-levels-of-benchmarks" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("citation_pdf_url", en_ch3)
+        self.assertIn('href="https://ai-benchmark-book.com/03-levels-of-benchmarks/"', en_ch3)
+        self.assertIn('hreflang="zh-CN" href="https://ai-benchmark-book.com/zh-CN/03-levels-of-benchmarks/"', en_ch3)
+        self.assertIn('"BreadcrumbList"', en_ch3)
+
+        # 4. OG card assets, robots.txt, llms.txt, and sitemap.xml exist and list hosted PDFs
+        self.assertTrue((site_dir / "assets" / "og-card-en.png").is_file())
+        self.assertTrue((site_dir / "assets" / "og-card-zh.png").is_file())
+        robots = (site_dir / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://ai-benchmark-book.com/sitemap.xml", robots)
+        llms = (site_dir / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("https://ai-benchmark-book.com/AI-Benchmark-Book-arXiv.pdf", llms)
+        self.assertIn("@misc{wu2026understandingaibenchmarks,", llms)
+        sitemap = (site_dir / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://ai-benchmark-book.com/AI-Benchmark-Book-arXiv.pdf", sitemap)
+        self.assertIn("https://ai-benchmark-book.com/llms.txt", sitemap)
+        self.assertIn('hreflang="zh-CN"', sitemap)
+
     @unittest.skipUnless(HAS_DOCS_TOOLCHAIN, "Requires mkdocs, PyYAML, and weasyprint")
     def test_end_to_end_bilingual_zh_cn_pdf_and_mkdocs_site(self) -> None:
         import build_site
@@ -246,6 +329,12 @@ class TestMultiLanguageInfra(unittest.TestCase):
             zh_pdfs_html = (site_dir / "zh-CN" / "pdfs" / "index.html").read_text(encoding="utf-8")
             self.assertIn("AI-Benchmark-Book-arXiv.pdf", zh_pdfs_html)
             self.assertIn("AI-Benchmark-Book-zh-CN.pdf", zh_pdfs_html)
+            self.assertIn("wu2026understandingaibenchmarks", zh_pdfs_html)
+            self.assertTrue((site_dir / "robots.txt").is_file())
+            self.assertTrue((site_dir / "llms.txt").is_file())
+            self.assertTrue((site_dir / "sitemap.xml").is_file())
+            self.assertTrue((site_dir / "assets" / "og-card-en.png").is_file())
+            self.assertTrue((site_dir / "assets" / "og-card-zh.png").is_file())
         finally:
             if old_tmpdir is None:
                 os.environ.pop("TMPDIR", None)

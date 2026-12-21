@@ -44,6 +44,10 @@ from build_pdf import (  # noqa: E402
     replace_inline_math,
     strip_github_nav,
 )
+from site_seo import (  # noqa: E402
+    build_editions_citation_markdown,
+    enrich_built_site_seo,
+)
 
 ALERT_TYPE_MAP: dict[str, str] = {
     "NOTE": "note",
@@ -456,6 +460,7 @@ def generate_pdfs_page(
             f'<iframe id="book-pdf-viewer" src="../{default_pdf}#view=FitH" '
             f'title="{html.escape(web["editions_title"])}"></iframe>',
             "</div>",
+            build_editions_citation_markdown(lang_code),
             "",
         ]
     )
@@ -552,6 +557,7 @@ def stage_and_build_site(
     # 3. Stage each active language into `_web/docs/<locale>/` and assemble its dynamic `nav`
     i18n_lang_configs: list[dict[str, Any]] = []
     alternate_entries: list[dict[str, str]] = []
+    chapters_by_lang: dict[str, list[tuple[str, str]]] = {}
 
     for lang_code, lang_cfg in active_langs:
         locale_dir = docs_root / lang_code
@@ -616,6 +622,7 @@ def stage_and_build_site(
             index_md = _synthesize_fallback_index(lang_cfg, chapter_entries)
 
         (locale_dir / "index.md").write_text(index_md, encoding="utf-8")
+        chapters_by_lang[lang_code] = chapter_entries
 
         # Localized `pdfs.md` (PDF & arXiv Editions)
         pdfs_md = generate_pdfs_page(lang_code, lang_cfg, manifest, staged_pdf_paths)
@@ -694,6 +701,17 @@ def stage_and_build_site(
     cname = str(manifest.get("cname", "")).strip()
     if cname:
         (out_site_dir / "CNAME").write_text(f"{cname}\n", encoding="utf-8")
+
+    # 5. Enrich built HTML pages with Google Scholar citation_* tags, hreflang,
+    #    OpenGraph / X cards, Schema.org JSON-LD, robots.txt, llms.txt, and sitemap.xml
+    enrich_built_site_seo(
+        root=root,
+        site_dir=out_site_dir,
+        manifest=manifest,
+        active_langs=active_langs,
+        chapters_by_lang=chapters_by_lang,
+        staged_pdf_names=staged_pdf_names,
+    )
     print(
         f"Built MkDocs site -> {out_site_dir} "
         f"(languages: {', '.join(code for code, _ in active_langs)}; "
