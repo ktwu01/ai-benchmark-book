@@ -697,7 +697,7 @@ def stage_and_build_site(
         env=env,
     )
 
-    (out_site_dir / "clarity.js").write_bytes((root / "scripts/clarity.js").read_bytes())
+    (out_site_dir / "clarity.js").write_bytes(Path(__file__).with_name("clarity.js").read_bytes())
     (out_site_dir / ".nojekyll").touch()
     cname = str(manifest.get("cname", "")).strip()
     if cname:
