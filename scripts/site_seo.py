@@ -913,6 +913,9 @@ def enrich_built_site_seo(
             for jline in jsonld_str.splitlines():
                 meta_lines.append(f"  {jline}")
             meta_lines.append("  </script>")
+            if html_path == site_dir / "index.html":
+                meta_lines.append('  <meta name="google-site-verification" content="Gy8m7AES1o1hoZYd3foXTz-lSrKT1pKOE3lxmX8gOAA" />')
+            meta_lines.append('  <script src="/clarity.js" defer></script>')
             meta_lines.append("  <!-- ai-benchmark-book-seo:end -->")
 
             injection = "\n".join(meta_lines) + "\n"
