@@ -24,14 +24,15 @@
 
 为了把这些经验整理成可复现的方法论，我将它们与 **Benchmark Radar** 和 **Benchmarks' First Exam** 的全量实证审计一起开源，希望帮助读者从零开始理解并构建经得起检验的 AI benchmark。
 
-## 实证数据：Benchmark Radar 与 Benchmarks' First Exam
+## 实证数据：Benchmark Radar、Benchmarks' First Exam 与 Big Bench Theory
 
-本书以概率论、心理测量学和两个开源姊妹项目的大规模实证数据为基础，讨论 AI 评测工程方法：
+本书以概率论、心理测量学和三个开源姊妹项目的大规模实证数据为基础，讨论 AI 评测工程方法：
 
 - **[Benchmark Radar](https://benchmark-radar.org)**（[arXiv:2609.11115](https://arxiv.org/abs/2609.11115)；[GitHub](https://github.com/ktwu01/benchmark-radar)；[Hugging Face](https://huggingface.co/datasets/ktwu01/benchmark-radar)）：一个持续更新的 AI benchmark 数据库与搜索引擎。它把统计口径不同的两个总体分开统计（数据为截至 `2026-12-20` 的实时语料库）：
   - **每日发现语料库（Daily Discovery Corpus）：** 收录 **38,904** 个去重后的发现实体（discovery artifact entities）。这些实体来自 **42** 个公开数据源（18 个直连采集器 + 24 个一手研究与工程订阅源）在 **144** 个每日快照中累计采集的 **74,094** 条观测记录。
   - **共享 Benchmark 目录（Shared Benchmark Catalog）：** 在 **8** 个目录源中维护 **4,530** 条规范化 benchmark 记录，记录了来自 **113** 家机构的 **1,201** 个模型的 **15,961** 条带评测协议标签的有效数值分数观测。
 - **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)**（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)；[Radar `/bfe/`](https://benchmark-radar.org/bfe/)）：在冻结版 `Benchmark Radar v0.16.0` 语料库上进行的 13 级能力普查（**L0–L12**，从检索到提出新问题），共覆盖 **33,735** 条记录（**41** 个发现源的 **29,891** 条发现记录，以及 **6** 个榜单与注册表的 **3,844** 条目录记录）。在 **4,631** 条成功定级的 benchmark 记录中（按精确标识符去重后为 **4,525** 条），新发布的发现类 benchmark 有 **74.0%**、目录类 benchmark 有 **90.4%**（去重后为 **81.1%**）仍只考察单一已知答案（L0–L2）。在全部 **4,631** 条记录中，只有 **1** 个（`LiveMacroEval`，L10）提出的问题在运行开始时无人知道答案；没有任何评测检验系统能否提出原创研究问题（L12）。
+- **[Big Bench Theory](https://bigbenchtheory.com)**（[alphaXiv:2612.big-bench-theory](https://www.alphaxiv.org/abs/2612.big-bench-theory)；数据与代码：[GitHub](https://github.com/ktwu01/benchmark-radar)）：基于 `Benchmark Radar v0.18.0` 和 150 天每日快照的 benchmark 实证审计。截至 `2026-12-26`，审计覆盖 **43,264** 个去重发现条目（来自 **79,036** 条观测，包括论文、代码仓和数据集，并非全部是 benchmark）、**4,146** 条目录 benchmark 记录和 **1,335** 个 GitHub 代码仓。第 1、3、6、10 章引用了其中的结果。
 
 ## 五个诊断问题与三个代表性 benchmark 的检查结果
 

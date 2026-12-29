@@ -41,6 +41,12 @@
 
 审计结果显示：**8 个接近满分的最高分记录中，没有一个（0/8）在相同测试版本和评测协议下有跨日期复现**。在有跨日期同协议序列的四个 benchmark 中，有三个（`AIME`、`Arena-Hard`、`SWE-bench Verified`）在固定协议后的剩余空间仍为 **7.7 至 20.2 分**。
 
+Big Bench Theory（[alphaXiv:2612.big-bench-theory](https://www.alphaxiv.org/abs/2612.big-bench-theory)）在 `Benchmark Radar v0.18.0` 上扩大了统计范围：
+
+- 在带有已验证百分制分数的目录记录中，**47.6%** 的最高分达到 75% 或以上。
+- 按发布年份统计，2024 年发布的 benchmark 有 **82.4%** 已饱和，2026 年发布的为 **12.5%**。
+- 关注度高度集中：GitHub 星标的 Gini 系数为 **0.960–0.985**，前 1% 的 benchmark 获得 **63.8%–73.6%** 的星标。
+
 ## 生存分析建模与延长 benchmark 寿命的方法
 
 1. **用生存分析（Survival Analysis）建模半衰期：** 如果只对已经饱和的 benchmark 做简单曲线拟合并计算平均半衰期，会引入幸存者偏差（survivorship bias）。应把“剩余空间缩小一半”定义为时间—事件终点（time-to-event outcome），按 BFE 能力档位分组，用 **Kaplan–Meier** 估计量估计生存曲线，并用 **Cox 比例风险回归（Cox proportional hazards）** 控制打榜尝试频次、学科领域和发布年份。尚未饱和的 benchmark 以最近一次有日期的读数作为**右删失（right-censored）**样本，保留在风险集中。
