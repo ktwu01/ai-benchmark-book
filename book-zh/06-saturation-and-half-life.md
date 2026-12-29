@@ -47,6 +47,8 @@ Big Bench Theory（[alphaXiv:2612.big-bench-theory](https://www.alphaxiv.org/abs
 - 按发布年份统计，2024 年发布的 benchmark 有 **82.4%** 已饱和，2026 年发布的为 **12.5%**。
 - 关注度高度集中：GitHub 星标的 Gini 系数为 **0.960–0.985**，前 1% 的 benchmark 获得 **63.8%–73.6%** 的星标。
 
+各实验室报告的 benchmark 重合很少。Benchmark Radar 论文（[arXiv:2609.11115v6](https://arxiv.org/abs/2609.11115)，第 4.2 节）统计了开发者报告中的 benchmark 引用：在被引用的 **370** 个 benchmark 中，**227** 个（**61%**）只出现在一家实验室的报告里，其中 **160** 个只出现在一份报告中。报告次数多不等于被多家实验室采用：`OSWorld` 出现在 7 家实验室的 42 份报告中，`AIME` 出现在 14 家实验室的 30 份报告中。
+
 ## 生存分析建模与延长 benchmark 寿命的方法
 
 1. **用生存分析（Survival Analysis）建模半衰期：** 如果只对已经饱和的 benchmark 做简单曲线拟合并计算平均半衰期，会引入幸存者偏差（survivorship bias）。应把“剩余空间缩小一半”定义为时间—事件终点（time-to-event outcome），按 BFE 能力档位分组，用 **Kaplan–Meier** 估计量估计生存曲线，并用 **Cox 比例风险回归（Cox proportional hazards）** 控制打榜尝试频次、学科领域和发布年份。尚未饱和的 benchmark 以最近一次有日期的读数作为**右删失（right-censored）**样本，保留在风险集中。
