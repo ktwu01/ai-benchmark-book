@@ -2,14 +2,14 @@
 
 [English](README.md) · **[简体中文完整主页](docs/zh-CN/README.md)** · [贡献新语言翻译](docs/i18n-guide.md)
 
-欢迎阅读《从零到一理解 AI Benchmark：定量分析、能力分级与评测设计》（*Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design*）v0.2.0 简体中文版：
+本页是《从零到一理解 AI Benchmark：定量分析、能力分级与评测设计》（*Understanding AI Benchmarks: Quantitative Analysis, Capability Grading, and Evaluation Design*）v0.2.0 简体中文版的导航：
 
-- **简体中文版完整项目主页与工具文档**：[`docs/zh-CN/README.md`](docs/zh-CN/README.md)
-- **在线多语言电子书**：[ai-benchmark-book.com/zh-CN/](https://ai-benchmark-book.com/zh-CN/)（[English Web Book](https://ai-benchmark-book.com/)）
-- **整书排版 PDF 下载**：[`AI-Benchmark-Book-zh-CN.pdf`](AI-Benchmark-Book-zh-CN.pdf) · [`AI-Benchmark-Book.pdf`](AI-Benchmark-Book.pdf)
-- **从头开始阅读 Markdown 章节**：[序言：所有基准都是错的，但有些有用](book-zh/00-preface.md)
+- 简体中文版项目主页与工具文档：[`docs/zh-CN/README.md`](docs/zh-CN/README.md)
+- 在线电子书（多语言）：[ai-benchmark-book.com/zh-CN/](https://ai-benchmark-book.com/zh-CN/)（[English Web Book](https://ai-benchmark-book.com/)）
+- 整书 PDF 下载：[`AI-Benchmark-Book-zh-CN.pdf`](AI-Benchmark-Book-zh-CN.pdf) · [`AI-Benchmark-Book.pdf`](AI-Benchmark-Book.pdf)
+- 从序言开始阅读 Markdown 章节：[序言：所有基准都是错的，但有些有用](book-zh/00-preface.md)
 
-## 快速章节导航（`book-zh/`）
+## 章节目录（`book-zh/`）
 
 0. [序言：所有基准都是错的，但有些有用](book-zh/00-preface.md)
 1. [第 1 章：AI Benchmark 的解剖结构（五层测量栈）](book-zh/01-measurement-stack.md)
@@ -26,4 +26,4 @@
 12. [第 12 章：可扩展监督、溯源审计与人类理解力](book-zh/12-human-oversight-and-provenance.md)
 13. [第 13 章：设计清单、动态治理与参考文献](book-zh/13-design-checklist.md)
 
-开源许可：[Apache License 2.0](LICENSE)。
+许可证：[Apache License 2.0](LICENSE)。
