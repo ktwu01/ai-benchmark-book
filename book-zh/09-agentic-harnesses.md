@@ -39,3 +39,10 @@
 3. 用结构化遥测区分基础设施故障与模型能力：输出互斥的结构化退出码（`PASS`、`FAIL_ASSERTION`、`TIMEOUT_WALL`、`BUDGET_EXCEEDED`、`TOOL_FAULT`、`HARNESS_CRASH`）。不要在不加说明的情况下把崩溃样本从分母中剔除。
 4. 在 CI 中附带经验证可得 100% 分数的参考解（oracle）：每个任务容器都要在 CI 流水线中自动运行一份 `oracle` 参考解，证明该环境在无外网条件下可以确定性构建并得到满分。
 5. 显式消融指导梯度与外壳序列：按照 `ASI-Bench` 与 CS329Z 的做法，把评测外壳和方法论指导层级（`B1` 对比 `B3`、单次推理对比工具循环）作为协议的主要维度单独报告，不要只写在默认配置里。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

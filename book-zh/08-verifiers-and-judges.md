@@ -54,3 +54,10 @@ $$\hat{p}_{\text{true}} = \frac{\hat{p}_{\text{obs}} + q_0 - 1}{q_1 + q_0 - 1}$$
 宽松的裁判（$q_0 = 0.70$）会把真实通过率为 23.1% 的弱模型抬高 **+21.9 pp**，对 84.6% 的强模型几乎没有影响，因此会缩小榜单上模型之间的分数差距。
 
 另一个问题是，复合型裁判可信度指标容易在小规模验证集上过拟合。在 **CertJudge**（Miranda\*、Hersch\* 等人，ICML 2026 AI4Math）中，由 4 项检查构成的方差感知信任指数（$\text{TI}_{\text{var}}$）在 75 题开发面板上的 Spearman 秩相关为 $\rho = \mathbf{0.833}$–$\mathbf{0.905}$。在预先注册的保留测试面板（由 **18** 种新裁判配置组成）上，该相关降为 $\rho = \mathbf{-0.332}$（$p = 0.91$）。单一的可证伪性质测试（*删除必需定理后得分必须下降*）在样本外仍然有效，相关为 $\rho = \mathbf{+0.558}$（$p = 0.013$）。因此，采信任何自动裁判的排名之前，都需要在保留扰动集和人类金标准子集（$m \ge 100$）上完成样本外验证。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

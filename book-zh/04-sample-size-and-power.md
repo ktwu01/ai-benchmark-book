@@ -59,3 +59,10 @@ $$\text{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
 2. **Bradley–Terry 成对比较模型：** 把两两比较的偏好胜率矩阵转换为带置信区间的连续评分。
 3. **概化理论（Generalizability Theory，G-Theory）：** 把观测总分的方差分解为 $\sigma^2_{\text{system}} + \sigma^2_{\text{task}} + \sigma^2_{\text{judge}} + \sigma^2_{\text{residual}}$，据此判断下一笔评测预算应该用于增加题目，还是用于改进判分器。
 4. **自适应与预测性评测（基于 Brier 分数的小预算评测）：** NeurIPS 2026 **预测性 AI 评测竞赛（Predictive AI Evaluation Competition）** 评估主动选题算法。每组 `(system, benchmark)` 只允许观测 **`0, 1, 3, 7, 15, 31`** 个标签，预测精度在留出题目集上用严格恰当的 **Brier 分数**评估。*安全注意事项：* 计算机自适应测试（CAT）会删去低区分度的题目。罕见危害的安全探针题几乎所有正常模型都能通过，只在模型出现严重退化时失败，因此区分度低。自适应选题算法不应删去这类题目。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

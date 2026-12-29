@@ -47,3 +47,10 @@ John Yang 在斯坦福 CS329Z 课程中指出（[What Makes an Agent Benchmark G
 - **子智能体代码检索委派（Subagent Search Delegation）：** 把代码库搜索交给一个轻量子智能体（`GPT-5.6 Luna`）后，任务最终准确率提高，美元 token 总成本下降。但智能体之间的上下文交接使中位挂钟延迟增加到原来的 **2.3×**，从 `2m 30s` 增加到 `5m 50s`。
 
 每份 benchmark 评测报告都应绘制准确率与对数美元/token 成本的前沿曲线，并附 95% Wilson 置信带；同时报告 $p50$ 和 $p95$ 挂钟延迟，并把所有超时运行计为**失败（failures）**，不从分母中剔除。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

@@ -30,3 +30,10 @@
 
 - 掌控数据闭环，将 N−1 代技术商品化（`Devalue Your Own Tech`）：Weiran Xu（[Devaluing Your Own Technology](https://benchmark-radar.org/blog/devalue-your-own-tech/)）建议创业团队不要采购来源不明、经过多次转手的供应商数据集。他的说法是*“吃什么决定你是什么”*：供应商未记录的失败样本过滤和合成数据污染，会在不被察觉的情况下限制后训练所能达到的上限。掌握真实用户工作流的团队可以开源蒸馏后的 **N−1** 代能力，扩大生态采用，同时持续收集专有的 **N+1** 代前沿失败轨迹。持续的数据生产由此取代算力，成为新的竞争壁垒。
 - 警惕“没有灵魂的卓越”：量化排行榜对研究者的影响，不小于它对模型权重的影响。清华大学博士研究生杨俊枭（Junxiao Yang，[Excellence Without a Soul](https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/)）分析了**古德哈特定律在研究者身上的表现**：按“优秀的绵羊”方式培养的学者擅长朝固定的 SOTA 目标高效推进，但指标饱和后难以确定研究方向。benchmark 构建者需要培养独立的**研究品味（research taste）**，在排行榜出现之前先定义重要的问题。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

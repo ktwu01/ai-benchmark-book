@@ -44,3 +44,10 @@
 - **以完整的系统配置作为行主键：** `{model, version, harness, reasoning_effort, toolset, access_date}` 中任意一项变化时，新建一行记录。判分器或评分细则变化时，分配新的题目 ID。
 - **未观测的单元格记为 `NA`，不记为 `0`：** 运行超时、执行外壳崩溃和未评测的子集划分，各自保留独立的结构化状态码。不能缩小分母，也不能把未观测的任务按零分处理。
 - **在趋势图中标出协议断点：** 两个历史数据点在 `(instrument, split, scaffold, budget, verifier)` 上只要有任何差异，图表就应显示协议断点，不能用一条连续的趋势线把它们连起来。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

@@ -37,3 +37,10 @@
 2. **滚动的截止日期后样本：** 只采集模型发布时间之后出现的真实任务（如 `LiveCodeBench`、`SWE-rebench`、`SWE-bench Live`），或评测结果尚未揭晓的真实事件（如 L10 级的 `ForecastBench`、`LiveMacroEval`）。
 3. **金丝雀 GUID 与私有保留集：** 在所有公开文件中嵌入唯一的金丝雀字符串（例如 `BENCHMARK-DATA-SHOULD-NEVER-APPEAR-IN-TRAINING-CORPUS`），便于遵守规范的实验室过滤语料。同时保留**私有保留切分（private held-out split）**（如 `SWE-bench Pro`、`OWE-Bench` 隐藏集），只在干净、受控的执行环境中评分。
 4. **消融与题干删除探针：** 删去关键的问题上下文后再测试模型。如果模型在缺少核心题干的题目上仍有高准确率，说明它依赖题目记忆或选项伪影等捷径，没有进行真实推理。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

@@ -38,3 +38,10 @@ $$R_{\text{silent}} = p_{\text{self}}\,\delta_{\text{omit}}(1 - p_{\text{omit}})
 | 独立规约归属 + 变异测试（mutation testing） | 90.0% | 74.5% | +25.5 pp | **2.55%** |
 
 > **溯源与监督工程规则：** 不要只凭 Git 提交尾注推断 AI 溯源归属，也不要让负责实现代码的 Agent 掌控验收规约（规约归属）。应维护**仅追加（append-only）的会话证据账本**，对提示词、模型 ID、工具轨迹和人工采纳后的 diff 计算哈希并保存。同时应配备**由人工或红队独立编写的变异测试**，其审计召回率经校准满足 $r_{\text{audit}} \ge 0.90$。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。

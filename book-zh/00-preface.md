@@ -53,3 +53,10 @@
 - **第二部分：统计与经济学方法（第 4–6 章）：** 二项抽样噪声、配对 McNemar 检验力、项目反应理论（IRT）与 Clopper-Pearson 罕见故障上界（第 4 章）；无偏 `pass@k` 与 `pass^k` 的关系，以及成本—准确率—延迟前沿（第 5 章）；修正缺陷后的有效上限、benchmark 半衰期从 15.0 个月缩短到 3.8 个月，以及考虑协议漂移的生存审计（第 6 章）。
 - **第三部分：对抗性失效模式（第 7–9 章）：** 预训练与后训练污染、`Putnam-AXIOM` 变体测试与 *benchmaxxing*（针对榜单的定向优化）（第 7 章）；`VeriBench` 规约编写者问题、`ESM-Bench` 正则代理判分的假阳性、Rogan-Gladen 裁判偏差校准与 `CertJudge` 在样本外的失效（第 8 章）；零信任容器隔离、Lean 内核绕过漏洞、方法论指导消融（`ASI-Bench`）与含噪声的多角色仿真环境（第 9 章）。
 - **第四部分：工程实践、生产数据反馈循环与动态治理（第 10–13 章）：** `Find → Cut → Build → Run` 前沿任务构建流程与“大 Bench”经济学（第 10 章）；生产轨迹数据湖（重复发送上下文带来的 $O(T^2)$ 开销）、MCP 行为遥测与基于私有日志的小模型后训练（第 11 章）；可扩展人类监督、Git 溯源的缺失环节与保持人类对系统的理解（第 12 章）；动态治理、14 项发布门禁清单与核心一手参考文献（第 13 章）。
+
+## 参与本书
+
+- 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
+- 如果你的 benchmark 在招募合作者、任务作者或审稿人，或者你想作为作者参与一个 benchmark，可以查看 [benchmarkcoauthors.com](https://benchmarkcoauthors.com)。网站列出各项目的署名条件、报酬和截止日期。
+- 两个网站由本书作者维护。每条记录来自公开信息并附有来源链接，读者可以逐条核实。
+- 如果你觉得本书有什么问题，请提交 [Issue](https://github.com/ktwu01/ai-benchmark-book/issues) 或 [PR](https://github.com/ktwu01/ai-benchmark-book/pulls)，我们会据此修改，让本书更加完善。
