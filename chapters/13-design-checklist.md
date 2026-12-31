@@ -38,6 +38,35 @@ suite, verify all 14 gates:
 | 13 | **Provenance & Anti-Slop** | Maintain append-only session evidence ledgers (never rely on Git trailers alone), penalize illegible slop, and attach signed permitted-use safety cases (Ch. 12). |
 | 14 | **Item-Level Response Matrix** | Publish raw `Systems × Items` matrices (`0 / 1 / NA`) following Benchmark Radar's *silence rule*—never imputing unknowns or averaging across sources (Ch. 1). |
 
+## Why Some Evals Get Adopted: Jason Wei's Field Test
+
+The 14 gates protect measurement quality. They do not make anyone run the benchmark.
+Jason Wei, who built the `MGSM` and `BIG-Bench Hard` evals, defines a successful eval by
+use: breakthrough papers report it and the community trusts it
+([*Successful language model evals*](https://www.jasonwei.net/blog/evals), 2024). His
+examples are `GLUE`/`SuperGLUE`, `MMLU`, `GSM8K`, `MATH`, and `HumanEval`. Each one had a
+large paper claim a win on it: BERT on `GLUE`; Gopher, Chinchilla, and Flan-PaLM on
+`MMLU`; chain-of-thought prompting on `GSM8K`; Minerva on `MATH`; Codex on `HumanEval`.
+Each one also had a score whose meaning a reader could grasp at once, such as solving
+grade-school math problems. Wei lists seven ways that evals fail. Each maps to a gate or
+quality in this book:
+
+| Failure mode (Wei, 2024) | Example from the post | Where this book handles it |
+|---|---|---|
+| **Too few examples** | Scores swing between training checkpoints. He suggests at least 1,000 examples, and more for multiple choice. `GPQA` shifts with the prompt, which makes it hard to use. | Gate 3 (Ch. 4) |
+| **Wrong labels** | Once `GPT-4` missed a Natural Questions item, the gold answer was more likely wrong than the model, so he stopped using NQ. | Gate 6, defect ceiling $C_{\text{eff}} = 1 - d$ (Ch. 6) |
+| **Too complicated** | The first `HELM` had too many metrics and subsets. He cannot name a great eval without a single-number metric. | *Interpretable* (CS329Z, above); Gate 1 (Ch. 2) |
+| **Too much work to run** | `BIG-Bench` mixed log-prob and generation tasks that needed different infrastructure, with many large subsets. It gave a lot of signal and gained little traction. | *Easy to run* (CS329Z, above); Gate 10 (Ch. 9) |
+| **Task without meaning** | `BIG-Bench Hard` tasks such as movie recommendation and closing parentheses scaled with model size, but a high score supported no claim about intelligence. | Gate 1, content and construct validity (Ch. 2) |
+| **Grading errors** | A researcher who disagrees with one grade while debugging may drop the eval. Spend time on answer parsing and on the autograder prompt. | Gate 9 (Ch. 8) |
+| **Fast saturation** | `GLUE`/`SuperGLUE` stopped showing large gains. Summarization and translation improved faster than evals for them could be built. | Gate 6 (Ch. 6) |
+
+Three further points from the post reach past measurement quality:
+
+- **Adoption takes work.** Wei offers to run his evals on other teams' models; if their model does well, they promote the eval. `HELM` runs other people's models and publishes the results. Buy-in from managers, who ask their reports to run an eval, is one of the strongest incentives.
+- **Pairwise ratings and model-generated evals trade clarity for breadth.** Pairwise human ratings such as LMSYS give one number over a general prompt set and average out item-level noise, but it is unclear how much feel and style count against correctness. He finds model-generated evals finicky and would not risk synthetic data for an eval meant to last.
+- **Contamination calls for a public and a private test set.** He cites Chris Manning's proposal to release a public set, keep a private set, and flag models whose scores differ sharply between the two (Gate 7, Ch. 7).
+
 ## Living Governance: Statistical Bug Triage and Permitted-Use Renewal
 
 Manual expert audit does not scale linearly to millions of responses, yet unmaintained
@@ -62,3 +91,4 @@ permissions change.
 7. **Benchmark Half-Life & Protocol-Aware Saturation Audit** (`Benchmark Radar v0.16.0`): [github.com/ktwu01/benchmark-half-life-paper](https://github.com/ktwu01/benchmark-half-life-paper); paired with **Zhu, J., & Cat, Z.** (2026), *Benchmarks' Last Exam*, `arXiv:2611.27622` ([arxiv.org/abs/2611.27622](https://arxiv.org/abs/2611.27622); `benchmarks-last-exam.com`).
 8. **Foundational Measurement, Statistical & Validity Studies:** **Box, G. E. P.** (1976, *JASA* 71(356), 791–799; 1979, in *Robustness in Statistics*, pp. 201–236); **Rogan, W. J., & Gladen, B.** (1978, *Am. J. Epidemiol.* 107(1), 71–76); **Bessembinder, H.** (2018, *J. Financ. Econ.* 129(3), 440–457); **Recht, B., Roelofs, R., Schmidt, L., & Shankar, V.** (2019, ICML, `arXiv:1902.10811`); **Chen, M., et al.** (2021, `arXiv:2107.03374`); **Madaan, L., et al.** (2024, `arXiv:2406.10229`); **Gulati, A., Miranda, B., et al.** (2025, *Putnam-AXIOM*, ICML, `arXiv:2508.08292`); **Rahman, M. S., Khatoonabadi, S., & Shihab, E.** (2025, `arXiv:2510.26130`); **Starace, G., et al.** (2025, *PaperBench*, `arXiv:2504.01848`); **Truong, S. T., et al.** (2025, *Fantastic Bugs and Where to Find Them in AI Benchmarks*, NeurIPS); **Akhtar, M., Reuel, A., et al.** (2026, *When AI Benchmarks Plateau*, ICML, `arXiv:2602.16763`); **Hardy, M., et al.** (2026, *AI Cartography*, ICML / PMLR v306); **Schaeffer, R., et al.** (2026, `arXiv:2601.04301`); **Desai, U., et al.** (2026, *What AI Benchmarks Actually Measure*, `arXiv:2609.08812`); **Truong, S. T., & Koyejo, S.** (2026, *AI Measurement Science*, Stanford AIMS); **Miranda, B., et al.** (2026, *VeriBench* & *CertJudge*, Stanford PhD Defense `PURL qs076nf2423` / ICML 2026 Workshops).
 9. **Benchmark Radar Editorial & Empirical Essays (`benchmark-radar.org/blog/`):**[All Benchmarks Are Wrong, Some Are Useful](https://benchmark-radar.org/blog/all-benchmarks-are-wrong-some-are-useful/) · [15 Agent Eval Techniques](https://benchmark-radar.org/blog/akshay-agent-eval-techniques/) · [Opik's Self-Repairing Harness](https://benchmark-radar.org/blog/akshay-self-repairing-agent-harness/) · [An Index Fund Is the Baseline to Beat](https://benchmark-radar.org/blog/antibearthesis-game-of-money/) · [Warp on Evals](https://benchmark-radar.org/blog/warp-agent-evals/) · [GPT-6.3's Multimodal Side Channels](https://benchmark-radar.org/blog/gpt-6-3-astra-side-channel/) · [Excellence Without a Soul](https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/) · [PostHog $50M to $100M ARR](https://benchmark-radar.org/blog/posthog-100m-arr/) · [Braintrust: The Observability Agent](https://benchmark-radar.org/blog/braintrust-observability-agent/) · [Preserving Human Understanding](https://benchmark-radar.org/blog/preserving-human-understanding/) · [Stanford CS329Z Benchmark Design](https://benchmark-radar.org/blog/stanford-cs329z-benchmark-design/) · [Devaluing Your Own Technology](https://benchmark-radar.org/blog/devalue-your-own-tech/) · [The Business Behind the Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/) · [A Survival Guide for the Big Bench Era](https://benchmark-radar.org/blog/big-bench-survival-guide/) · [Levels of Benchmarks](https://benchmark-radar.org/blog/levels-of-benchmarks/) · [Why AI Benchmarks Are Broken (Stanford AIMS)](https://benchmark-radar.org/blog/why-ai-benchmarks-are-broken/).
+10. **Wei, J.** (2024, May 24). *Successful language model evals*. Blog post ([jasonwei.net/blog/evals](https://www.jasonwei.net/blog/evals)). Defines eval success by adoption and trust, lists seven failure modes, and records Chris Manning's public/private test-set proposal.

@@ -35,7 +35,7 @@
 
 1. **程序化同构扰动：** 每次发布评测版本时，同时发布参数化题目生成器（`Putnam-AXIOM` 的做法），重新生成常数、标识符的抽象语法树（AST）、数据库表模式和选项顺序，并报告差值 $\Delta_{\text{orig} - \text{variant}}$。
 2. **滚动的截止日期后样本：** 只采集模型发布时间之后出现的真实任务（如 `LiveCodeBench`、`SWE-rebench`、`SWE-bench Live`），或评测结果尚未揭晓的真实事件（如 L10 级的 `ForecastBench`、`LiveMacroEval`）。
-3. **金丝雀 GUID 与私有保留集：** 在所有公开文件中嵌入唯一的金丝雀字符串（例如 `BENCHMARK-DATA-SHOULD-NEVER-APPEAR-IN-TRAINING-CORPUS`），便于遵守规范的实验室过滤语料。同时保留**私有保留切分（private held-out split）**（如 `SWE-bench Pro`、`OWE-Bench` 隐藏集），只在干净、受控的执行环境中评分。
+3. **金丝雀 GUID 与私有保留集：** 在所有公开文件中嵌入唯一的金丝雀字符串（例如 `BENCHMARK-DATA-SHOULD-NEVER-APPEAR-IN-TRAINING-CORPUS`），便于遵守规范的实验室过滤语料。同时保留**私有保留切分（private held-out split）**（如 `SWE-bench Pro`、`OWE-Bench` 隐藏集），只在干净、受控的执行环境中评分。Jason Wei 记录了 Chris Manning 的做法（[*Successful language model evals*](https://www.jasonwei.net/blog/evals)，2024）：公开集和私有集同时使用，并标记公开集与私有集分数差异明显的模型。这样，在公开集上测试的成本保持很低，可信度由私有集提供。
 4. **消融与题干删除探针：** 删去关键的问题上下文后再测试模型。如果模型在缺少核心题干的题目上仍有高准确率，说明它依赖题目记忆或选项伪影等捷径，没有进行真实推理。
 
 ## 参与本书

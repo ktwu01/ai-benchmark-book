@@ -21,6 +21,8 @@ $$\text{SE}(\hat{p}) = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$$
 | 1,000 | 1.45 | [67.1%, 72.8%] | ±2.84 个百分点 | 可稳定分辨约 3–4 个百分点的能力差异 |
 | 3,000 | 0.84 | [68.3%, 71.6%] | ±1.64 个百分点 | 前沿榜单上相差 <2 个百分点的排名所需的最低样本量 |
 
+Jason Wei 从实践经验得出相同的门槛（[*Successful language model evals*](https://www.jasonwei.net/blog/evals)，2024）。题目太少的评测，在训练过程中相邻检查点之间的分数波动很大，研究者因此不愿使用。他建议至少 1,000 道题，多项选择题评测需要更多。
+
 ## 配对 McNemar 检验：样本量缩减 2.7×
 
 如果只比较两个模型各自的总体准确率，就忽略了逐题层面的正相关。难题往往两个模型都答错，简单题往往两个模型都答对。因此，在**完全相同的题目集合**上评测模型 A（$\hat{p}_1$）和模型 B（$\hat{p}_2$）时，可以使用**配对 McNemar 检验（paired McNemar testing）**。此时差值的方差只取决于两者结果不一致的题目比例 $d = P(A\text{ pass}, B\text{ fail}) + P(A\text{ fail}, B\text{ pass})$。设双侧显著性水平 $\alpha = 0.05$，统计检验力（Power）为 80%，前沿模型常见的不一致率为 $d = 0.15$（可通过 `python3 calculations/calc.py power --p1 0.70 --p2 0.73 --discordance 0.15` 复现）：

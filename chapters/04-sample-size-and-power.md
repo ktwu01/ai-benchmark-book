@@ -28,6 +28,12 @@ $\hat{p} = 0.70$, uncertainty shrinks only with $\sqrt{n}$
 | 1,000 | 1.45 | [67.1%, 72.8%] | ±2.84 pp | Resolves ~3–4 pp model differences reliably |
 | 3,000 | 0.84 | [68.3%, 71.6%] | ±1.64 pp | Minimum scale for dense sub-2 pp frontier rankings |
 
+Jason Wei reaches the same threshold from practice
+([*Successful language model evals*](https://www.jasonwei.net/blog/evals), 2024). An
+eval with too few examples swings from checkpoint to checkpoint during training, and
+researchers stop using it. He suggests at least 1,000 examples, and more for
+multiple-choice evals.
+
 ## Paired McNemar Testing: The 2.7× Sample-Size Free Lunch
 
 Comparing two models using independent summary percentages discards item-level

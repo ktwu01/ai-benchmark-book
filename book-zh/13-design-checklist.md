@@ -27,6 +27,26 @@
 | 13 | 溯源账本与防低质输出的可读性 | 维护仅追加的会话证据账本（不只依赖 Git 尾注），惩罚可读性低的低质输出（slop），并附上具名签署的许可用途安全论证（第 12 章）。 |
 | 14 | 公开逐题响应矩阵 | 按 Benchmark Radar 的*沉默法则（silence rule）*公开原始 `系统 × 题目` 响应矩阵（`0 / 1 / NA`）；不插补未知值，也不跨异构来源取平均（第 1 章）。 |
 
+## 评测为什么会被采用：Jason Wei 的实践标准
+
+上面 14 项门禁保证测量质量，但不保证有人使用这项 benchmark。Jason Wei 构建过 `MGSM` 和 `BIG-Bench Hard` 两个评测。他用使用情况定义成功的评测：重要论文报告它，社区信任它（[*Successful language model evals*](https://www.jasonwei.net/blog/evals)，2024）。他举的例子是 `GLUE`/`SuperGLUE`、`MMLU`、`GSM8K`、`MATH` 和 `HumanEval`。每一个都有一篇影响很大的论文在上面报告了突破：BERT 对应 `GLUE`；Gopher、Chinchilla 和 Flan-PaLM 对应 `MMLU`；思维链提示对应 `GSM8K`；Minerva 对应 `MATH`；Codex 对应 `HumanEval`。每一个的高分含义也容易理解，例如能解小学数学应用题。Wei 列出评测失败的 7 种原因。每一种都对应本书的一项门禁或品质：
+
+| 失败原因（Wei，2024） | 原文中的例子 | 本书的对应位置 |
+|---|---|---|
+| 题目太少 | 训练过程中，分数在相邻检查点之间大幅波动。他建议至少 1,000 道题，多项选择题需要更多。`GPQA` 的分数随提示词变化，因此难以使用。 | 门禁 3（第 4 章） |
+| 标注错误 | `GPT-4` 答错 Natural Questions 的一道题时，标准答案出错的可能性已经大于模型出错的可能性，所以他停用了 NQ。 | 门禁 6，有效天花板 $C_{\text{eff}} = 1 - d$（第 6 章） |
+| 过于复杂 | 第一版 `HELM` 的指标和子集太多。他想不出哪个优秀评测没有单一数字指标。 | CS329Z 的*可解释*（见本章开头）；门禁 1（第 2 章） |
+| 运行成本太高 | `BIG-Bench` 同时包含对数概率评测和生成评测，需要两套基础设施，子集多且部分子集很大。它提供了很多信号，但采用者很少。 | CS329Z 的*易于运行*（见本章开头）；门禁 10（第 9 章） |
+| 任务没有意义 | `BIG-Bench Hard` 中的电影推荐、括号闭合等任务随模型规模提升，但高分不能支持关于智能的结论。 | 门禁 1，内容效度与构念效度（第 2 章） |
+| 评分错误 | 研究者调试时如果不同意某一题的评分，可能直接放弃这个评测。应在答案解析和自动评分提示词上投入时间。 | 门禁 9（第 8 章） |
+| 饱和过快 | `GLUE`/`SuperGLUE` 很快不再显示明显提升。摘要和翻译能力的提升速度快于相应评测的构建速度，这两类任务因此不再被测量。 | 门禁 6（第 6 章） |
+
+原文还有 3 点超出测量质量本身：
+
+- 推广需要投入。Wei 会主动替其他团队在他们的模型上运行自己的评测；模型表现好，对方就会推广这个评测。`HELM` 也替他人评测模型并公开结果。管理者的认可是最有效的激励之一，因为管理者会要求下属运行这个评测。
+- 成对比较和模型生成的评测以清晰度换取覆盖面。LMSYS 这类人类成对评分在通用提示集上给出单一数字，并在大量样本上平均掉单题噪声，但无法确定语气、风格与正确性各占多少权重。他认为模型生成的评测不稳定，不会用合成数据构建需要长期使用的评测。
+- 防污染需要同时有公开测试集和私有测试集。他引用 Chris Manning 的建议：公开一个测试集，保留一个私有测试集，并标记两者分数差异明显的模型（门禁 7，第 7 章）。
+
 ## 动态治理：统计错题分诊与许可用途重认证
 
 模型响应的数量常以百万计，完全依靠人工专家逐题检查无法随规模扩展；缺少维护的 benchmark 又会在数月内失效。在 *Fantastic Bugs and Where to Find Them in AI Benchmarks*（Truong 等人，NeurIPS 2025；参见 [Why AI Benchmarks Are Broken](https://benchmark-radar.org/blog/why-ai-benchmarks-are-broken/)）中，研究者用项目反应理论（IRT）筛选区分度异常的题目，即强模型持续答错、弱模型反而答对的题目。这一方法的错题审计精确率为 **84%**：在 9 个 benchmark 中被标记的题目里，`42 of 50`，即 50 道题中有 42 道被确认为错题。成熟的动态治理应把 IRT 异常分诊与语义化版本控制（`v1.0 → v1.1`）、不可篡改的勘误变更日志结合起来。基座权重、检索索引或 MCP 工具权限发生变更时，应重新进行**许可用途（Permitted Use）认证**。
@@ -43,6 +63,7 @@
 8. **基础测量学、统计学与效度研究：** **Box, G. E. P.** (1976, *JASA* 71(356), 791–799; 1979, in *Robustness in Statistics*, pp. 201–236)；**Rogan, W. J., & Gladen, B.** (1978, *Am. J. Epidemiol.* 107(1), 71–76)；**Bessembinder, H.** (2018, *J. Financ. Econ.* 129(3), 440–457)；**Recht, B., Roelofs, R., Schmidt, L., & Shankar, V.** (2019, ICML, `arXiv:1902.10811`)；**Chen, M., et al.** (2021, `arXiv:2107.03374`)；**Madaan, L., et al.** (2024, `arXiv:2406.10229`)；**Gulati, A., Miranda, B., et al.** (2025, *Putnam-AXIOM*, ICML, `arXiv:2508.08292`)；**Rahman, M. S., Khatoonabadi, S., & Shihab, E.** (2025, `arXiv:2510.26130`)；**Starace, G., et al.** (2025, *PaperBench*, `arXiv:2504.01848`)；**Truong, S. T., et al.** (2025, *Fantastic Bugs and Where to Find Them in AI Benchmarks*, NeurIPS)；**Akhtar, M., Reuel, A., et al.** (2026, *When AI Benchmarks Plateau*, ICML, `arXiv:2602.16763`)；**Hardy, M., et al.** (2026, *AI Cartography*, ICML / PMLR v306)；**Schaeffer, R., et al.** (2026, `arXiv:2601.04301`)；**Desai, U., et al.** (2026, *What AI Benchmarks Actually Measure*, `arXiv:2609.08812`)；**Truong, S. T., & Koyejo, S.** (2026, *AI Measurement Science*, Stanford AIMS)；**Miranda, B., et al.** (2026, *VeriBench* & *CertJudge*, Stanford PhD Defense `PURL qs076nf2423` / ICML 2026 Workshops)。
 9. **Benchmark Radar 评论与实证研究文章（`benchmark-radar.org/blog/`）：** [All Benchmarks Are Wrong, Some Are Useful](https://benchmark-radar.org/blog/all-benchmarks-are-wrong-some-are-useful/) · [15 Agent Eval Techniques](https://benchmark-radar.org/blog/akshay-agent-eval-techniques/) · [Opik's Self-Repairing Harness](https://benchmark-radar.org/blog/akshay-self-repairing-agent-harness/) · [An Index Fund Is the Baseline to Beat](https://benchmark-radar.org/blog/antibearthesis-game-of-money/) · [Warp on Evals](https://benchmark-radar.org/blog/warp-agent-evals/) · [GPT-6.3's Multimodal Side Channels](https://benchmark-radar.org/blog/gpt-6-3-astra-side-channel/) · [Excellence Without a Soul](https://benchmark-radar.org/blog/junxiao-excellence-without-a-soul/) · [PostHog $50M to $100M ARR](https://benchmark-radar.org/blog/posthog-100m-arr/) · [Braintrust: The Observability Agent](https://benchmark-radar.org/blog/braintrust-observability-agent/) · [Preserving Human Understanding](https://benchmark-radar.org/blog/preserving-human-understanding/) · [Stanford CS329Z Benchmark Design](https://benchmark-radar.org/blog/stanford-cs329z-benchmark-design/) · [Devaluing Your Own Technology](https://benchmark-radar.org/blog/devalue-your-own-tech/) · [The Business Behind the Big Bench Theory](https://benchmark-radar.org/blog/big-bench-theory/) · [A Survival Guide for the Big Bench Era](https://benchmark-radar.org/blog/big-bench-survival-guide/) · [Levels of Benchmarks](https://benchmark-radar.org/blog/levels-of-benchmarks/) · [Why AI Benchmarks Are Broken (Stanford AIMS)](https://benchmark-radar.org/blog/why-ai-benchmarks-are-broken/)。
 10. **Wu, K., Liu, W., Xu, J., Zhang, X., Yang, X., Shang, E., & Li, X.** (2026). *Big Bench Theory: An Empirical Audit of AI Benchmarks, Goodhart Inversion, and What Replaces Them*. alphaXiv（[alphaxiv.org/abs/2612.big-bench-theory](https://www.alphaxiv.org/abs/2612.big-bench-theory)；[bigbenchtheory.com](https://bigbenchtheory.com)；数据与代码：[github.com/ktwu01/benchmark-radar](https://github.com/ktwu01/benchmark-radar)）。
+11. **Wei, J.** (2024, May 24). *Successful language model evals*. 博客文章（[jasonwei.net/blog/evals](https://www.jasonwei.net/blog/evals)）。按采用情况和社区信任定义评测是否成功，列出 7 种失败原因，并记录 Chris Manning 关于公开 / 私有测试集的建议。
 
 ## 参与本书
 
