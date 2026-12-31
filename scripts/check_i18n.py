@@ -207,7 +207,7 @@ def check_zh_cn_terminology_text(
         # 3. Enforce Arabic chapter & BFE band ordinals (第 1 章, 第 1 档)
         if _ZH_CHAPTER_ORDINAL_RE.search(line):
             errors.append(
-                f"{rel_label}:{line_no}: use Arabic chapter numerals ('第 1 章'..'第 13 章'), found: {line.strip()}"
+                f"{rel_label}:{line_no}: use Arabic chapter numerals ('第 1 章'..'第 14 章'), found: {line.strip()}"
             )
         if _ZH_BAND_ORDINAL_RE.search(line):
             errors.append(

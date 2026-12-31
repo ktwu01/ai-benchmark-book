@@ -1225,7 +1225,7 @@ def md_to_html(
     chapter_filename: str = "",
     lang_cfg: dict[str, Any] | None = None,
     fallback_cfg: dict[str, Any] | None = None,
-    chapter_count: int = 14,
+    chapter_count: int = 15,
     is_preface: bool = False,
 ) -> str:
     """Convert a chapter Markdown document into print-ready HTML."""

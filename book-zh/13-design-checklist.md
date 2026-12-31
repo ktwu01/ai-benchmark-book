@@ -1,5 +1,5 @@
 <!-- book-nav-start -->
-[← 上一章](12-human-oversight-and-provenance.md) · [目录](../docs/zh-CN/README.md) · [English](../chapters/13-design-checklist.md) · **简体中文**
+[← 上一章](12-human-oversight-and-provenance.md) · [目录](../docs/zh-CN/README.md) · [English](../chapters/13-design-checklist.md) · **简体中文** · [下一章 →](14-benchmarking-benchmarks.md)
 <!-- book-nav-end -->
 
 # 第 13 章：设计清单、动态治理与参考文献

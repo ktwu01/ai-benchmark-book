@@ -2,7 +2,7 @@
 """Companion quantitative calculator for Understanding AI Benchmarks.
 
 Zero external dependencies (Python 3.10+ standard library only).
-Reproduces every formula and worked example across the 14-chapter monograph.
+Reproduces every formula and worked example across the 15-chapter monograph.
 """
 
 from __future__ import annotations
@@ -490,7 +490,7 @@ def compute_spec_gap(
 
 
 def print_book_examples() -> None:
-    """Print every worked numerical example referenced in the 14-chapter book."""
+    """Print every worked numerical example referenced in the 15-chapter book."""
     print("# Worked Examples in Understanding AI Benchmarks (v0.2.0)\n")
 
     print("## Ch. 4 — Binomial SE & 95% Wilson CI (at p = 0.70)")
@@ -581,6 +581,22 @@ def print_book_examples() -> None:
         print(
             f"| {turns} | {r.unique_payload_mb:.2f} MB | {r.naive_mb:.2f} MB | {r.amplification_factor:.2f}x | {r.packed_mb:.2f} MB | {r.packed_compression_ratio:.2f}x |"
         )
+
+    print("\nChapter 14. Paired outcomes and procurement (yuan)")
+    for both, a_only, b_only, neither in [(840, 10, 0, 150), (700, 150, 140, 10)]:
+        total = both + a_only + b_only + neither
+        print(f"A: {both + a_only}/{total}, B: {both + b_only}/{total}, disagreements: {a_only + b_only}")
+
+    hourly, fee = 50, 300
+    coding_a, review_a, tools_a = 100, 20, 400
+    coding_b, review_b, tools_b = 60, 45, 900
+    a = (coding_a + review_a) * hourly + tools_a
+    b = (coding_b + review_b) * hourly + tools_b
+    saving = a - b
+    print(f"A: {a}, B: {b}, saving: {saving}")
+    print(f"One quarter: {saving - fee}, two quarters: {2 * saving - fee}")
+    hours = coding_a - coding_b - (tools_b - tools_a + fee) / hourly
+    print(f"Break-even extra review hours: {hours:g}")
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -9,7 +9,7 @@ Enriches the built MkDocs `_site/` output with:
      with `arxiv/main.tex` (`Understanding AI Benchmarks: Quantitative Analysis,
      Capability Taxonomy, and Evaluation Design`), while omitting `citation_pdf_url`
      on individual chapter pages so Google Scholar never splits the monograph into
-     14 separate records.
+     separate records for each chapter.
   2. Bidirectional `<link rel="canonical">` and `<link rel="alternate" hreflang=...>`
      (`en`, `zh-CN`, `x-default`) across every localized page and in `sitemap.xml`.
   3. Search-intent `<meta name="description">`, `<meta name="keywords">`, and
@@ -64,7 +64,7 @@ CHAPTER_SEO: dict[str, dict[str, dict[str, str]]] = {
     "en": {
         "index": {
             "description": (
-                "Open-source 14-chapter quantitative monograph on AI benchmarks and LLM/agent evaluation: "
+                "Open-source 15-chapter quantitative monograph on AI benchmarks and LLM/agent evaluation: "
                 "5-layer measurement stack, BFE 1.1 13 capability levels (L0–L12), McNemar statistical power, "
                 "pass@k vs. pass^k, benchmark half-life (15.0 to 3.8 months), contamination, Rogan-Gladen "
                 "LLM judge calibration, zero-trust harnesses, and Python calculators."
@@ -176,6 +176,10 @@ CHAPTER_SEO: dict[str, dict[str, dict[str, str]]] = {
             ),
             "keywords": "scalable oversight evaluation, AI git provenance Co-Authored-By, human oversight AI agents, silent false certificates",
         },
+        "14-benchmarking-benchmarks": {
+            "description": "Audit a benchmark and estimate the value of its model recommendation on future work.",
+            "keywords": "benchmark selection, meta-evaluation, decision regret",
+        },
         "13-design-checklist": {
             "description": (
                 "14-gate AI benchmark release checklist, IRT item-defect triage loops (84% bug-detection precision), "
@@ -187,7 +191,7 @@ CHAPTER_SEO: dict[str, dict[str, dict[str, str]]] = {
     "zh-CN": {
         "index": {
             "description": (
-                "《从零到一理解 AI Benchmark：定量分析、能力分级与评测设计》开源 14 章专著：涵盖五层测量栈、"
+                "《从零到一理解 AI Benchmark：定量分析、能力分级与评测设计》开源 15 章专著：涵盖五层测量栈、"
                 "BFE 1.1 的 13 个能力等级（L0–L12）、McNemar 统计检验力、pass@k 与 pass^k、评测集半衰期（15.0 降至 3.8 个月）、"
                 "数据污染与 Benchmaxxing、Rogan-Gladen 裁判校准、零信任 Agent 外壳及零依赖 Python 计算器。"
             ),
@@ -254,6 +258,10 @@ CHAPTER_SEO: dict[str, dict[str, dict[str, str]]] = {
         "12-human-oversight-and-provenance": {
             "description": "第 12 章：可扩展人类监督、AI 代码溯源审计（为何 Git Co-Authored-By 漏掉 97.4% 的智能体提交）与静默虚假证书风险上界。",
             "keywords": "可扩展监督评测, AI代码Git溯源审计, 人类理解力与监督, 静默虚假部署证书",
+        },
+        "14-benchmarking-benchmarks": {
+            "description": "用十二项审计和编程助手采购算例检验一套评测能否改善模型选择。",
+            "keywords": "元评测, 模型选型, 决策损失",
         },
         "13-design-checklist": {
             "description": "第 13 章：AI Benchmark v1.0 发布前 14 项门禁清单、IRT 错题分诊闭环（84% 缺陷定位准确率）、动态治理机制与核心参考文献。",
@@ -589,7 +597,7 @@ def write_llms_txt(
     lines: list[str] = [
         f"# {SCHOLAR_EN_TITLE}",
         "",
-        f"> Open-source 14-chapter quantitative monograph (v{BOOK_VERSION}, {PUBLICATION_DATE_ISO}) by {AUTHOR_NAME} "
+        f"> Open-source 15-chapter quantitative monograph (v{BOOK_VERSION}, {PUBLICATION_DATE_ISO}) by {AUTHOR_NAME} "
         "(UT Austin; Benchmark Radar, `k@benchmark-radar.org`, ORCID `0000-0002-8409-3579`), deriving AI benchmark "
         "validity, capability ceilings (L0–L12), statistical power, saturation survival half-lives, contamination audits, "
         "verifier/judge calibration, zero-trust agentic harnesses, and production trace flywheels from probability, "
@@ -957,7 +965,7 @@ def enrich_built_site_seo(
 
 def _render_og_card_html(lang: str) -> str:
     if lang == "zh":
-        kicker = "开源 14 章定量评测专著 · v0.2.0 · 中英双语 + 零依赖 Python 计算器"
+        kicker = "开源 15 章定量评测专著 · v0.2.0 · 中英双语 + 零依赖 Python 计算器"
         title = "从零到一理解 AI Benchmark"
         subtitle = "定量分析、能力分级与评测设计"
         stats = [
@@ -969,7 +977,7 @@ def _render_og_card_html(lang: str) -> str:
         pills = "五层测量栈 · BFE 1.1 (L0–L12) · pass@k vs pass^k · 数据污染 · Rogan-Gladen 校准 · 轨迹湖压缩"
         domain = "ai-benchmark-book.com/zh-CN/"
     else:
-        kicker = "OPEN-SOURCE 14-CHAPTER MONOGRAPH · v0.2.0 · EN / 简体中文 + PYTHON CALCULATORS"
+        kicker = "OPEN-SOURCE 15-CHAPTER MONOGRAPH · v0.2.0 · EN / 简体中文 + PYTHON CALCULATORS"
         title = "Understanding AI Benchmarks"
         subtitle = "Quantitative Analysis, Capability Taxonomy, and Evaluation Design"
         stats = [
