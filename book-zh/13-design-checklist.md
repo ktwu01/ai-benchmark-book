@@ -6,6 +6,8 @@
 
 设计一项能长期使用的 AI benchmark，一半工作属于统计测量，另一半属于对抗性的软件治理。在斯坦福 CS329Z 课程中，John Yang（[What Makes an Agent Benchmark Good?](https://benchmark-radar.org/blog/stanford-cs329z-benchmark-design/)）把 benchmark 设计概括为**七项相互制约的品质**：*有挑战性*（静态测试的分数进入 `70%–90%` 区间后，信噪比很快下降）、*有区分度*（`0%` 和 `100%` 都不提供比较信息）、*自然真实*（任务来自真实工作流；把 200 个 issue 套进同一段人造提示词不满足这一要求）、*易于运行*（容器化配置的步骤多少决定社区采用率）、*易于验证*、*可解释*（附带可视化的轨迹查看器），以及*持久耐用*（在 3.8 个月的半衰期下仍可使用）。把其中任何一项推到极端，都会使测量失效。例如，把题目做得难到脱离实际（`0%` 通过率），或使用廉价的文本正则评分器（`ESM-Bench` 揭示了这类评分器放行假阳性的问题）。
 
+Reuel 等人的 *BetterBench*（斯坦福，NeurIPS 2024 spotlight，[arXiv:2411.12990](https://arxiv.org/abs/2411.12990)）把 benchmark 质量变成可以逐项打分的审计。它在 benchmark 生命周期的 5 个阶段（设计、实现、文档、维护、退役；前 4 个阶段有具体标准）上定义了 **46** 条最佳实践，并据此为 **24** 个 AI benchmark 打分（16 个面向基础模型，8 个面向非基础模型）。不同 benchmark 的质量差别很大。实现阶段得分最低，其次是维护阶段。多数 benchmark 没有报告结果的统计显著性，其他人也难以复现其结果。作者发布了一份最低质量保证清单，并在 [betterbench.stanford.edu](https://betterbench.stanford.edu) 持续为新的 benchmark 打分。下文的门禁 3、4 和 14 针对的正是他们最常发现的这两类缺口。
+
 ## v1.0 Benchmark 发布前 14 项门禁清单
 
 在公开发布一项 benchmark，或把内部评测集设为生产上线门禁之前，逐条核验以下 14 项门禁：
