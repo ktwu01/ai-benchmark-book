@@ -71,7 +71,7 @@ python3 -m unittest discover -s tests -v
 All Simplified Chinese files (`book-zh/*.md`, `docs/zh-CN/README.md`, and `zh-CN` labels in `i18n/languages.json`) are enforced by `scripts/check_i18n.py`:
 
 1. **Keep `"benchmark"` in English** across Chinese prose, tables, and headings (e.g., `AI benchmark`, `benchmark 半衰期`, `benchmark 饱和`), **except** in George Box's aphorism `所有基准都是错的，但有些有用`. Never translate `benchmark` as `基准`, and always use **`基线`** for `baseline`.
-2. **Preserve Arabic numerals verbatim**: Use Arabic chapter and band numbers (`第 1 章` … `第 13 章`, `第 1 档` … `第 4 档`), standard ASCII digits, exact decimal percentages (`74.0%`), and thousands commas (`33,735`, `4,631`).
+2. **Preserve Arabic numerals verbatim**: Use Arabic chapter and band numbers (`第 1 章` … `第 14 章`, `第 1 档` … `第 4 档`), standard ASCII digits, exact decimal percentages (`74.0%`), and thousands commas (`33,735`, `4,631`).
 3. **Official Benchmarks' First Exam (BFE 1.1) Chinese Terms**:
    - **Bands**:
      - `第 1 档：单一已知答案（L0–L2）`

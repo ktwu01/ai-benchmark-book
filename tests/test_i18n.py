@@ -20,7 +20,7 @@ HAS_DOCS_TOOLCHAIN = all(
     for mod in ("yaml", "mkdocs", "weasyprint")
 )
 
-CANONICAL_14_SLUGS = [
+CANONICAL_SLUGS = [
     ("00-preface.md", "Preface: All Benchmarks Are Wrong, Some Are Useful", "序言：所有基准都是错的，但有些有用"),
     ("01-measurement-stack.md", "Chapter 1: Anatomy of an AI Benchmark", "第 1 章：AI Benchmark 的解剖结构（五层测量栈）"),
     ("02-validity-and-decisions.md", "Chapter 2: Validity, Baselines, and Heavy-Tailed Decisions", "第 2 章：效度、基线与重尾部署决策"),
@@ -35,6 +35,7 @@ CANONICAL_14_SLUGS = [
     ("11-production-flywheels.md", "Chapter 11: Production Eval Flywheels, Trace Lakes, and Local Post-Training", "第 11 章：生产级评测飞轮、轨迹湖与私有后训练"),
     ("12-human-oversight-and-provenance.md", "Chapter 12: Scalable Oversight, Provenance, and Human Understanding", "第 12 章：可扩展监督、溯源审计与人类理解力"),
     ("13-design-checklist.md", "Chapter 13: Design Checklist, Living Governance, and References", "第 13 章：设计清单、动态治理与参考文献"),
+    ("14-benchmarking-benchmarks.md", "Chapter 14: Which Benchmarks Are Worth Running?", "第 14 章：什么题值得刷？如何评测 Benchmark"),
 ]
 
 
@@ -86,7 +87,7 @@ class TestMultiLanguageInfra(unittest.TestCase):
                 encoding="utf-8",
             )
 
-        for slug, en_title, zh_title in CANONICAL_14_SLUGS:
+        for slug, en_title, zh_title in CANONICAL_SLUGS:
             en_body = (
                 "<!-- book-nav-start -->\n"
                 "← [Home](../README.md) | Language: English · [简体中文](../book-zh/" + slug + ")\n"
@@ -234,8 +235,8 @@ class TestMultiLanguageInfra(unittest.TestCase):
         manifest = build_pdf.load_i18n_manifest(repo / "i18n" / "languages.json")
         active_langs = build_pdf.get_active_languages(repo, manifest)
         chapters_by_lang = {
-            "en": [(slug, en_t) for slug, en_t, _ in CANONICAL_14_SLUGS],
-            "zh-CN": [(slug, zh_t) for slug, _, zh_t in CANONICAL_14_SLUGS],
+            "en": [(slug, en_t) for slug, en_t, _ in CANONICAL_SLUGS],
+            "zh-CN": [(slug, zh_t) for slug, _, zh_t in CANONICAL_SLUGS],
         }
         site_seo.enrich_built_site_seo(
             root=repo,
@@ -261,7 +262,7 @@ class TestMultiLanguageInfra(unittest.TestCase):
         self.assertIsNotNone(m_ld)
         ld_data = json.loads(m_ld.group(1))
         self.assertEqual(ld_data["@graph"][0]["@type"], ["Book", "ScholarlyArticle"])
-        self.assertEqual(len(ld_data["@graph"][0]["hasPart"]), 14)
+        self.assertEqual(len(ld_data["@graph"][0]["hasPart"]), len(CANONICAL_SLUGS))
 
         # 2. Chinese landing page carries zh-CN Scholar tags and og-card-zh.png
         zh_home = (site_dir / "zh-CN" / "index.html").read_text(encoding="utf-8")
@@ -299,7 +300,7 @@ class TestMultiLanguageInfra(unittest.TestCase):
         old_tmpdir = os.environ.get("TMPDIR")
         os.environ["TMPDIR"] = str(scratch_env_dir)
         try:
-            # 1. Build both English and Simplified Chinese 14-chapter PDFs
+            # 1. Build both English and Simplified Chinese 15-chapter PDFs
             rc = build_pdf.main(["--lang", "all", "--root", str(repo)])
             self.assertEqual(rc, 0)
             en_pdf = repo / "AI-Benchmark-Book.pdf"

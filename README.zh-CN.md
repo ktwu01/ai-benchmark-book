@@ -25,5 +25,6 @@
 11. [第 11 章：生产级评测飞轮、轨迹湖与私有后训练](book-zh/11-production-flywheels.md)
 12. [第 12 章：可扩展监督、溯源审计与人类理解力](book-zh/12-human-oversight-and-provenance.md)
 13. [第 13 章：设计清单、动态治理与参考文献](book-zh/13-design-checklist.md)
+14. [第 14 章：什么题值得刷？如何评测 Benchmark](book-zh/14-benchmarking-benchmarks.md)
 
 许可证：[Apache License 2.0](LICENSE)。

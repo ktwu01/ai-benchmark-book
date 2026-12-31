@@ -1,12 +1,12 @@
 # Companion Calculation Tools
 
-Every quantitative table and worked example in *Understanding AI Benchmarks* (14-chapter v0.2.0 monograph) can be reproduced with Python 3.10+ and **zero external dependencies**.
+Every quantitative table and worked example in *Understanding AI Benchmarks* (15-chapter v0.2.0 monograph) can be reproduced with Python 3.10+ and **zero external dependencies**.
 
 ## Subcommands Overview
 
 | Subcommand | Chapter(s) | Purpose |
 |---|---|---|
-| `book-examples` | All | Reproduce every worked numerical table across the 14-chapter book |
+| `book-examples` | All | Reproduce every worked numerical table across the 15-chapter book |
 | `se` | Ch. 4 | Binomial standard error and exact 95% Wilson score confidence interval |
 | `power` | Ch. 4 | Sample size per model (unpaired) vs. shared items (paired McNemar test) |
 | `rare-failure` | Ch. 4 | Exact one-sided Clopper-Pearson upper confidence bound & Rule of Three (`3/n`) |
@@ -20,7 +20,7 @@ Every quantitative table and worked example in *Understanding AI Benchmarks* (14
 ## Quickstart
 
 ```bash
-# Reproduce every worked table in the 14-chapter book
+# Reproduce every worked table in the 15-chapter book
 python3 calculations/calc.py book-examples
 
 # Chapter 4: Standard error & 95% Wilson CI for 70% on 300 items

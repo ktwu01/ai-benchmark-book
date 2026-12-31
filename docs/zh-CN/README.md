@@ -7,7 +7,7 @@
 [English](../../README.md) · **简体中文** ← 当前 · [贡献新语言翻译](../i18n-guide.md)
 
 > [!TIP]
-> **在线阅读与本地复现（v0.2.0，共 14 章）**
+> **在线阅读与本地复现（v0.2.0，共 15 章）**
 > - 在线电子书（多语言）：[ai-benchmark-book.com/zh-CN/](https://ai-benchmark-book.com/zh-CN/)（[English Online Web Book](https://ai-benchmark-book.com/)）
 > - 整书 PDF 下载：[简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](../../AI-Benchmark-Book-zh-CN.pdf) · [English PDF (`AI-Benchmark-Book.pdf`)](../../AI-Benchmark-Book.pdf)
 > - arXiv LaTeX 源码：`arxiv/`（Benchmark Radar `arXiv:2609.11115` 与 Benchmarks' First Exam `arXiv:2612.02337` 的标准引用条目见 [`CITATIONS.bib`](../../CITATIONS.bib)）
@@ -31,7 +31,7 @@ AI 模型发布时通常附带对比分数的柱状图。以下数据说明，�
   - **共享 Benchmark 目录（Shared Benchmark Catalog）：** 从 **8** 个目录源整理出 **4,530** 条规范化 benchmark 记录（包含 **113** 家机构的 **1,201** 个模型的 **15,961** 条有效数值分数观测，每条都带有评测协议标签）。
 - **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)**（[arXiv:2612.02337](https://arxiv.org/abs/2612.02337)；[GitHub](https://github.com/ktwu01/benchmark-first-exam)；[Radar `/bfe/`](https://benchmark-radar.org/bfe/)）。这是一套包含 13 个能力等级的评测标尺（**L0–L12**，从检索到提出新问题）。它已在两组数据上完成系统审计：一是冻结版 `Benchmark Radar v0.16.0`（共 **33,735** 条记录，其中 **29,891** 条发现记录来自 **41** 个发现源，**3,844** 条目录 benchmark 来自 **6** 个榜单和注册表；合计产出 **4,631** 条已定级记录，去重后为 **4,525** 条）；二是来自 **18** 家机构的 **121** 份前沿模型发布卡（`v0.18.0`）。
 
-## 全书目录（共 14 章）
+## 全书目录（共 15 章）
 
 | # | 章节 | 核心问题与定量工具 |
 |---:|---|---|
@@ -49,6 +49,7 @@ AI 模型发布时通常附带对比分数的柱状图。以下数据说明，�
 | 11 | [第 11 章：生产级评测飞轮、轨迹湖与私有后训练](../../book-zh/11-production-flywheels.md) | 为什么工具调用占 96.7% 的轨迹按 $O(T^2)$ 增长？树状前缀压缩如何把存储压缩 `~113×–217×`？`500M–4B` 的私有小模型如何超过前沿大模型？ |
 | 12 | [第 12 章：可扩展监督、溯源审计与人类理解力](../../book-zh/12-human-oversight-and-provenance.md) | 为什么 Git `Co-Authored-By` 尾注漏掉了 **97.4%** 的 Agent 提交？如何估计静默伪证书的风险上限？ |
 | 13 | [第 13 章：设计清单、动态治理与参考文献](../../book-zh/13-design-checklist.md) | 一项能长期使用的 v1.0 benchmark 需要通过哪 14 项发布门禁？IRT 错题分诊（`84%` 精确率）如何工作？核心一手文献有哪些？ |
+| 14 | [第 14 章：什么题值得刷？如何评测 Benchmark](../../book-zh/14-benchmarking-benchmarks.md) | 一套评测选对了工具，为什么还可能不值得买？ |
 
 ## 配套零依赖定量计算工具（`calculations/calc.py`）
 
@@ -58,7 +59,7 @@ AI 模型发布时通常附带对比分数的柱状图。以下数据说明，�
 git clone https://github.com/ktwu01/ai-benchmark-book.git
 cd ai-benchmark-book
 
-# 复现全书 14 章的所有数值计算表
+# 复现全书 15 章的所有数值计算表
 python3 calculations/calc.py book-examples
 
 # 第 4 章：配对 McNemar 对比非配对样本量（70% vs 73%, d=0.15 -> 样本量缩减 2.7x）

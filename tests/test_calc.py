@@ -129,6 +129,11 @@ class TestBookCalculations(unittest.TestCase):
         self.assertIn("0.30%", proc.stdout)
         self.assertIn("113.16x", proc.stdout)
         self.assertIn("24.84%", proc.stdout)
+        self.assertIn("A: 850/1000, B: 840/1000, disagreements: 10", proc.stdout.splitlines())
+        self.assertIn("A: 850/1000, B: 840/1000, disagreements: 290", proc.stdout)
+        self.assertIn("A: 6400, B: 6150, saving: 250", proc.stdout)
+        self.assertIn("One quarter: -50, two quarters: 200", proc.stdout)
+        self.assertIn("Break-even extra review hours: 24", proc.stdout)
 
         tb_proc = subprocess.run(
             [
@@ -171,7 +176,7 @@ class TestBookCalculations(unittest.TestCase):
         self.assertAlmostEqual(sg_json["true_ref_pass_pct"], 80.4, places=2)
         self.assertAlmostEqual(sg_json["residual_false_cert_pct"], 9.8, places=2)
 
-    def test_fourteen_chapters_present(self) -> None:
+    def test_chapters_present(self) -> None:
         expected = [
             ("00-preface.md", "# Preface: All Benchmarks Are Wrong, Some Are Useful"),
             ("01-measurement-stack.md", "# Chapter 1: Anatomy of an AI Benchmark (The Measurement Stack)"),
@@ -187,6 +192,7 @@ class TestBookCalculations(unittest.TestCase):
             ("11-production-flywheels.md", "# Chapter 11: Production Eval Flywheels, Trace Lakes, and Local Post-Training"),
             ("12-human-oversight-and-provenance.md", "# Chapter 12: Scalable Oversight, Provenance, and Human Understanding"),
             ("13-design-checklist.md", "# Chapter 13: Design Checklist, Living Governance, and References"),
+            ("14-benchmarking-benchmarks.md", "# Chapter 14: Which Benchmarks Are Worth Running?"),
         ]
         chapters = sorted((ROOT / "chapters").glob("*.md"))
         self.assertEqual([p.name for p in chapters], [name for name, _ in expected])

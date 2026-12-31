@@ -7,7 +7,7 @@
 **English** ← current · [简体中文](docs/zh-CN/README.md) · [Add a Translation](docs/i18n-guide.md)
 
 > [!TIP]
-> **Read & Reproduce (v0.2.0 — 14-Chapter Quantitative Monograph)**
+> **Read & Reproduce (v0.2.0 — 15-Chapter Quantitative Monograph)**
 > - **Online Multi-Language Web Book**: [ai-benchmark-book.com](https://ai-benchmark-book.com/) ([简体中文在线阅读](https://ai-benchmark-book.com/zh-CN/))
 > - **Compiled Book PDFs**: [English PDF (`AI-Benchmark-Book.pdf`)](AI-Benchmark-Book.pdf) · [简体中文 PDF (`AI-Benchmark-Book-zh-CN.pdf`)](AI-Benchmark-Book-zh-CN.pdf)
 > - **arXiv LaTeX Monograph**: `arxiv/` (see [`CITATIONS.bib`](CITATIONS.bib) for Benchmark Radar `arXiv:2609.11115` and Benchmarks' First Exam `arXiv:2612.02337`)
@@ -25,7 +25,7 @@ Inspired by first-principles systems monographs such as [*ai-infra-book*](https:
   - **Shared Benchmark Catalog:** **4,530** canonical benchmark records across **8** catalog sources (**15,961** active protocol-tagged numeric score observations across **1,201** distinct models from **113** organizations).
 - **[Benchmarks' First Exam (BFE 1.1)](https://benchmarkfirstexam.com)** ([arXiv:2612.02337](https://arxiv.org/abs/2612.02337); [GitHub](https://github.com/ktwu01/benchmark-first-exam); [Radar `/bfe/`](https://benchmark-radar.org/bfe/)) — The 13-level capability rubric (**L0–L12**, from retrieval to problem formulation) audited across `Benchmark Radar v0.16.0` (**33,735** frozen records: **29,891** discovery records across **41** discovery sources and **3,844** catalog benchmarks across **6** leaderboards and registries, yielding **4,631** levelled benchmark records / **4,525** deduplicated) plus **121** frontier model cards across **18** organizations (`v0.18.0`).
 
-## Table of Contents (14 Chapters)
+## Table of Contents (15 Chapters)
 
 | # | Chapter | Core Question & Primary Instruments |
 |---:|---|---|
@@ -43,6 +43,7 @@ Inspired by first-principles systems monographs such as [*ai-infra-book*](https:
 | 11 | [Chapter 11: Production Eval Flywheels, Trace Lakes, and Local Post-Training](chapters/11-production-flywheels.md) | Why do 96.7%-tool traces blow up $O(T^2)$, how does tree packing achieve `~113×–217×` compression, and why do `500M–4B` log-trained models win? |
 | 12 | [Chapter 12: Scalable Oversight, Provenance, and Human Understanding](chapters/12-human-oversight-and-provenance.md) | Why do Git `Co-Authored-By` trailers miss **97.4%** of agent-note commits, and how do we bound silent false certificates? |
 | 13 | [Chapter 13: Design Checklist, Living Governance, and References](chapters/13-design-checklist.md) | What 14 release gates, IRT bug-triage loops (`84%` precision), and primary citations anchor a durable v1.0 benchmark? |
+| 14 | [Chapter 14: Which Benchmarks Are Worth Running?](chapters/14-benchmarking-benchmarks.md) | Can a benchmark pick the better tool and still cost more than it saves? |
 
 ## Companion Quantitative Calculators (`calculations/calc.py`)
 
@@ -52,7 +53,7 @@ Inspired by first-principles systems monographs such as [*ai-infra-book*](https:
 git clone https://github.com/ktwu01/ai-benchmark-book.git
 cd ai-benchmark-book
 
-# Reproduce every worked numerical table across all 14 chapters
+# Reproduce every worked numerical table across all 15 chapters
 python3 calculations/calc.py book-examples
 
 # Ch. 4: Paired McNemar vs. unpaired sample size (70% vs 73%, d=0.15 -> 2.7x reduction)

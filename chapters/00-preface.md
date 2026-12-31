@@ -64,12 +64,13 @@ cards:
 | **4. Fresh-variant survival?** | Vulnerable once static split circulates | Drops on fresh/private splits & new scaffolds | Fresh cohorts minted every forecast round |
 | **5. Held-out verifier calibration?** | Exact match / equivalence parser | Executable test suite (scaffold-sensitive) | Proper scoring rules (Brier) on live outcomes |
 
-## Reproducible Companion Toolkit & 14-Chapter Roadmap
+## Reproducible Companion Toolkit & 15-Chapter Roadmap
 
-Every formula and worked table in this 14-chapter monograph reproduces locally using
+Every formula and worked table in this 15-chapter monograph reproduces locally using
 Python 3.10+ standard library only (`python3 calculations/calc.py book-examples`):
 
 - **Foundations (Ch. 1–3):** The five-layer measurement stack $f(\text{Model}, D, S, H, V, M, t)$ and Radar's *silence rule* (Ch. 1); compass vs. certificate validity, cheap baselines, and heavy-tailed deployment gaps (Ch. 2); and the 13 capability levels L0–L12 of *Benchmarks' First Exam* (Ch. 3).
 - **Statistical & Economic Mechanics (Ch. 4–6):** Binomial noise, paired McNemar power, IRT, and Clopper-Pearson rare-failure bounds (Ch. 4); unbiased `pass@k` vs. `pass^k` and cost–accuracy–latency frontiers (Ch. 5); defect-adjusted ceilings, the 15.0 → 3.8 month half-life collapse, and protocol-aware survival audits (Ch. 6).
 - **Adversarial Failure Modes (Ch. 7–9):** Pre/post-training contamination, `Putnam-AXIOM`, and *benchmaxxing* (Ch. 7); `VeriBench` specification authorship gaps, `ESM-Bench` proxy false passes, Rogan-Gladen judge calibration, and `CertJudge` out-of-sample collapse (Ch. 8); container isolation, Lean kernel bypasses, guidance withdrawal (`ASI-Bench`), and muddy multi-actor simulations (Ch. 9).
 - **Practice, Flywheels & Governance (Ch. 10–13):**`Find → Cut → Build → Run` task authoring and Big Bench economics (Ch. 10); production trace lakes ($O(T^2)$ resending), MCP telemetry, and small-model log post-training (Ch. 11); scalable oversight, Git provenance blind spots, and human understanding (Ch. 12); living governance, the 14-point launch gate, and primary references (Ch. 13).
+- **Evaluating benchmarks (Ch. 14).** Audit a coding benchmark and price the decision it changes.
