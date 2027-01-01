@@ -39,6 +39,24 @@ on the Open LLM Leaderboard further showed that dozens of nominally distinct ben
 columns collapse onto a handful of redundant latent factors—giving launch tables the
 illusion of broad multi-skill verification.
 
+Leaderboards built on human preference votes can fail in a second way: through who gets
+to test and what gets disclosed. In *The Leaderboard Illusion* (Singh et al., 2025,
+[arXiv:2504.20879](https://arxiv.org/abs/2504.20879); coauthors from Cohere Labs,
+Stanford, Princeton, and other institutions), the authors audited Chatbot Arena
+(LMArena) and reported four findings:
+
+- **Selective disclosure.** A few providers tested many private variants before release and could retract scores. Meta tested **27** private variants before the Llama-4 release. Publishing only the best variant biases the public score upward.
+- **Unequal sampling.** Proprietary models were sampled in more battles and removed less often than open-weight models.
+- **Unequal data access.** Google and OpenAI received an estimated **19.2%** and **20.4%** of all Arena data. **83** open-weight models together received **29.7%**.
+- **Overfitting to the arena.** Even limited additional Arena data produced relative gains of up to **112%** on the Arena distribution.
+
+LMArena published a response that disputed several of these points, including the claim
+that pre-release testing favored a few providers. The validity lesson holds under either
+reading. A ranking supports comparison only if every entrant faces the same sampling and
+disclosure rules. Best-of-$N$ private submission adds a selection effect to the score.
+Record the number of variants each entrant tested next to its rating, as part of the
+protocol tuple (Ch. 1).
+
 ## Five Quantitative Laws of Baselines and Heavy-Tailed Returns
 
 Primary-source auditing of financial benchmarking
