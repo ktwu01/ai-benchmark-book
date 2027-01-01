@@ -54,3 +54,33 @@ evidence:
 3. **Structured Infrastructure vs. Capability Telemetry:** Emit mutually exclusive exit codes (`PASS`, `FAIL_ASSERTION`, `TIMEOUT_WALL`, `BUDGET_EXCEEDED`, `TOOL_FAULT`, `HARNESS_CRASH`). Never silently drop crashes from the denominator.
 4. **Ship a Verified 100% Oracle Inside CI:** Every task container must run an automated `oracle` solution in CI proving the environment builds deterministically and achieves full marks without network access.
 5. **Ablate Guidance & Harness Series Explicitly:** Following `ASI-Bench` and CS329Z, treat the harness and guidance tier (`B1` vs. `B3`, single-pass vs. tool-loop) as first-class protocol dimensions, never hidden defaults.
+
+## Auditing Agentic Benchmarks with the ABC Checklist
+
+Zhu et al.'s *Establishing Best Practices for Building Rigorous Agentic Benchmarks*
+(2025, [arXiv:2507.02825](https://arxiv.org/abs/2507.02825); coauthors include Percy
+Liang, Ion Stoica, Matei Zaharia, and Daniel Kang) splits the validity of an agentic
+result into two conditions:
+
+- **Task validity:** the task can be solved if and only if the agent has the target capability.
+- **Outcome validity:** a positive evaluation result means the task was actually completed.
+
+The authors applied their **Agentic Benchmark Checklist (ABC)** to ten widely used
+agentic benchmarks. Seven had outcome-validity flaws, seven had task-validity issues, and
+all ten had gaps in how results were reported. Their examples:
+
+| Benchmark | Flaw found | Validity condition broken |
+|---|---|---|
+| `τ-bench` (airline) | An agent that returns empty responses is graded as successful on intentionally impossible tasks, scores 38%, and beats a `GPT-4o` agent | Task validity |
+| `SWE-Lancer` | An agent can score 100% without resolving any task | Outcome validity |
+| `KernelBench` | Incomplete fuzz testing overestimates correct kernel generation by 31 pp absolute | Outcome validity |
+| `WebArena` | String-matching issues overestimate agent performance by 5.2% | Outcome validity |
+| `SWE-bench Verified` | Unit tests miss edge cases; prior work found 24% of the top 50 leaderboard positions incorrect | Outcome validity |
+
+Such flaws can move a reported score by up to 100% in relative terms. Applying ABC to
+`CVE-Bench`, which has an especially complex evaluation design, cut its performance
+overestimation by 33%. The five harness rules above address outcome validity. For task
+validity, this book adds a cheap control: run a **null agent** (empty response, no-op
+patch, immediate exit) in CI beside the oracle of rule 4. The oracle must score 100% and
+the null agent must score 0%. The `τ-bench` empty-response failure in the table would
+have failed this check before release.

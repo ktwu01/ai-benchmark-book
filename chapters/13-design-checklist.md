@@ -16,6 +16,18 @@ to 3.8-month half-life collapse). Pushing any single quality to an extreme—suc
 making tasks unnaturally hard (`0%` pass rate) or using cheap regex graders (`ESM-Bench`
 false passes)—breaks the instrument.
 
+Reuel et al.'s *BetterBench* (Stanford, NeurIPS 2024 spotlight,
+[arXiv:2411.12990](https://arxiv.org/abs/2411.12990)) turns benchmark quality into an
+audit. It defines **46** best practices across the benchmark lifecycle (design,
+implementation, documentation, maintenance, and retirement, with criteria for the first
+four) and scores **24** AI benchmarks (16 foundation-model and 8 non-foundation-model)
+against them. Quality differed widely between benchmarks. Implementation was the weakest
+stage, followed by maintenance. Most benchmarks did not report the statistical
+significance of their results or let others replicate them easily. The authors publish
+a minimum quality-assurance checklist and keep scoring new benchmarks at
+[betterbench.stanford.edu](https://betterbench.stanford.edu). Gates 3, 4, and 14 below
+cover the two gaps they found most often.
+
 ## The 14-Point v1.0 Benchmark Launch Checklist
 
 Before releasing a public benchmark or gating production deployments on an internal eval

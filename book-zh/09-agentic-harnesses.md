@@ -40,6 +40,25 @@
 4. 在 CI 中附带经验证可得 100% 分数的参考解（oracle）：每个任务容器都要在 CI 流水线中自动运行一份 `oracle` 参考解，证明该环境在无外网条件下可以确定性构建并得到满分。
 5. 显式消融指导梯度与外壳序列：按照 `ASI-Bench` 与 CS329Z 的做法，把评测外壳和方法论指导层级（`B1` 对比 `B3`、单次推理对比工具循环）作为协议的主要维度单独报告，不要只写在默认配置里。
 
+## 用 ABC 清单审计 Agent benchmark
+
+Zhu 等人的 *Establishing Best Practices for Building Rigorous Agentic Benchmarks*（2025，[arXiv:2507.02825](https://arxiv.org/abs/2507.02825)；合著者包括 Percy Liang、Ion Stoica、Matei Zaharia 和 Daniel Kang）把 Agent 评测结果的效度拆成两个条件：
+
+- 任务效度（task validity）：当且仅当 Agent 具备目标能力时，任务才可解。
+- 结果效度（outcome validity）：评测给出通过结果，意味着任务确实完成。
+
+作者用他们的 **Agent benchmark 检查清单（Agentic Benchmark Checklist，ABC）** 审查了 10 个常用的 Agent benchmark。其中 7 个存在结果效度缺陷，7 个存在任务效度问题，10 个在结果报告方面都有缺口。他们给出的例子：
+
+| Benchmark | 发现的缺陷 | 违反的效度条件 |
+|---|---|---|
+| `τ-bench`（航空） | 只返回空响应的 Agent 在故意设计为不可完成的任务上被判为成功，得分 38%，高于基于 `GPT-4o` 的 Agent | 任务效度 |
+| `SWE-Lancer` | Agent 不解决任何任务也能得到 100% | 结果效度 |
+| `KernelBench` | 模糊测试不完整，使正确生成 kernel 的比例被高估 31 个百分点（绝对值） | 结果效度 |
+| `WebArena` | 字符串匹配问题使 Agent 表现被高估 5.2% | 结果效度 |
+| `SWE-bench Verified` | 单元测试遗漏边界情况；已有研究发现榜单前 50 名中有 24% 的排名有误 | 结果效度 |
+
+这类缺陷可使报告分数在相对值上偏差最多 100%。把 ABC 用于评测设计特别复杂的 `CVE-Bench` 后，其表现高估幅度降低了 33%。上面的五条外壳规则针对结果效度。针对任务效度，本书补充一个成本很低的对照：在 CI 中，在规则 4 的 oracle 旁边运行一个**空 Agent**（返回空响应、提交空补丁或立即退出）。oracle 必须得到 100%，空 Agent 必须得到 0%。表中 `τ-bench` 的空响应问题在发布前就会被这项检查发现。
+
 ## 参与本书
 
 - 如果你在为 benchmark 寻找资助，或者想资助 benchmark 研究，可以查看 [fundbenchmarks.com](https://fundbenchmarks.com)。网站列出需要资助的 benchmark 项目和公开的资助计划。
