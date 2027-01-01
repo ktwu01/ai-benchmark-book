@@ -54,6 +54,27 @@ $d = 0.15$
 Publishing per-item `0/1` response matrices lets downstream researchers run paired tests
 without re-spending thousands of GPU dollars.
 
+## Error Bars on Every Reported Score (Miller, 2024)
+
+Evan Miller's *Adding Error Bars to Evals* (Anthropic, 2024,
+[arXiv:2411.00640](https://arxiv.org/abs/2411.00640)) treats each eval as an experiment.
+The questions are a random draw from an unseen super-population of questions, and the
+reported score estimates the mean over that population. From this framing he makes five
+recommendations:
+
+1. **Report a standard error with every score**, computed from the Central Limit Theorem.
+2. **Cluster the standard error when questions come in groups** (several questions per passage, or one question translated into many languages). On Anthropic models, clustered standard errors were **3.05×** the naive value on `DROP`, **1.88×** on `MGSM`, and **1.10×** on `RACE-H`. Report the number of clusters next to the number of questions.
+3. **Reduce within-question variance.** Without chain-of-thought, score the next-token probability of the correct answer, which removes sampling noise from the estimate. With chain-of-thought, sample each question $K$ times and average. In his uniform-difficulty example, $K = 2$ cuts estimator variance by 1/3, and no value of $K$ can cut it by more than 2/3. Do not lower the sampling temperature to make scores less noisy.
+4. **Compare models on question-level paired differences:**
+   $$\text{SE}_{A-B,\text{paired}} = \sqrt{\text{SE}_A^2 + \text{SE}_B^2 - 2\,\text{SE}_A\,\text{SE}_B\,\text{Corr}(s_A, s_B)}$$
+
+   Question scores are positively correlated even across unrelated models, so pairing reduces variance at no extra cost. A technical report that compares models should list each pairwise difference, its paired standard error, and the score correlation.
+5. **Run a power analysis before the eval** to check whether the eval, or a subsample of it, can detect the effect of interest. When subsampling a clustered eval, draw whole clusters.
+
+The McNemar calculation above is the binary case of recommendation 4. The
+$n_{\text{eff}}$ formula below gives the size of the correction in recommendation 2 when
+every cluster has $m$ items with intra-cluster correlation $\rho$.
+
 ## Clustered Items and Clopper-Pearson Rare-Failure Bounds
 
 Two structural traps invalidate textbook sample-size formulas in real deployments:
